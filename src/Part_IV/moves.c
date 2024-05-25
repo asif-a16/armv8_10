@@ -1,29 +1,31 @@
+#include "piece.h"
+
 int *move(piece_t *board, int turn){
-    TODO()
+    TODO();
 }
 
 int *pmove(piece_t *board, piece_t p, int pos){ //Return a list of possible moves for that singular pawn
-    TODO()
+    TODO();
 }
 
 int *qmove(piece_t *board, piece_t q, int pos){ //Return a list... singular queen etc.
-    TODO()
+    TODO();
 }
 
 int *nmove(piece_t *board, piece_t n, int pos){
-    TODO()
+    TODO();
 }
 
 int *rmove(piece_t *board, piece_t r, int pos){
-    TODO()
+    TODO();
 }
 
 int *bmove(piece_t *board, piece_t b, int pos){
-    TODO()
+    TODO();
 }
 
 int *kmove(piece_t *board, piece_t b, int pos){
-    TODO()
+    TODO();
 }
 
 int validmove(piece_t *board, piece_t piece, int pos){ //Checks if the move goes to a square occupied by the same piece
