@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <branch.h>
+#include <emulate.h>
 
 #define dpi_mask      0x1C000000
 #define data_proc_imm 0x10000000
@@ -57,6 +59,7 @@ void dec_exe(int instruction, state_t *state, char *mem) {
 		case 'l': //load and store
 			break;
 		case 'b': //branch
+			branch(instruction, state, mem);
 			break;
 		case 'e': //error
 			break; 

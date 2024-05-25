@@ -1,4 +1,3 @@
-
 #define opc_mask 0x60000000
 #define add      0x00000000
 #define adds     0x20000000

@@ -5,7 +5,6 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <sys/mman.h>
-#include "emulate.h"
 #include "execute.c"
 
 #define MEM_SIZE 2*2^20
@@ -64,29 +63,29 @@ void debug_state(FILE* out, state_t state, char *mem) {
   }
 }
 
-int main(int argc, char **argv) {
+// int main(int argc, char **argv) {
 
-  // Check args
-  if (argc < 2) {
-    fprintf(stderr, "Must supply input filename.\n");
-    return 1;
-  }
+//   // Check args
+//   if (argc < 2) {
+//     fprintf(stderr, "Must supply input filename.\n");
+//     return 1;
+//   }
 
-  // Load instructions into memory
-  char *mem;
-  if ((mem = (char *)create_mem(argv[1])) == NULL) {
-    return 1;
-  }
+//   // Load instructions into memory
+//   char *mem;
+//   if ((mem = (char *)create_mem(argv[1])) == NULL) {
+//     return 1;
+//   }
 
-  FILE *output = stdout;
-  if (argc > 2 && (output = fopen(argv[2], "w")) == NULL) {
-    fprintf(stderr, "Output filename invalid.\n");
-    return 1;
-  }
+//   FILE *output = stdout;
+//   if (argc > 2 && (output = fopen(argv[2], "w")) == NULL) {
+//     fprintf(stderr, "Output filename invalid.\n");
+//     return 1;
+//   }
 
-  state_t state = execute(mem); 
+//   state_t state = execute(mem); 
 
-  debug_state(output, state, mem);
+//   debug_state(output, state, mem);
 
-  return EXIT_SUCCESS;
-}
+//   return EXIT_SUCCESS;
+// }
