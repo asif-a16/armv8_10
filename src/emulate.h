@@ -4,9 +4,9 @@
 #define OVF 0x1
 //pstate = NZCV
 
-typedef struct state {
+typedef struct {
 	long reg[31];
-	long ZERO = 0;
-	long PC = 0;
-	char pstate = ZRO;
+	long zero;
+	long pc;
+	char pstate;
 } state_t;
