@@ -45,20 +45,20 @@ void mask_string(const char *input, char mask, char *output) {
 
 void debug_state(FILE* out, state_t state, char *mem) {
   for(int i = 0; i < 31; i++) {
-    fprintf(out, "X%02d\t= %016lx\n", i, state.reg[i]);
+    fprintf(out, "X%02d    = %016lx\n", i, state.reg[i]);
   }
-  fprintf(out, "PC\t= %016lx\n", state.pc);
+  fprintf(out, "PC     = %016lx\n", state.pc);
 
   char masked_state[5];
   mask_string("NZCV", state.pstate, masked_state);
-  fprintf(out, "PSTATE\t: %s\n", masked_state);
+  fprintf(out, "PSTATE : %s\n", masked_state);
 
-  fprintf(out, "Non-zero memory:\n");
+  fprintf(out, "Non-Zero Memory:\n");
   int *chunked_mem = (int *) mem;
   size_t size = ((size_t) MEM_SIZE) / sizeof(int);
   for (int i = 0; i < size; i++) {
     if (chunked_mem[i] != 0) {
-      fprintf(out, "0x%08lx: %08x\n", i * sizeof(int), chunked_mem[i]);
+      fprintf(out, "0x%08lx : %08x\n", i * sizeof(int), chunked_mem[i]);
     }
   }
 }
