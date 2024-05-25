@@ -1,6 +1,8 @@
+#include "dec_exe.h"
 #include <stdio.h>
-#include <branch.h>
-#include <emulate.h>
+#include "branch.h"
+#include <stdbool.h>
+#include "arithmetic.h"
 
 #define dpi_mask      0x1C000000
 #define data_proc_imm 0x10000000
@@ -42,18 +44,19 @@ char opi(int instruction) {
 	return 'e'; // error
 }
 
-void dec_exe(int instruction, state_t *state, char *mem) {
+char dec_exe(int instruction, state_t *state, char *mem) {
+	if (instruction == 0x8a000000) return 1;
 	switch (find_four_set(instruction)) {
 		case 'i' : //data processing instruciton (immediate)
-			
 			switch (opi(instruction)) {
 				case 'a':
-					//imm_arithmetic(instruction, state, char *mem)	
+					imm_arithmetic(instruction, state, mem);
+					break;
 				case 'w':
 				case 'e': //error
-        break;
+				break;
 			}
-
+			break;
 		case 'r': //data processing instruction (register)
 			break;
 		case 'l': //load and store
@@ -64,4 +67,6 @@ void dec_exe(int instruction, state_t *state, char *mem) {
 		case 'e': //error
 			break; 
 	}
+	state->pc += 4;
+	return 0;
 }
