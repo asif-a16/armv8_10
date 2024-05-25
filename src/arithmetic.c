@@ -1,4 +1,5 @@
 #include "emulate.h"
+#include "utils.h"
 
 #define opc_mask   0x60000000
 #define sh_mask    0x00400000
@@ -12,25 +13,25 @@
 //magic numbers needs fixing
 
 void arithmetic(int instruction, state_t *state, char *mem) {
-	int masked = (opc_mask & instruction)>>9;
-    int rn    = (rn_mask & instruction)>>5;
-	int imm12 = (imm12_mask & instruction) >> 10;
-	int sh    = (sh_mask & instruction)>>22;
-	int rd    = (rd_mask & instruction);
-	int sf    = (sf_mask & instruction)>>31;
+	int opc   = select_bits(instruction,29,30,0);
+    int rn    = select_bits(instruction,5,9,0);
+	int imm12 = select_bits(instruction,10,21,0);
+	int sh    = select_bits(instruction,22,22,0);
+	int rd    = select_bits(instruction,0,4,0);
+	int sf    = select_bits(instruction,31,31,0);
 	int result;
     
     if (sh != 0) { //shifting immediate flag
         imm12 <<= 12;
     }
 
-	if (masked >> 1 == 0) { //add
+	if (opc >> 1 == 0) { //add
         result = state->reg[rn] + imm12;
 	} else { //sub
         result = state->reg[rn] - imm12;
     }
     
-    if ((masked & 0x1) == 1) {
+    if ((opc & 0x1) == 1) {
         if (result == 0x0) {
             state->pstate |= ZRO;
         }
@@ -46,5 +47,29 @@ void arithmetic(int instruction, state_t *state, char *mem) {
 
 
 void wide_move(int instruction, state_t *state, char *mem) {
-    
+    int opc   = select_bits(instruction,29,30,0);
+    int hw    = select_bits(instruction,21,22,0);
+    int imm16 = select_bits(instruciton, 5,20,0);
+	int rd    = select_bits(instruction,0,4,0);
+	int sf    = select_bits(instruction,31,31,0);
+
+    if (sf == 0x1) {
+        imm16 <<= (hw * 16);
+    } else {
+        if (hw == 0x1) {
+            imm16 <<= 16
+        }
+    }
+
+    switch (opc) {
+        case 0:
+            state->reg[rd] = ~(imm16, lsl #shift);
+            break;
+        case 10:
+            state->reg[rd] = imm16;
+            break;
+        case 11:
+            break;
+        break;
+    }
 }
