@@ -21,6 +21,10 @@
 #define BLGIC 0x00000000
 #define MULTI 0x11000000
 
+#define DPIR_ARITH 0x010>>=2
+#define DPIR_BLGIC 0
+#define DPIR_MULTI 0x110>>=2 //sign may cause problem
+
 char find_four_set(int instruction) {
 	if ((instruction & dpi_mask) == data_proc_imm) {
 		return 'i';	
@@ -44,21 +48,41 @@ char opi(int instruction) {
 	return 'e'; // error
 }
 
+char opr(int instruction) {
+	if (select_bits(instruction,21,24,3) == DPIR_ARITH) {
+		return 'a';
+	} else if (select_bits(instruction,24,24,0) == DPIR_BLGIC) {
+		return 'b';
+	} else if (select_bits(instruction,21,24,64) == DPIR_MULTI) { //64 may not be aligned with M
+		return 'm';
+	}
+	return 'e';
+}
+
 char dec_exe(int instruction, state_t *state, char *mem) {
 	if (instruction == 0x8a000000) return 1;
 	switch (find_four_set(instruction)) {
 		case 'i' : //data processing instruciton (immediate)
 			switch (opi(instruction)) {
 				case 'a':
-					imm_arithmetic(instruction, state, mem);
+					imm_arithmetic(instruction, state);
 					break;
 				case 'w':
+					wide_move(instruciton, state);
 				case 'e': //error
 				break;
 			}
 			break;
 		case 'r': //data processing instruction (register)
-			break;
+			switch (opr(instruction)) {
+				case 'a':
+					break;
+				case 'b':
+					break;
+				case 'm':
+					break;
+				break;
+			}
 		case 'l': //load and store
 			break;
 		case 'b': //branch

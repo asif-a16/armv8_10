@@ -13,7 +13,7 @@
 //skipped optional SP cases
 //magic numbers needs fixing
 
-void imm_arithmetic(int instruction, state_t *state, char *mem) {
+void imm_arithmetic(int instruction, state_t *state) {
 	int opc   = select_bits(instruction,29,30,0);
     int rn    = select_bits(instruction,5,9,0);
 	int imm12 = select_bits(instruction,10,21,0);
@@ -51,7 +51,7 @@ void imm_arithmetic(int instruction, state_t *state, char *mem) {
 
 
 
-void wide_move(int instruction, state_t *state, char *mem) {
+void wide_move(int instruction, state_t *state) {
     int opc   = select_bits(instruction,29,30,0);
     int hw    = select_bits(instruction,21,22,0);
     int imm16 = select_bits(instruciton, 5,20,0);
