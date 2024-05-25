@@ -1,7 +1,7 @@
 #include "dec_exe.h"
 
 state_t execute(char *mem) {
-	state_t state = { .pstate = 0xD};
+	state_t state = { .pstate = 0x4};
 	while (!dec_exe(fetch(&state, mem), &state, mem)) {}
 	return state;
 }

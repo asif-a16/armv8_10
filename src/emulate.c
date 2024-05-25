@@ -38,7 +38,7 @@ char *create_mem(char *filename) {
 void mask_string(const char *input, char mask, char *output) {
   size_t len = strlen(input);
   for (size_t i = 0; i < len; i++) {
-    output[i] = mask & 1 << i ? '-' : input[i];
+    output[i] = mask & 1 << (len - i - 1) ? input[i] : '-';
   }
   output[len] = '\0';
 }

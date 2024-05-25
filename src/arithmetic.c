@@ -22,9 +22,6 @@ char arithmetic(int instruction, state_t *state) {
 	int rd    = select_bits(instruction,0,4);
 	int sf    = select_bits(instruction,31,31);
 	int result;
-
-
-    printf("%x\n", instruction);
     
     if (sh != 0) { //shifting immediate flag
         imm12 <<= 12;
@@ -54,7 +51,8 @@ char arithmetic(int instruction, state_t *state) {
     }
     
     if ((opc & 0x1) == 1) { //set flag command
-        if (result == 0x0) {
+        state->pstate = 0;
+        if (result == 0) {
             state->pstate |= ZRO;
         }
         //may destroy us in the future

@@ -97,6 +97,8 @@ char reg_arithmetic(int instr, state_t *state) {
     int rn      = select_bits(instr,5,9);
     int rd      = select_bits(instr,0,4);
 
+    printf("%x\n", instr);
+
     al_shift(instr,state);
     int carry;
     long result;
@@ -119,25 +121,27 @@ char reg_arithmetic(int instr, state_t *state) {
             carry = 0;
         }
     }
+
+    printf("S: %x\n", state->pstate);
+
     if ((opc & 0x1) == 1) { //sets condition flags
+        state->pstate = 0;
         if (result == 0x0) {
             state->pstate |= ZRO;
         }
         if (find_sign(sf,result) == 1) {
             state->pstate |= NEG;
-        } else {
-            state->pstate |= ~NEG;
-        }
+        } 
         
         if (carry == 0) {
             state->pstate |= CAR;
-        } else {
-            state->pstate |= ~CAR;
         }
 
         //may destroy us in the future
     }
     state->reg[rd] = result;
+
+    printf("F: %x\n", state->pstate);
 
     if (sf==0) {
         state->reg[rd] &= 0x0000FFFF;
