@@ -3,21 +3,37 @@
 #include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <sys/stat.h>
 #include <sys/mman.h>
 #include "emulate.h"
 #include "dec_exe.c"
 
-#define MEM_SIZE 2*2e6
+#define MEM_SIZE 2*2^20
 
-void *create_mem(char *filename) {
+char *create_mem(char *filename) {
   FILE *file;
   if ((file = fopen(filename, "r")) == NULL) {
     fprintf(stderr, "File not found: %s\n", filename);
     return NULL;
   }
 
-  int no = fileno(file);
-  return mmap(NULL, MEM_SIZE, PROT_READ, MAP_PRIVATE, no, 0);
+  char *mem = (char *)malloc(MEM_SIZE * sizeof(char));
+  if (mem == NULL) {
+    fprintf(stderr, "Memory allocation failed\n");
+    fclose(file);
+    return NULL;
+  }
+
+  fseek(file, 0, SEEK_SET);
+  if (fread(mem, sizeof(char), MEM_SIZE, file) == 0) {
+    fprintf(stderr, "Failed to read file\n");
+    fclose(file);
+    free(mem);
+    return NULL;
+  }
+
+  fclose(file);
+  return mem;
 }
 
 void mask_string(const char *input, char mask, char *output) {
@@ -41,14 +57,11 @@ void debug_state(FILE* out, state_t state, char *mem) {
   fprintf(out, "Non-zero memory:\n");
   int *chunked_mem = (int *) mem;
   size_t size = ((size_t) MEM_SIZE) / sizeof(int);
-  fprintf(out, "%ld\n", size);
   for (int i = 0; i < size; i++) {
     if (chunked_mem[i] != 0) {
       fprintf(out, "0x%08lx: %08x\n", i * sizeof(int), chunked_mem[i]);
     }
   }
-
-
 }
 
 int main(int argc, char **argv) {
@@ -75,10 +88,9 @@ int main(int argc, char **argv) {
     .reg = {1, 2, 3, 4, 5, 6},
     .pc = 12,
     .pstate = 0xd
-  };
+  }; 
 
   debug_state(output, state, mem);
-
 
   return EXIT_SUCCESS;
 }
