@@ -17,7 +17,7 @@
 #define BLGIC 0x00000000
 #define MULTI 0x11000000
 
-char four_set(int instruction) {
+char find_four_set(int instruction) {
 	if ((instruction & dpi_mask) == data_proc_imm) {
 		return 'i';	
 	} else if ((instruction & dpr_mask) == data_proc_reg) {
@@ -41,7 +41,7 @@ char opi(int instruction) {
 }
 
 void dec_exe(int instruction, state_t *state, char *mem) {
-	switch (four_set(instruction)) {
+	switch (find_four_set(instruction)) {
 		case 'i' : //data processing instruciton (immediate)
 			
 			switch (opi(instruction)) {
