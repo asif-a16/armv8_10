@@ -14,27 +14,27 @@ void put_to_mem(char *mem, long loc, state_t *state, int rt) {
     slot = state->reg[rt];
 }
 
-void sdt(int instr, state_t *state, char *mem) {
+char sdt(int instr, state_t *state, char *mem) {
     char sf = instr & 1 << 30;
-    int rt = select_bits(instr, 0, 4, 0);
+    int rt = select_bits(instr, 0, 4);
 
     if (instr & 1 << 31) {
         // Single Data Transfer
         char load = instr & 1 << 22;
-        long xn = state->reg[select_bits(instr, 5, 9, 0)];
+        long xn = state->reg[select_bits(instr, 5, 9)];
         long loc;
         if (instr & 1 << 24) {
             // Unsigned Offset
-            loc = xn + select_bits(instr, 10, 21, 0) * (sf ? 4 : 8);
+            loc = xn + select_bits(instr, 10, 21) * (sf ? 4 : 8);
         } else {
             if (instr & 1 << 21) {
                 // Register Offset 
-                loc = xn + state->reg[select_bits(instr, 16, 20, 0)];
+                loc = xn + state->reg[select_bits(instr, 16, 20)];
             } else {
                 // IMPORTANT! I am adding it before applying the actual load / store here.
                 // This is not what it says in the spec, but I dont think it matters. I may be wrong - tom.
-                int simm9 = select_bits(instr, 12, 20, 0);
-                state->reg[select_bits(instr, 5, 9, 0)] += simm9;
+                int simm9 = select_bits(instr, 12, 20);
+                state->reg[select_bits(instr, 5, 9)] += simm9;
                 if (instr & 1 < 11) {
                     // Pre-Index
                     loc = xn + simm9;
@@ -51,7 +51,8 @@ void sdt(int instr, state_t *state, char *mem) {
         }
     } else {
         // Load Literal
-        long loc = state->pc + select_bits(instr, 23, 5, 0) * 4;
+        long loc = state->pc + select_bits(instr, 23, 5) * 4;
         state->reg[rt] = get_at_mem(mem, loc, sf);
     }
+    return 1;
 }

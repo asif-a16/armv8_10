@@ -1,1 +1,1 @@
-int select_bits(int input, char start, char end, int dont_care_mask);
+int select_bits(int input, char start, char end);

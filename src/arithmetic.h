@@ -1,3 +1,5 @@
 #include "emulate.h"
 
-void imm_arithmetic(int instruction, state_t *state, char *mem);
+char arithmetic(int instruction, state_t *state);
+
+char wide_move(int instruction, state_t *state);
