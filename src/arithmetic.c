@@ -22,12 +22,15 @@ char arithmetic(int instruction, state_t *state) {
 	int rd    = select_bits(instruction,0,4);
 	int sf    = select_bits(instruction,31,31);
 	int result;
+
+
+    printf("%x\n", instruction);
     
     if (sh != 0) { //shifting immediate flag
         imm12 <<= 12;
     }
 
-    int carry;
+    int carry = 0;
 
 
 	if (opc >> 1 == 0) { //add
@@ -35,7 +38,6 @@ char arithmetic(int instruction, state_t *state) {
         if (sf == 0) {
             result &= 0x0000FFFF;
         }
-        carry = 0;
         if (result < imm12) {
             carry = 1;
         }
@@ -44,19 +46,17 @@ char arithmetic(int instruction, state_t *state) {
         if (sf == 0) {
             result &= 0x0000FFFF;
         }
-        carry = 1;
         if (state->reg[rn] < imm12) {
-            carry = 0;
+            carry = 1;
         }
     }
     
     if ((opc & 0x1) == 1) { //set flag command
-        state->pstate = 0;
-        if (result == 0) {
+        if (result == 0x0) {
             state->pstate |= ZRO;
         }
         //may destroy us in the future
-        if (carry == 0) {
+        if (carry == 1) {
             state->pstate |= CAR;
         } else {
             state->pstate |= ~CAR;
