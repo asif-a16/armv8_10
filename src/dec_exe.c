@@ -3,6 +3,7 @@
 #include "branch.h"
 #include <stdbool.h>
 #include "arithmetic.h"
+#include "sdt.h"
 
 #define dpi_mask      0x1C000000
 #define data_proc_imm 0x10000000
@@ -84,6 +85,7 @@ char dec_exe(int instruction, state_t *state, char *mem) {
 				break;
 			}
 		case 'l': //load and store
+			sdt(instruction, state, mem);
 			break;
 		case 'b': //branch
 			branch(instruction, state, mem);
