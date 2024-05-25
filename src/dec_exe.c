@@ -51,19 +51,6 @@ char dec_exe_int(int instr, state_t *state, char *mem) {
 char dec_exe(int instr, state_t *state, char *mem) {
 	if (instr == 0x8a000000) return 1;
 	int ret = dec_exe_int(instr, state, mem);
-	// switch (find_four_set(instruction)) {
-	// 	case 'r': //data processing instruction (register)
-	// 		switch (opr(instruction)) {
-	// 			case 'a':
-	// 				break;
-	// 			case 'b':
-	// 				break;
-	// 			case 'm':
-	// 				break;
-	// 			break;
-	// 		}
-	// }
-
 	state->pc += 4;
 	return ret;
 	

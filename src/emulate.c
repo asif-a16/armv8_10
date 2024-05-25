@@ -7,7 +7,7 @@
 #include <sys/mman.h>
 #include "execute.h"
 
-#define MEM_SIZE 2*2^20
+#define MEM_SIZE 2097152 // 2 MB
 
 char *create_mem(char *filename) {
   FILE *file;
@@ -16,7 +16,7 @@ char *create_mem(char *filename) {
     return NULL;
   }
 
-  char *mem = (char *)malloc(MEM_SIZE * sizeof(char));
+  char *mem = (char *)malloc(MEM_SIZE);
   if (mem == NULL) {
     fprintf(stderr, "Memory allocation failed\n");
     fclose(file);
@@ -55,7 +55,7 @@ void debug_state(FILE* out, state_t state, char *mem) {
 
   fprintf(out, "Non-Zero Memory:\n");
   int *chunked_mem = (int *) mem;
-  size_t size = ((size_t) MEM_SIZE) / sizeof(int);
+  long size = ((long) MEM_SIZE) / sizeof(int);
   for (int i = 0; i < size; i++) {
     if (chunked_mem[i] != 0) {
       fprintf(out, "0x%08lx : %08x\n", i * sizeof(int), chunked_mem[i]);
