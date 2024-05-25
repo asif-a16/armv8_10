@@ -1,3 +1,4 @@
+#include "arithmetic.h"
 #include "emulate.h"
 #include "utils.h"
 
@@ -12,7 +13,7 @@
 //skipped optional SP cases
 //magic numbers needs fixing
 
-void arithmetic(int instruction, state_t *state, char *mem) {
+void imm_arithmetic(int instruction, state_t *state, char *mem) {
 	int opc   = select_bits(instruction,29,30,0);
     int rn    = select_bits(instruction,5,9,0);
 	int imm12 = select_bits(instruction,10,21,0);
@@ -20,15 +21,18 @@ void arithmetic(int instruction, state_t *state, char *mem) {
 	int rd    = select_bits(instruction,0,4,0);
 	int sf    = select_bits(instruction,31,31,0);
 	int result;
+
+
+    printf("%x\n", instruction);
     
     if (sh != 0) { //shifting immediate flag
         imm12 <<= 12;
     }
 
 	if (opc >> 1 == 0) { //add
-        result = state->reg[rn] + imm12;
+        state->reg[rd] = state->reg[rn] + imm12;
 	} else { //sub
-        result = state->reg[rn] - imm12;
+        state->reg[rd] = state->reg[rn] - imm12;
     }
     
     if ((opc & 0x1) == 1) {
@@ -38,7 +42,7 @@ void arithmetic(int instruction, state_t *state, char *mem) {
         //may destroy us in the future
     }
     if (sf == 0x0 && ((result & 0x0000FFFF) != result )) {
-        printf("bruh writing 64 bit into 32 is CRAZY");
+        // printf("bruh writing 64 bit into 32 is CRAZY");
     }
 
 }
@@ -52,30 +56,23 @@ void wide_move(int instruction, state_t *state, char *mem) {
     int imm16 = select_bits(instruciton, 5,20,0);
 	int rd    = select_bits(instruction,0,4,0);
 	int sf    = select_bits(instruction,31,31,0);
-    int shift;
 
     if (sf == 0x1) {
-        shift = hw * 16;
-        imm16 <<= shift;
+        imm16 <<= (hw * 16);
     } else {
         if (hw == 0x1) {
-            shift = 16;
-            imm16 <<= shift;
+            imm16 <<= 16
         }
     }
 
     switch (opc) {
         case 0:
-            state->reg[rd] = ~(imm16 <<= shift);
-            if (sf == 0x1) {
-                state->reg[rd] &= 0x0000FFFF;
-            }
+            state->reg[rd] = ~(imm16, lsl #shift);
             break;
         case 10:
             state->reg[rd] = imm16;
             break;
         case 11:
-            state->reg[rd] = 
             break;
         break;
     }
