@@ -11,16 +11,16 @@ long get_at_mem(char *mem, long loc, char sf) {
 
 void put_to_mem(char *mem, long loc, state_t *state, int rt) {
     long *slot = (long *)(mem + loc);
-    slot = state->reg[rt];
+    *slot = state->reg[rt];
 }
 
 char sdt(int instr, state_t *state, char *mem) {
-    char sf = instr & 1 << 30;
+    char sf = (instr >> 30) & 1;
     int rt = select_bits(instr, 0, 4);
 
     if (instr & 1 << 31) {
         // Single Data Transfer
-        char load = instr & 1 << 22;
+        char load = (instr >> 22) & 1;
         long xn = state->reg[select_bits(instr, 5, 9)];
         long loc;
         if (instr & 1 << 24) {
@@ -35,7 +35,7 @@ char sdt(int instr, state_t *state, char *mem) {
                 // This is not what it says in the spec, but I dont think it matters. I may be wrong - tom.
                 int simm9 = select_bits(instr, 12, 20);
                 state->reg[select_bits(instr, 5, 9)] += simm9;
-                if (instr & 1 < 11) {
+                if (instr & 1 << 11) {
                     // Pre-Index
                     loc = xn + simm9;
                 } else {
