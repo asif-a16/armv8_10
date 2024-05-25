@@ -52,23 +52,30 @@ void wide_move(int instruction, state_t *state, char *mem) {
     int imm16 = select_bits(instruciton, 5,20,0);
 	int rd    = select_bits(instruction,0,4,0);
 	int sf    = select_bits(instruction,31,31,0);
+    int shift;
 
     if (sf == 0x1) {
-        imm16 <<= (hw * 16);
+        shift = hw * 16;
+        imm16 <<= shift;
     } else {
         if (hw == 0x1) {
-            imm16 <<= 16
+            shift = 16;
+            imm16 <<= shift;
         }
     }
 
     switch (opc) {
         case 0:
-            state->reg[rd] = ~(imm16, lsl #shift);
+            state->reg[rd] = ~(imm16 <<= shift);
+            if (sf == 0x1) {
+                state->reg[rd] &= 0x0000FFFF;
+            }
             break;
         case 10:
             state->reg[rd] = imm16;
             break;
         case 11:
+            state->reg[rd] = 
             break;
         break;
     }
