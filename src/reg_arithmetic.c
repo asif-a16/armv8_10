@@ -108,7 +108,7 @@ void reg_arithmetic(int instruction, state_t state) {
     state->reg[rd] = result;
 }
 
-void reg_logical(int instruction, state_t state) {
+void reg_logical(int instruction, state_t state) { //need to include the fact that 11111 encodes zero register
     int opc = select_bits(instruction,29,30,0);
     int n   = select_bits(instruction,21,21,0);
     int rm  = select_bits(instruction,16,20,0);
@@ -150,4 +150,22 @@ void reg_logical(int instruction, state_t state) {
                 state->pstate&~(CAR)&~(OVF);
             } 
     }    
+}//remeber cleansing upper half if 32 bits
+
+
+void reg_multiply(int isntruction, state_t state) { //need to include zero register
+    int sf      = select_bits(instruction,31,31,0);
+    int x       = select_bits(instruction,15,15,0);
+    int rm      = select_bits(instruction,16,20,0);
+    int ra      = select_bits(instruction,10,14,0);
+    int rn      = select_bits(instruction,5,9,0);
+    int rd      = select_bits(instruction,0,4,0);
+
+    int value = state->reg[rn]*state->reg[rm];
+    if (x == 1) {
+        state->reg[rd] = state->reg[ra] - value;
+    } else {
+        state->reg[rd] = state->reg[ra] + value;
+    }
+    
 }
