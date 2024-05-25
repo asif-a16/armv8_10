@@ -1,8 +1,13 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 #include <sys/types.h>
 #include <unistd.h>
 #include <sys/mman.h>
+#include "emulate.h"
+#include "decode.c"
+
+#define MEM_SIZE 2*2e6
 
 void *create_mem(char *filename) {
   FILE *file;
@@ -12,8 +17,37 @@ void *create_mem(char *filename) {
   }
 
   int no = fileno(file);
-  off_t length = lseek(no, 0, SEEK_END);
-  return mmap(NULL, length, PROT_READ, MAP_PRIVATE, no, 0);
+  return mmap(NULL, MEM_SIZE, PROT_READ, MAP_PRIVATE, no, 0);
+}
+
+void mask_string(const char *input, char mask, char *output) {
+  size_t len = strlen(input);
+  for (size_t i = 0; i < len; i++) {
+    output[i] = mask & 1 << i ? input[i] : '-';
+  }
+  output[len] = '\0';
+}
+
+void debug_state(FILE* out, state_t state, char *mem) {
+  for(int i = 0; i < 31; i++) {
+    fprintf(out, "X%02d\t= %016lx\n", i, state.reg[i]);
+  }
+  fprintf(out, "PC\t= %016lx\n", state.pc);
+
+  char masked_state[5];
+  mask_string("NZCV", state.pstate, masked_state);
+  fprintf(out, "PSTATE\t: %s\n", masked_state);
+
+  fprintf(out, "Non-zero memory:\n");
+  int *chunked_mem = (int *) mem;
+  size_t size = ((size_t) MEM_SIZE) / sizeof(int);
+  for (int i = 0; i < size; i++) {
+    if (chunked_mem[i] != 0) {
+      fprintf(out, "0x%08lx: %08x\n", i * sizeof(int), chunked_mem[i]);
+    }
+  }
+
+
 }
 
 int main(int argc, char **argv) {
@@ -25,10 +59,25 @@ int main(int argc, char **argv) {
   }
 
   // Load instructions into memory
-  void *mem;
-  if ((mem = create_mem(argv[1])) == NULL) {
+  char *mem;
+  if ((mem = (char *)create_mem(argv[1])) == NULL) {
     return 1;
   }
+
+  FILE *output = stdout;
+  if (argc > 2 && (output = fopen(argv[2], "w")) == NULL) {
+    fprintf(stderr, "Output filename invalid.\n");
+    return 1;
+  }
+
+  state_t state = {
+    .reg = {1, 2, 3, 4, 5, 6},
+    .pc = 12,
+    .pstate = 0xd
+  };
+
+  debug_state(output, state, mem);
+
 
   return EXIT_SUCCESS;
 }
