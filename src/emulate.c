@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include <sys/mman.h>
 #include "emulate.h"
-#include "decode.c"
+#include "dec_exe.c"
 
 #define MEM_SIZE 2*2e6
 
@@ -41,6 +41,7 @@ void debug_state(FILE* out, state_t state, char *mem) {
   fprintf(out, "Non-zero memory:\n");
   int *chunked_mem = (int *) mem;
   size_t size = ((size_t) MEM_SIZE) / sizeof(int);
+  fprintf(out, "%ld\n", size);
   for (int i = 0; i < size; i++) {
     if (chunked_mem[i] != 0) {
       fprintf(out, "0x%08lx: %08x\n", i * sizeof(int), chunked_mem[i]);
