@@ -14,13 +14,13 @@
 //skipped optional SP cases
 //magic numbers needs fixing
 
-void arithmetic(int instruction, state_t *state) {
-	int opc   = select_bits(instruction,29,30,0);
-    int rn    = select_bits(instruction,5,9,0);
-	int imm12 = select_bits(instruction,10,21,0);
-	int sh    = select_bits(instruction,22,22,0);
-	int rd    = select_bits(instruction,0,4,0);
-	int sf    = select_bits(instruction,31,31,0);
+char arithmetic(int instruction, state_t *state) {
+	int opc   = select_bits(instruction,29,30);
+    int rn    = select_bits(instruction,5,9);
+	int imm12 = select_bits(instruction,10,21);
+	int sh    = select_bits(instruction,22,22);
+	int rd    = select_bits(instruction,0,4);
+	int sf    = select_bits(instruction,31,31);
 	int result;
 
 
@@ -44,20 +44,21 @@ void arithmetic(int instruction, state_t *state) {
     }
     if (sf == 0x0 && ((result & 0x0000FFFF) != result )) {
         // printf("bruh writing 64 bit into 32 is CRAZY");
+        return 1;
     }
     state->reg[rd] = result;
-
+    return 0;
 }
 
 
 
 
-void wide_move(int instruction, state_t *state) {
-    int opc   = select_bits(instruction,29,30,0);
-    int hw    = select_bits(instruction,21,22,0);
-    int imm16 = select_bits(instruction, 5,20,0);
-	int rd    = select_bits(instruction,0,4,0);
-	int sf    = select_bits(instruction,31,31,0);
+char wide_move(int instruction, state_t *state) {
+    int opc   = select_bits(instruction,29,30);
+    int hw    = select_bits(instruction,21,22);
+    int imm16 = select_bits(instruction, 5,20);
+	int rd    = select_bits(instruction,0,4);
+	int sf    = select_bits(instruction,31,31);
     int shift;
 
     if (sf == 0x1) {
@@ -77,12 +78,12 @@ void wide_move(int instruction, state_t *state) {
                 state->reg[rd] &= 0x0000FFFF;
             }
             break;
-        case 10:
+        case 2:
             state->reg[rd] = imm16; 
             break;
-        case 11:
-            int first_part = select_bits(state->reg[rd],hw*16+16,63,0)<<(hw*16+16); //sign may cause problem?
-            int second_part = select_bits(state->reg[rd],hw*16-1,0,0);
+        case 3:
+            int first_part = select_bits(state->reg[rd],hw*16+16,63)<<(hw*16+16); //sign may cause problem?
+            int second_part = select_bits(state->reg[rd],hw*16-1,0);
             state->reg[rd] = first_part + (imm16<<=(hw*16)) + second_part;
             break;
         break;
@@ -91,4 +92,5 @@ void wide_move(int instruction, state_t *state) {
     if (sf == 0x0) {
         state->reg[rd] &= 0x0000FFFF;
     }
+    return 0;
 }

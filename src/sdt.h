@@ -1,3 +1,3 @@
 #include "emulate.h"
 
-void sdt(int instruction, state_t *state, char *mem);
+char sdt(int instruction, state_t *state, char *mem);
