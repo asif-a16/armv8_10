@@ -29,9 +29,8 @@ void printBoard(piece_t *board){
 int main(void){
     int turn = WHITE;
     int mate = FALSE;
-    int isWhiteCastled = FALSE;
-    int isBlackCastled = FALSE;
+    int whiteCanCastle = TRUE;
+    int blackCanCastle = TRUE;
     piece_t board[] = startPos;
     printBoard(board);
-    printf("%d",validmove(board,P,30));
 }
