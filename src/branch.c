@@ -14,7 +14,11 @@ void branch(int instr, state_t *state, char *mem) {
     }
 }
 
-char matches_condition(char cond, )
+char matches_condition(char cond, state_t *state) {
+  switch(cond) {
+    
+  }
+}
 
 int main (void) {
     state_t state = {

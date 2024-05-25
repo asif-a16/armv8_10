@@ -1,3 +1,5 @@
+#include "emulate.h"
+
 #define opc_mask   0x60000000
 #define sh_mask    0x00400000
 #define imm12_mask 0x003FFC00
@@ -23,19 +25,19 @@ void arithmetic(int instruction, state_t *state, char *mem) {
     }
 
 	if (masked >> 1 == 0) { //add
-        result = state.reg[rn] + imm12;
+        result = state->reg[rn] + imm12;
 	} else { //sub
-        result = state.reg[rn] - imm12;
+        result = state->reg[rn] - imm12;
     }
     
     if ((masked & 0x1) == 1) {
         if (result == 0x0) {
-            pstate |= ZRO;
+            state->pstate |= ZRO;
         }
         //may destroy us in the future
     }
     if (sf == 0x0 && ((result & 0x0000FFFF) != result )) {
-        printf("bruh writing 64 bit into 32 is CRAZY")
+        printf("bruh writing 64 bit into 32 is CRAZY");
     }
 
 }
