@@ -35,7 +35,7 @@ void imm_arithmetic(int instruction, state_t *state) {
         result = state->reg[rn] - imm12;
     }
     
-    if ((opc & 0x1) == 1) {
+    if ((opc & 0x1) == 1) { //set flag command
         if (result == 0x0) {
             state->pstate |= ZRO;
         }
