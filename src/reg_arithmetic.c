@@ -87,12 +87,13 @@ void al_shift(int instruction, state_t state) { //does not include bitwise negat
 }
 
 void reg_arithmetic(int instruction, state_t state) {
-    int opc     = select_bits(instruction,29,30,0);    
-    int rm      = select_bits(instruction,16,20,0);
-    int rn      = select_bits(instruction,5,9,0);
-    int rd      = select_bits(instruction,0,4,0);
+    int opc = select_bits(instruction,29,30,0);    
+    int rm  = select_bits(instruction,16,20,0);
+    int rn  = select_bits(instruction,5,9,0);
+    int rd  = select_bits(instruction,0,4,0);
 
     al_shift(instruciton,state);
+
 
     if (opc >> 1 == 0) { //add
         result = state->reg[rn] + state->reg[rm];
@@ -116,40 +117,41 @@ void reg_logical(int instruction, state_t state) { //need to include the fact th
     int rd  = select_bits(instruction,0,4,0);
 
     al_shift(instruciton,state);
-
-    switch(opc) {
-        case 1:
-            if (n == 0) {
-                state->reg[rd] = state->reg[rn] | state->reg[rm];
-            } else {
-                state->reg[rd] = state->reg[rn] | ~(state->reg[rm]);
-            }
-        case 2:
-            if (n == 0) {
-                state->reg[rd] = state->reg[rn] ^ state->reg[rm];
-            } else {
-                state->reg[rd] = state->reg[rn] ^ ~(state->reg[rm]);
-            }
-        case 0:
-        case 3:
-            if (n == 0) {
-                state->reg[rd] = state->reg[rn] & state->reg[rm];
-            } else {
-                state->reg[rd] = state->reg[rn] & ~(state->reg[rm]);
-            }
-            if (opc == 3) {
-                sign = find_sign(sf,state->reg[rd]);
-                if (sign == 0) {
-                    state->pstate&~(NEG);
+    if (rd != 0x1F) {
+        switch(opc) {
+            case 1:
+                if (n == 0) {
+                    state->reg[rd] = state->reg[rn] | state->reg[rm];
                 } else {
-                    state->pstate|NEG;
+                    state->reg[rd] = state->reg[rn] | ~(state->reg[rm]);
                 }
-                if (state->reg[rd] == 0) {
-                    state->pstate|ZRO;
+            case 2:
+                if (n == 0) {
+                    state->reg[rd] = state->reg[rn] ^ state->reg[rm];
+                } else {
+                    state->reg[rd] = state->reg[rn] ^ ~(state->reg[rm]);
                 }
-                state->pstate&~(CAR)&~(OVF);
-            } 
-    }    
+            case 0:
+            case 3:
+                if (n == 0) {
+                    state->reg[rd] = state->reg[rn] & state->reg[rm];
+                } else {
+                    state->reg[rd] = state->reg[rn] & ~(state->reg[rm]);
+                }
+                if (opc == 3) {
+                    sign = find_sign(sf,state->reg[rd]);
+                    if (sign == 0) {
+                        state->pstate&~(NEG);
+                    } else {
+                        state->pstate|NEG;
+                    }
+                    if (state->reg[rd] == 0) {
+                        state->pstate|ZRO;
+                    }
+                    state->pstate&~(CAR)&~(OVF);
+                } 
+        } 
+    }
 }//remeber cleansing upper half if 32 bits
 
 
@@ -167,5 +169,5 @@ void reg_multiply(int isntruction, state_t state) { //need to include zero regis
     } else {
         state->reg[rd] = state->reg[ra] + value;
     }
-    
+
 }
