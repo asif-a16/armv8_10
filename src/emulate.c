@@ -6,7 +6,7 @@
 #include <sys/stat.h>
 #include <sys/mman.h>
 #include "emulate.h"
-#include "dec_exe.c"
+#include "execute.c"
 
 #define MEM_SIZE 2*2^20
 
@@ -84,11 +84,7 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-  state_t state = {
-    .reg = {1, 2, 3, 4, 5, 6},
-    .pc = 12,
-    .pstate = 0xd
-  }; 
+  state_t state = execute(mem); 
 
   debug_state(output, state, mem);
 
