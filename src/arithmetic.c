@@ -32,7 +32,6 @@ char arithmetic(int instruction, state_t *state) {
 
     int carry = 0;
 
-
 	if (opc >> 1 == 0) { //add
         result = state->reg[rn] + imm12;
         if (sf == 0) {
@@ -46,17 +45,17 @@ char arithmetic(int instruction, state_t *state) {
         if (sf == 0) {
             result &= 0x0000FFFF;
         }
-        if (state->reg[rn] < imm12) {
+        if (state->reg[rn] >= imm12) {
             carry = 1;
         }
     }
     
-    if ((opc & 0x1) == 1) { //set flag command
+    if (opc & 0x1) { //set flag command
         if (result == 0x0) {
             state->pstate |= ZRO;
         }
         //may destroy us in the future
-        if (carry == 1) {
+        if (carry) {
             state->pstate |= CAR;
         } else {
             state->pstate |= ~CAR;

@@ -20,6 +20,8 @@ char branch(int instr, state_t *state) {
       case 1: // Conditional
         if(matches_condition(instr, state) ^ (instr & 1)) {
           state->pc += select_bits(instr, 5, 23) * 4;
+        } else {
+          state-> pc += 4;
         }
         return 0;
       case 3: // Register

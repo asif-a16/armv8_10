@@ -115,14 +115,14 @@ char reg_arithmetic(int instr, state_t *state) {
         if (sf == 0) {
             result &= 0x0000FFFF;
         }
-        if (state->reg[rn] < state->reg[rm]) {
+        if (state->reg[rn] >= state->reg[rm]) {
             carry = 1;
         }
     }
 
     printf("S: %x\n", state->pstate);
 
-    if ((opc & 0x1) == 1) { //sets condition flags
+    if (opc & 0x1) { //sets condition flags
         state->pstate = 0;
         if (result == 0x0) {
             state->pstate |= ZRO;
@@ -131,7 +131,7 @@ char reg_arithmetic(int instr, state_t *state) {
             state->pstate |= NEG;
         } 
         
-        if (carry == 1) {
+        if (carry) {
             state->pstate |= CAR;
         }
 
