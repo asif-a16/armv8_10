@@ -100,14 +100,13 @@ char reg_arithmetic(int instr, state_t *state) {
     printf("%x\n", instr);
 
     al_shift(instr,state);
-    int carry;
+    int carry = 0;
     long result;
     if (opc >> 1 == 0) { //add
         result = state->reg[rn] + state->reg[rm];
         if (sf == 0) {
             result &= 0x0000FFFF;
         }
-        carry = 0;
         if (result < state->reg[rm]) {
             carry = 1;
         }
@@ -116,9 +115,8 @@ char reg_arithmetic(int instr, state_t *state) {
         if (sf == 0) {
             result &= 0x0000FFFF;
         }
-        carry = 1;
         if (state->reg[rn] < state->reg[rm]) {
-            carry = 0;
+            carry = 1;
         }
     }
 
@@ -133,7 +131,7 @@ char reg_arithmetic(int instr, state_t *state) {
             state->pstate |= NEG;
         } 
         
-        if (carry == 0) {
+        if (carry == 1) {
             state->pstate |= CAR;
         }
 
