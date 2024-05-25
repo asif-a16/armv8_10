@@ -1,8 +1,26 @@
-void addElement(int* arr, int* size, int maxSize, int element) {
-    if (*size < maxSize) {
-        arr[*size] = element;
-        (*size)++;
+#include <stdio.h>
+
+void addElement(int* arr, int maxSize, int element) {
+    int size = 0;
+
+    while (arr[size] != '\0') {
+        size++;
     }
+    if (size < maxSize) {
+        arr[size] = element;
+    }
+}
+
+void printArray(int* array) {
+    int size = 0;
+    while (array[size] != '\0') {
+        size++;
+    }
+    printf("Array: ");
+    for (int i = 0; i < size; i++) {
+        printf("%d ", array[i]);
+    }
+    printf("\n");
 }
 
 int* mergeArrays(int* arr1, int* arr2) {
