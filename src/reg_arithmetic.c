@@ -89,27 +89,59 @@ char al_shift(int instr, state_t *state) { //does not include bitwise negated in
     return 0;
 }
 
+
 char reg_arithmetic(int instr, state_t *state) {
+    int sf      = select_bits(instr,31,31);
     int opc     = select_bits(instr,29,30);    
     int rm      = select_bits(instr,16,20);
     int rn      = select_bits(instr,5,9);
     int rd      = select_bits(instr,0,4);
 
     al_shift(instr,state);
-
+    int carry;
     long result;
     if (opc >> 1 == 0) { //add
         result = state->reg[rn] + state->reg[rm];
+        if (sf == 0) {
+            result &= 0x0000FFFF;
+        }
+        carry = 0;
+        if (result < state->reg[rm]) {
+            carry = 1;
+        }
 	} else { //sub
         result = state->reg[rn] - state->reg[rm];
+        if (sf == 0) {
+            result &= 0x0000FFFF;
+        }
+        carry = 1;
+        if (state->reg[rn] < state->reg[rm]) {
+            carry = 0;
+        }
     }
     if ((opc & 0x1) == 1) { //sets condition flags
         if (result == 0x0) {
             state->pstate |= ZRO;
         }
+        if (find_sign(sf,result) == 1) {
+            state->pstate |= NEG;
+        } else {
+            state->pstate |= ~NEG;
+        }
+        
+        if (carry == 0) {
+            state->pstate |= CAR;
+        } else {
+            state->pstate |= ~CAR;
+        }
+
         //may destroy us in the future
     }
     state->reg[rd] = result;
+
+    if (sf==0) {
+        state->reg[rd] &= 0x0000FFFF;
+    }
     return 0;
 }
 

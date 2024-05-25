@@ -30,10 +30,27 @@ char arithmetic(int instruction, state_t *state) {
         imm12 <<= 12;
     }
 
+    int carry;
+
+
 	if (opc >> 1 == 0) { //add
         result = state->reg[rn] + imm12;
+        if (sf == 0) {
+            result &= 0x0000FFFF;
+        }
+        carry = 0;
+        if (result < imm12) {
+            carry = 1;
+        }
 	} else { //sub
         result = state->reg[rn] - imm12;
+        if (sf == 0) {
+            result &= 0x0000FFFF;
+        }
+        carry = 1;
+        if (state->reg[rn] < imm12) {
+            carry = 0;
+        }
     }
     
     if ((opc & 0x1) == 1) { //set flag command
@@ -41,7 +58,13 @@ char arithmetic(int instruction, state_t *state) {
             state->pstate |= ZRO;
         }
         //may destroy us in the future
+        if (carry == 0) {
+            state->pstate |= CAR;
+        } else {
+            state->pstate |= ~CAR;
+        }
     }
+
     if (sf == 0x0 && ((result & 0x0000FFFF) != result )) {
         // printf("bruh writing 64 bit into 32 is CRAZY");
         return 1;
