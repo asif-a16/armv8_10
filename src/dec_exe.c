@@ -27,7 +27,7 @@ char four_set(int instruction) {
 	} else if ((instruction & b_mask) == branches) {
 		return 'b';
 	}
-	return 'e' //error
+	return 'e'; //error
 }
 
 char opi(int instruction) {
@@ -37,7 +37,7 @@ char opi(int instruction) {
 	} else if (masked == opi_wide) {
 		return 'w';
 	}
-	return 'e' // error
+	return 'e'; // error
 }
 
 void dec_exe(int instruction, state_t *state, char *mem) {
