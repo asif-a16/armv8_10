@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "piece.h"
+#include "moves.c"
 #define WHITE 0
 #define BLACK 1
 #define FALSE 0
@@ -33,7 +33,5 @@ int main(void){
     int isBlackCastled = FALSE;
     piece_t board[] = startPos;
     printBoard(board);
-    while(mate == FALSE){
-        if (turn == WHITE) { turn = BLACK; } else { turn = WHITE; }
-    }
+    printf("%d",validmove(board,P,30));
 }
