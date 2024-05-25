@@ -49,6 +49,7 @@ void dec_exe(int instruction, state_t *state, char *mem) {
 					//imm_arithmetic(instruction, state, char *mem)	
 				case 'w':
 				case 'e': //error
+        break;
 			}
 
 		case 'r': //data processing instruction (register)
@@ -60,8 +61,4 @@ void dec_exe(int instruction, state_t *state, char *mem) {
 		case 'e': //error
 			break; 
 	}
-}
-
-int main() {
-	return 0;
 }
