@@ -113,7 +113,7 @@ char reg_arithmetic(int instr, state_t *state) {
     state->pstate += NEG * (result < 0);
     if (opc >> 1) {
       // Sub
-      state->pstate += CAR * (rnval >= shifted);
+      state->pstate += CAR * ((unsigned long)rnval >= (unsigned long)shifted);
       state->pstate += OVF * ((rnval > 0 && shifted < 0 && result < 0) || (rnval < 0 && shifted > 0 && result > 0));
     } else {
       // Add
