@@ -86,7 +86,7 @@ long al_shift(int instr, state_t *state) {  // does not include bitwise negated 
         break;
       case 3:
         if (al == 0) {
-          result = ror(sf, state->reg[rm], operand);
+          result = ror(sf,*select_reg(rm, state), operand);
           break;
         }
       default:
