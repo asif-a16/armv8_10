@@ -1,6 +1,6 @@
-//
-// Created by a on 5/26/24.
-//
+#include "arrays.h"
+#include "board.h"
+
 FixedArray *rmove(piece_t *board, piece_t rook, int pos, FixedArray *validmoves){
     int NPossibleMoves[] = {pos+8,pos+16,pos+24,pos+32,pos+40,pos+48,pos+56};
     int EPossibleMoves[] = {pos+1,pos+2, pos+3, pos+4, pos+5, pos+6, pos+7};
