@@ -107,7 +107,7 @@ char reg_arithmetic(int instr, state_t *state) {
     if (sf == 0) {
       result &= thirty_two_bit_mask;
     }
-    if (extended_num(sf,result) < shifted) {
+    if (overflowed(*select_reg(rn, state), shifted, result, 1)) {
       carry = 1;
     }
   } else {  // sub

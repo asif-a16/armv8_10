@@ -37,7 +37,7 @@ char imm_arithmetic(int instr, state_t *state) {
     if (sf == 0) {
       result &= thirty_two_bit_mask;
     }
-    if (extended_num(sf,result) < imm12) {
+    if (overflowed(*select_reg(rn, state), imm12, result, 1)) {
       carry = 1;
     }
   } else {  // sub
