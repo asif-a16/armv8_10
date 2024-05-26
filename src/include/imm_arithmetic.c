@@ -84,9 +84,11 @@ char wide_move(int instr, state_t *state) {
       imm16 <<= shift;
     }
   }
+  printf("sf is: %d\n", sf);
   printf("the value of hw is: %d\n",hw);
   printf("current value of state->reg[rd]: %ld\n",state->reg[rd]);
   printf("current value of imm16: %d\n",imm16);
+  printf("opc is: %d\n", opc);
   switch (opc) {
     case 0:
       state->reg[rd] = ~imm16;

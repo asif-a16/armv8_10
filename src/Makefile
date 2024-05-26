@@ -10,7 +10,7 @@ CFLAGS  ?= -std=c17 -g\
 all: assemble emulate chess
 
 assemble: assemble.o
-emulate: include/utils.o include/branch.o include/branch.o include/imm_arithmetic.o include/reg_arithmetic.o include/sdt.o execute.o emulate.o 
+emulate: include/utils.o include/branch.o include/branch.o include/imm_arithmetic.o include/reg_arithmetic.o include/sdt.o include/execute.o emulate.o 
 chess: chess/board.o
 
 clean:
