@@ -21,7 +21,7 @@ char branch(int instr, state_t *state) {
       state->pc += select_bits(instr, 0, 25) * 4;
       return 0;
     case 1:  // Conditional
-      if (matches_condition(instr, state) ^ (instr & 1)) {
+      if ((matches_condition(instr, state) > 0) ^ (instr % 2)) {
         state->pc += select_bits(instr, 5, 23) * 4;
       } else {
         state->pc += 4;
