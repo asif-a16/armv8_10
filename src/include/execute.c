@@ -57,6 +57,9 @@ char dec_exe(int instr, state_t *state, char *mem) {
   int ret = dec_exe_int(instr, state, mem);
   state->pc += 4;
   state->zero = 0;
+  if (ret) {
+    fprintf(stderr, "CRASHED! With instr: %x\n", instr);
+  }
   return ret;
 }
 

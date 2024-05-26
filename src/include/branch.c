@@ -1,6 +1,7 @@
 #include "branch.h"
 #include "emulate.h"
 #include "utils.h"
+#include <stdio.h>
 
 char matches_condition(int instr, state_t *state) {
   switch (select_bits(instr, 1, 3)) {
@@ -16,6 +17,9 @@ char matches_condition(int instr, state_t *state) {
 }
 
 char branch(int instr, state_t *state) {
+
+  printf("BRANCH WITH PSTATE: %x", state->pstate);
+
   switch (select_bits(instr, 30, 31)) {
     case 0:  // Unconditional
       state->pc += select_bits(instr, 0, 25) * 4;
