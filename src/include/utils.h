@@ -11,3 +11,5 @@ long extended_num(int sf, long number);  // gives number in 32 bits if sf == 0, 
 long sign_extend(int simm, int n);
 
 long select_bits_long(long input, char start, char end);
+
+int find_sign(int sf, long value);

@@ -30,3 +30,7 @@ long sign_extend(int simm, int n) {
 
   return (long)simm;
 }
+
+int find_sign(int sf, long value) {
+  return (sf ? value : (int)value) < 0;
+}

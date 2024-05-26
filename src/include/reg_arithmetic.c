@@ -7,17 +7,13 @@
 
 /// data processing instr (register)
 
-int find_sign(int sf, long value) {
-  return (sf ? value : (int)value) < 0;
-}
-
 long lsl(int sf, long value, int num) {
   value <<= num;
   return sf ? value : (int)value;
 }
 
 long lsr(int sf, long value, int num) {
-  return sf ? (unsigned long) value >> num : (unsigned int) value >> num;
+  return sf ? (unsigned long)value >> num : (unsigned int)value >> num;
 }
 
 long asr(int sf, long value, int num) {
@@ -75,6 +71,10 @@ char reg_arithmetic(int instr, state_t *state) {
   long rnval = *select_reg(rn, state);
   long result = rnval + (opc >> 1 ? -shifted : shifted);
 
+  printf("%ld\n", rnval);
+  printf("%ld\n", shifted);
+  printf("%ld\n", result);
+
   if (sf == 0) {
     result = (int)result;
   }
@@ -86,11 +86,11 @@ char reg_arithmetic(int instr, state_t *state) {
     if (opc >> 1) {
       // Sub
       state->pstate += CAR * ((unsigned long)rnval >= (unsigned long)shifted);
-      state->pstate += OVF * ((rnval > 0 && shifted < 0 && result < 0) || (rnval < 0 && shifted > 0 && result > 0));
+      state->pstate += OVF * ((!find_sign(sf, rnval) && find_sign(sf, shifted) && find_sign(sf, result)) || (find_sign(sf, rnval) && !find_sign(sf, shifted) && !find_sign(sf, result)));
     } else {
       // Add
       state->pstate += CAR * ((unsigned long)result < (unsigned long)rnval);
-      state->pstate += OVF * ((rnval > 0 && shifted > 0 && result < 0) || (rnval < 0 && shifted < 0 && result > 0));
+      state->pstate += OVF * ((!find_sign(sf, rnval) && !find_sign(sf, shifted) && find_sign(sf, result)) || (find_sign(sf, rnval) && find_sign(sf, shifted) && !find_sign(sf, result)));
     }
   }
 

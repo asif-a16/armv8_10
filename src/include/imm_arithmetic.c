@@ -31,15 +31,15 @@ char imm_arithmetic(int instr, state_t *state) {
   if (opc & 0x1) {  // set flag command
     state->pstate = 0;
     state->pstate += ZRO * (result == 0);
-    state->pstate += NEG * (result < 0);
+    state->pstate += NEG * find_sign(sf, result);
     if (opc >> 1) {
       // Sub
       state->pstate += CAR * ((unsigned long)rnval >= (unsigned long)imm12);
-      state->pstate += OVF * ((rnval > 0 && imm12 < 0 && result < 0) || (rnval < 0 && imm12 > 0 && result > 0));
+      state->pstate += OVF * ((!find_sign(sf, rnval) && find_sign(sf, imm12) && find_sign(sf, result)) || (find_sign(sf, rnval) && !find_sign(sf, imm12) && !find_sign(sf, result)));
     } else {
       // Add
       state->pstate += CAR * ((unsigned long)result < (unsigned long)rnval);
-      state->pstate += OVF * ((rnval > 0 && imm12 > 0 && result > 0) || (rnval < 0 && imm12 < 0 && result > 0));
+      state->pstate += OVF * ((!find_sign(sf, rnval) && !find_sign(sf, imm12) && find_sign(sf, result)) || (find_sign(sf, rnval) && find_sign(sf, imm12) && !find_sign(sf, result)));
     }
   }
 
