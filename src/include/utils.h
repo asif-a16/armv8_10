@@ -10,4 +10,4 @@ long extended_num(int sf, long number);//gives number in 32 bits if sf == 0, oth
 
 char overflowed(long num, long num2, long result, char sub) ; // return 1 if overflow, otherwise 0
 
-long simm(int x, int n);
+long sign_extend(int simm, int n);

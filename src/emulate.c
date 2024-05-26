@@ -8,8 +8,6 @@
 
 #include "include/execute.h"
 
-#define MEM_SIZE 2097152  // 2 MB
-
 char *create_mem(char *filename) {
   FILE *file;
   if ((file = fopen(filename, "r")) == NULL) {
