@@ -24,7 +24,7 @@ char imm_arithmetic(int instr, state_t *state) {
   long rnval = *select_reg(rn, state);
   result = rnval + (opc >> 1 ? -imm12 : imm12);
   if (sf == 0) {
-    result = (int) result;
+    result = (int)result;
   }
 
   if (opc & 0x1) {  // set flag command
@@ -67,12 +67,7 @@ char wide_move(int instr, state_t *state) {
       imm16 <<= shift;
     }
   }
-      //  printf("imm16: %lx\n",imm16);
-  // printf("sf is: %d\n", sf);
-  // printf("the value of hw is: %d\n",hw);
-  // printf("current value of state->reg[rd]: %ld\n",state->reg[rd]);
-  // printf("current value of imm16: %d\n",imm16);
-  // printf("opc is: %d\n", opc);
+
   switch (opc) {
     case 0:
       *select_reg(rd, state) = ~imm16;
@@ -81,16 +76,15 @@ char wide_move(int instr, state_t *state) {
       *select_reg(rd, state) = imm16;
       break;
     case 3:
-      long first_part = select_bits( *select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
-      long second_part = select_bits( *select_reg(rd, state), 0, hw * 16 - 1);
-      //  printf("second part: %lx\n",second_part);
-       *select_reg(rd, state) = first_part + imm16 + second_part;
+      long first_part = select_bits(*select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
+      long second_part = select_bits(*select_reg(rd, state), 0, hw * 16 - 1);
+      *select_reg(rd, state) = first_part + imm16 + second_part;
       break;
-    break;
+      break;
   }
 
   if (sf == 0x0) {
-     *select_reg(rd, state) &= thirty_two_bit_mask;
+    *select_reg(rd, state) &= thirty_two_bit_mask;
   }
   return 0;
 }
