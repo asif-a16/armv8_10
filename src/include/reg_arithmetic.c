@@ -138,13 +138,7 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
   char sf = select_bits(instr, 31, 31);
   long shifted;
 
-  shifted = al_shift(instr, state);//retruns the shifted value from register (value in register remains unchanged)
-
-  if (sf == 0) {
-        *select_reg(rn, state) &= thirty_two_bit_mask;
-        shifted &= thirty_two_bit_mask;
-      }
-  
+  shifted = al_shift(instr, state);//retruns the shifted value from register (value in register remains unchanged)  
   switch (opc) {
     case 1:
       if (n == 0) {
@@ -166,30 +160,27 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
       } else {
          *select_reg(rd, state) = *select_reg(rn, state) & ~(shifted);
       }
-
-      if (opc == 3) {
-        state->pstate = 0;
-        int sign;
-        if (rd == ZERO_REG) {
-          sign = 0;
-        } else {
-          sign = find_sign(sf, state->reg[rd]);
-        }
-        if (sign == 1) {
-          state->pstate += NEG;
-        }
-        if (rd == ZERO_REG || state->reg[rd] == 0) {
-          state->pstate += ZRO;
-        }
-      }
       break;
     break;
-  }
+  }  
   if (sf == 0) {
     *select_reg(rd, state) &= thirty_two_bit_mask;
-    *select_reg(rn, state) &= thirty_two_bit_mask;
-    shifted &= thirty_two_bit_mask;
   }
+  if (opc == 3) {
+  state->pstate = 0;
+  int sign;
+  if (rd == ZERO_REG) {
+    sign = 0;
+  } else {
+    sign = find_sign(sf, state->reg[rd]);
+  }
+  if (sign == 1) {
+    state->pstate += NEG;
+  }
+  if (rd == ZERO_REG || state->reg[rd] == 0) {
+    state->pstate += ZRO;
+  }
+}
   return 0;
 }  // remeber cleansing upper half if 32 bits
 
