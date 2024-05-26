@@ -69,25 +69,13 @@ int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev){ //prev is the l
 }
 
 int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev){ //prev is the last double pawn push position
-    if (pos >= 24 && pos < 32) {
+    int isInFourthRank = pos >= 24 && pos < 32;
+    if (isInFourthRank) {
         return (pos + 8 == prev);
     } else {
         return 0;
     }
 }
-
-
-// int validMove(piece_t *board, piece_t piece, int pos, int *validmoves){
-//    if (pos >= 0 && pos < 64) {
-//        if (piece & 0b1000) {
-//            return !(board[pos] & 0b1000);
-//        } else {
-//            return board[pos] & 0b1000;
-//        }
-//    } else {
-//        return 0;
-//    }
-// }
 
 int *move(piece_t *board, int turn, int prev){
     return 0;
