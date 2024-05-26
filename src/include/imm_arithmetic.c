@@ -39,7 +39,7 @@ char imm_arithmetic(int instr, state_t *state) {
     } else {
       // Add
       state->pstate += CAR * ((unsigned long)result < (unsigned long)rnval);
-      state->pstate += OVF * ((rnval > 0 && imm12 > 0 && result < 0) || (rnval < 0 && imm12 < 0 && result > 0));
+      state->pstate += OVF * ((rnval > 0 && imm12 > 0 && result > 0) || (rnval < 0 && imm12 < 0 && result > 0));
     }
   }
 

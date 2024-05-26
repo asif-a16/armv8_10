@@ -8,21 +8,20 @@
 /// data processing instr (register)
 
 int find_sign(int sf, long value) {
-  return (sf ? value : (int) value) < 0;
+  return (sf ? value : (int)value) < 0;
 }
 
 long lsl(int sf, long value, int num) {
   value <<= num;
-  return sf ? value : (int) value;
+  return sf ? value : (int)value;
 }
 
 long lsr(int sf, long value, int num) {
-  long result = ((unsigned long)value) >> num;
-  return sf ? result : (int) result;
+  return sf ? (unsigned long) value >> num : (unsigned int) value >> num;
 }
 
 long asr(int sf, long value, int num) {
-  return (sf ? value : (int) value) >> num;
+  return (sf ? value : (int)value) >> num;
 }
 
 long ror(int sf, long value, int num) {
@@ -61,7 +60,7 @@ long al_shift(int instr, state_t *state) {  // does not include bitwise negated 
         }
     }
   }
-  
+
   return result;
 }
 
@@ -76,6 +75,9 @@ char reg_arithmetic(int instr, state_t *state) {
   long rnval = *select_reg(rn, state);
   long result = rnval + (opc >> 1 ? -shifted : shifted);
 
+  printf("%ld\n", rnval);
+   printf("%ld\n", shifted);
+
   if (sf == 0) {
     result = (int)result;
   }
@@ -83,7 +85,7 @@ char reg_arithmetic(int instr, state_t *state) {
   if (opc & 0x1) {  // set flag command
     state->pstate = 0;
     state->pstate += ZRO * (result == 0);
-    state->pstate += NEG * (result < 0);
+    state->pstate += NEG * find_sign(sf, result);
     if (opc >> 1) {
       // Sub
       state->pstate += CAR * ((unsigned long)rnval >= (unsigned long)shifted);
@@ -128,8 +130,9 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
       res = *select_reg(rn, state) & shifted;
       break;
   }
+
   if (sf == 0) {
-    res &= thirty_two_bit_mask;
+    res = (int)res;
   }
 
   if (opc == 3) {
@@ -137,6 +140,11 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
     state->pstate += NEG * find_sign(sf, res);
     state->pstate += ZRO * (res == 0);
   }
+
+  if (sf == 0) {
+    res &= thirty_two_bit_mask;
+  }
+
   *select_reg(rd, state) = res;
   return 0;
 }
