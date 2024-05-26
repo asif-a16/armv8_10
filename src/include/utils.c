@@ -2,8 +2,6 @@
 
 #include "../emulate.h"
 
-#define thirty_two_bit_mask 0x00000000FFFFFFFF
-
 // Inclusive
 int select_bits(int input, char start, char end) {
   unsigned int mask = ((1U << (end - start + 1)) - 1) << start;
@@ -18,7 +16,8 @@ long extended_num(int sf, long number) {
   return sf ? number : (int)number;
 }
 
-char overflowed(long num, long num2, long result) {  // return 1 if overflow, otherwise 0
+char overflowed(long num, long num2, long result, char sub) {  // return 1 if overflow, otherwise 0
+  if (!sub) num2 *= -1;
   if (num >= 0 && num2 >= 0 && result < 0) {
     return 1;
   }
@@ -26,4 +25,15 @@ char overflowed(long num, long num2, long result) {  // return 1 if overflow, ot
     return 1;
   }
   return 0;
+}
+
+long simm(int x, int n) {
+    unsigned long mask = (1U << n) - 1;
+    unsigned long value = x & mask;
+
+    if (value & (1U << (n - 1))) {
+        value |= ~mask;
+    }
+
+    return (long)value;
 }
