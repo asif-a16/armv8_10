@@ -1,16 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int getArraySize(int* array) {
-    int size = 0;
-    while (array[size] != '\0') {
-        size++;
-    }
-    return size;
-}
-
-int isInArray(int* array, int value) {
-    int size = getArraySize(array);
+int isInArray(int *array, int size, int value) {
     for (int i = 0; i < size; i++) {
         if (array[i] == value) {
             return 1;
@@ -19,15 +10,13 @@ int isInArray(int* array, int value) {
     return 0;
 }
 
-void addElement(int* arr, int maxSize, int element) {
-    int size = getArraySize(arr);
+void addElement(int* arr, int size, int maxSize, int element) {
     if (size < maxSize) {
         arr[size] = element;
     }
 }
 
-void printArray(int* array) {
-    int size = getArraySize(array);
+void printArray(int* array, int size) {
     printf("Array: ");
     for (int i = 0; i < size; i++) {
         printf("%d ", array[i]);
@@ -35,10 +24,8 @@ void printArray(int* array) {
     printf("\n");
 }
 
-int* mergeArrays(int* arr1, int* arr2) {
+int* mergeArrays(int* arr1, int size1, int* arr2, int size2) {
     static int mergedArray[28];
-    int size1 = getArraySize(arr1);
-    int size2 = getArraySize(arr2);
 
     for (int i = 0; i < size1; i++) {
         mergedArray[i] = arr1[i];
@@ -54,10 +41,7 @@ int compare(const void *a, const void *b) {
     return (*(int*)a - *(int*)b);
 }
 
-void intersect(int *arr1, int *arr2, int *result, int *returnSize) {
-    int size1 = getArraySize(arr1);
-    int size2 = getArraySize(arr2);
-
+void intersect(int *arr1, int size1, int *arr2, int size2, int *result, int *returnSize) {
     qsort(arr1, size1, sizeof(int), compare);
     qsort(arr2, size2, sizeof(int), compare);
 
