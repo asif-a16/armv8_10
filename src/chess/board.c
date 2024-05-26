@@ -1,11 +1,6 @@
 #include <stdio.h>
 #include "board.h"
 #include "moves.h"
-
-#define WHITE 0
-#define BLACK 1
-#define FALSE 0
-#define TRUE  1
 #define startPos {          \
      3, 2, 4, 1, 5, 4, 2, 3,\
      0, 0, 0, 0, 0, 0, 0, 0,\
@@ -27,17 +22,4 @@ void printBoard(piece_t *board) {
         }
         printf("\n");
     }
-}
-
-int main(void) {
-    // Use #DEFINE for these.
-    // otherwise make is sadge :(
-
-    // int turn = WHITE;
-    // int mate = FALSE;
-    // int whiteCanCastle = TRUE;
-    // int blackCanCastle = TRUE;
-    piece_t board[] = startPos;
-    printBoard(board);
-    printf("%d",validmove(board,P,30));
 }
