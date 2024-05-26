@@ -268,7 +268,7 @@ FixedArray qmove(piece_t *board, piece_t queen, int pos, FixedArray *validmoves)
     );
 }
 
-int *kmove(piece_t *board, piece_t king, int pos, FixedArray *validmoves){
+FixedArray *kmove(piece_t *board, piece_t king, int pos, FixedArray *validmoves){
     int possiblemoves[] = {pos+8,pos+9,pos+1,pos-7,pos-8,pos-9,pos-1,pos+7};
 
     for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
