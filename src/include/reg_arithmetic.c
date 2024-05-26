@@ -157,8 +157,7 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
   shifted = al_shift(instr, state);//retruns the shifted value from register (value in register remains unchanged)
 
   if (sf == 0) {
-        shifted &= thirty_two_bit_mask;
-        shifted &= thirty_two_bit_mask;
+        *select_reg(rn, state) &= thirty_two_bit_mask;
         shifted &= thirty_two_bit_mask;
       }
   
@@ -185,21 +184,19 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
       }
 
       if (opc == 3) {
+        state->pstate = 0;
         int sign;
         if (rd == ZERO_REG) {
           sign = 0;
         } else {
           sign = find_sign(sf, state->reg[rd]);
         }
-        if (sign == 0) {
-          state->pstate &= ~NEG;
-        } else {
-          state->pstate |= NEG;
+        if (sign == 1) {
+          state->pstate += NEG;
         }
         if (rd == ZERO_REG || state->reg[rd] == 0) {
-          state->pstate |= ZRO;
+          state->pstate += ZRO;
         }
-        state->pstate &= ~(CAR | OVF);
       }
       break;
     break;
