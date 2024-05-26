@@ -1,5 +1,6 @@
 #include "imm_arithmetic.h"
 
+#include <stdio.h>
 #include "emulate.h"
 #include "utils.h"
 
@@ -83,23 +84,22 @@ char wide_move(int instr, state_t *state) {
       imm16 <<= shift;
     }
   }
-
+  printf("the value of hw is: %d\n",hw);
+  printf("current value of state->reg[rd]: %ld\n",state->reg[rd]);
+  printf("current value of imm16: %d\n",imm16);
   switch (opc) {
     case 0:
-      state->reg[rd] = ~(imm16 <<= shift);
-      if (sf == 0x1) {
-        state->reg[rd] &= 0x0000FFFF;
-      }
+      state->reg[rd] = ~imm16;
       break;
     case 2:
       state->reg[rd] = imm16;
       break;
     case 3:
       int first_part = select_bits(state->reg[rd], hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
-      int second_part = select_bits(state->reg[rd], hw * 16 - 1, 0);
+      int second_part = select_bits(state->reg[rd], 0, hw * 16 - 1);
       state->reg[rd] = first_part + (imm16 <<= (hw * 16)) + second_part;
       break;
-      break;
+    break;
   }
 
   if (sf == 0x0) {

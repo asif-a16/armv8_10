@@ -82,9 +82,8 @@ int main(int argc, char **argv) {
     fprintf(stderr, "Output filename invalid.\n");
     return 1;
   }
-
+  
   state_t state = execute(mem);
-
   debug_state(output, state, mem);
 
   return EXIT_SUCCESS;

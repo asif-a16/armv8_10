@@ -5,6 +5,7 @@
 #include "reg_arithmetic.h"
 #include "sdt.h"
 #include "utils.h"
+#include <stdio.h>
 
 int fetch(state_t *state, char *mem) {
   return *((int *)(mem + state->pc));
@@ -18,6 +19,8 @@ char dec_exe_int(int instr, state_t *state, char *mem) {
           return imm_arithmetic(instr, state);
         case 5:
           return wide_move(instr, state);
+        default:
+          return 1;
       }
       break;
     case 5:
@@ -57,6 +60,7 @@ char dec_exe(int instr, state_t *state, char *mem) {
 }
 
 state_t execute(char *mem) {
+          printf("helllllo\n");
   state_t state = {.pstate = 0x4};
   while (!dec_exe(fetch(&state, mem), &state, mem)) {
   }
