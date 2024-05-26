@@ -8,8 +8,7 @@
 /// data processing instr (register)
 
 int find_sign(int sf, long value) {
-  int w = sf ? 63 : 31;
-  return select_bits(value, w, w);
+  return (sf ? value : (int) value) < 0;
 }
 
 long lsl(int sf, long value, int num) {
@@ -23,10 +22,7 @@ long lsr(int sf, long value, int num) {
 }
 
 long asr(int sf, long value, int num) {
-  if (sf) {
-    return (value >> num);
-  }
-  return (int)value >> num;
+  return (sf ? value : (int) value) >> num;
 }
 
 long ror(int sf, long value, int num) {

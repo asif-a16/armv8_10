@@ -23,6 +23,7 @@ char imm_arithmetic(int instr, state_t *state) {
 
   long rnval = *select_reg(rn, state);
   result = rnval + (opc >> 1 ? -imm12 : imm12);
+
   if (sf == 0) {
     result = (int)result;
   }
@@ -79,7 +80,6 @@ char wide_move(int instr, state_t *state) {
       long first_part = select_bits_long(*select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
       long second_part = select_bits_long(*select_reg(rd, state), 0, hw * 16 - 1);
       *select_reg(rd, state) = first_part + imm16 + second_part;
-      break;
       break;
   }
 
