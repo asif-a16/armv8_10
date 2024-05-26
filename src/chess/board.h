@@ -24,7 +24,7 @@ typedef enum {
     k = 13
 } piece_t;
 
-const char pieceChar(piece_t piece){
+char getPieceChar(piece_t piece){
     switch(piece){
         case P:  return 'P';
         case Q:  return 'Q';

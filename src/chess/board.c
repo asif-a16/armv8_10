@@ -1,3 +1,7 @@
+#include <stdio.h>
+#include "board.h"
+#include "moves.h"
+
 #define WHITE 0
 #define BLACK 1
 #define FALSE 0
@@ -13,14 +17,12 @@
     11,10,12, 9,13,12,10,11 \
 }
 
-#include <stdio.h>
-#include "board.h"
-#include "moves.h"
-
 void printBoard(piece_t *board) {
-    for(int i = 0; i < 8; i++){
-        for(int j = 0; j < 8; j++){
-            printf("%c",pieceChar(board[((56 - (i * 8)) + j)]));
+    for (int i = 0; i < 8; i++) {
+        int reverseRow = 7 - i;
+        for (int j = 0; j < 8; j++) {
+            int index = reverseRow * 8 + j;
+            printf("%c", getPieceChar(board[index]));
             printf(",");
         }
         printf("\n");
