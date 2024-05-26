@@ -1,4 +1,5 @@
 #include "utils.h"
+
 #include "../emulate.h"
 
 #define thirty_two_bit_mask 0x00000000FFFFFFFF
@@ -9,21 +10,15 @@ int select_bits(int input, char start, char end) {
   return (input & mask) >> start;
 }
 
-long *select_reg(int reg, state_t * state) {
-  if (reg == ZERO_REG) {
-    return &state->zero;
-  }
-  return &state->reg[reg];
+long *select_reg(int reg, state_t *state) {
+  return reg ^ ZERO_REG ? &state->reg[reg] : &state->zero;
 }
 
 long extended_num(int sf, long number) {
-  if (sf) {
-    return number;
-  }
-  return ((int) number);
+  return sf ? number : (int)number;
 }
 
-char overflowed(long num, long num2, long result) { // return 1 if overflow, otherwise 0
+char overflowed(long num, long num2, long result) {  // return 1 if overflow, otherwise 0
   if (num >= 0 && num2 >= 0 && result < 0) {
     return 1;
   }

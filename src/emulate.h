@@ -5,7 +5,6 @@
 #define ZRO 0x4
 #define CAR 0x2
 #define OVF 0x1
-// pstate = NZCV
 
 #define ZERO_REG 0x1F
 
