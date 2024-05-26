@@ -1,2 +1,15 @@
-int* mergeArrays(int* arr1, int* arr2);
-int addElement(int* arr, int *size, int maxSize, int element);
+#ifndef ARRAYS_H
+#define ARRAYS_H
+
+#define MAX_SIZE 28
+
+typedef struct {
+    int array[MAX_SIZE];
+    int size;
+} FixedArray;
+
+void addElement(FixedArray *fa, int element);
+FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2);
+void initFixedArray(FixedArray *fa);
+
+#endif

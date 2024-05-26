@@ -69,7 +69,7 @@ int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev){ //prev is the l
 }
 
 int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev){ //prev is the last double pawn push position
-    int isInFourthRank = pos >= 24 && pos < 32;
+    int isInFourthRank = pos >= 16 && pos < 24;
     if (isInFourthRank) {
         return (pos + 8 == prev);
     } else {
@@ -85,12 +85,12 @@ int *move(piece_t *board, int turn, int prev){
     return 0;
 }
 
-int *wpmove(piece_t *board, piece_t pawn, int pos, int *validmoves, int *validMovesSize, int prev){ //Return a list of possible moves for that singular pawn
-    int possiblePushes[] = {pos+8};
+int *wpmove(piece_t *board, piece_t pawn, int pos, FixedArray *validmoves, int prev) { //Return a list of possible moves for that singular pawn
+    int possiblePushes[] = {pos+8,-1};
     int possibleCaptures[] = {pos+7, pos+9};
     int pawnHasNotBeenMoved = pos >= 8 && pos < 16;
     if (pawnHasNotBeenMoved){
-        addElement(possiblePushes,1,28,pos+16);
+        possiblePushes[1] = pos+16;
         int isBlocked = 0;
         int i = 0;
         while (i < 2 && !isBlocked){
@@ -193,7 +193,7 @@ int *rmove(piece_t *board, piece_t rook, int pos, int *validmoves, int *validMov
     return validmoves;
 }
 
-int *bmove(piece_t *board, piece_t bishop, int pos, int *validmoves, int *validMovesSize){
+int *bmove(piece_t *board, piece_t bishop, int pos, FixedArray *validmoves, int *validMovesSize){
     int possiblemoves[] = {
         pos+9,pos+18,pos+27,pos+36,pos+45,pos+54,pos+63,
         pos-7,pos-14,pos-21,pos-28,pos-35,pos-42,pos-49,
@@ -246,11 +246,11 @@ int *qmove(piece_t *board, piece_t queen, int pos, int *validmoves, int *validMo
     return mergeArrays(bmove(board,queen,pos, validmoves, validMovesSize),rmove(board,queen,pos, validmoves, validMovesSize));
 }
 
-int *kmove(piece_t *board, piece_t king, int pos, int *validmoves){
+int *kmove(piece_t *board, piece_t king, int pos, int *validmoves, int *validMovesSize){
     int possiblemoves[] = {pos+8,pos+9,pos+1,pos-7,pos-8,pos-9,pos-1,pos+7};
 
     for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
-        if(validMove(board,king,possiblemoves[i])) {addElement(validmoves,28,possiblemoves[i]);}
+        if(validMove(board,king,possiblemoves[i])) {addElement(validmoves,validMovesSize,28,possiblemoves[i]);}
     }
     return validmoves;
 }
