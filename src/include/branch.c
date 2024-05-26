@@ -19,11 +19,11 @@ char matches_condition(int instr, state_t *state) {
 char branch(int instr, state_t *state) {
   switch (select_bits(instr, 30, 31)) {
     case 0:  // Unconditional
-      state->pc += select_bits(instr, 0, 25) * 4;
+      state->pc += simm(select_bits(instr, 0, 25), 26) * 4;
       return 0;
     case 1:  // Conditional
       if ((matches_condition(instr, state) > 0) ^ (instr % 2)) {
-        state->pc += select_bits(instr, 5, 23) * 4;
+        state->pc += simm(select_bits(instr, 5, 23), 19) * 4;
       } else {
         state->pc += 4;
       }

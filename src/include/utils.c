@@ -27,3 +27,14 @@ char overflowed(long num, long num2, long result) {  // return 1 if overflow, ot
   }
   return 0;
 }
+
+int simm(int x, int n) {
+    unsigned int mask = (1U << n) - 1;
+    unsigned int value = x & mask;
+
+    if (value & (1U << (n - 1))) {
+        value |= ~mask;
+    }
+
+    return (int)value;
+}

@@ -33,7 +33,7 @@ char sdt(int instr, state_t *state, char *mem) {
       } else {
         // IMPORTANT! I am adding it before applying the actual load / store here.
         // This is not what it says in the spec, but I dont think it matters. I may be wrong - tom.
-        int simm9 = select_bits(instr, 12, 20);
+        int simm9 = simm(select_bits(instr, 12, 20), 9);
         *select_reg(select_bits(instr, 5, 9), state) += simm9;
         if (instr & 1 << 11) {
           // Pre-Index
@@ -51,7 +51,7 @@ char sdt(int instr, state_t *state, char *mem) {
     }
   } else {
     // Load Literal
-    long loc = state->pc + select_bits(instr, 5, 23) * 4;
+    long loc = state->pc + simm(select_bits(instr, 5, 23), 19) * 4;
     *select_reg(rt, state) = get_at_mem(mem, loc, 0);
   }
   return 0;
