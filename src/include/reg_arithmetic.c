@@ -122,15 +122,18 @@ char reg_arithmetic(int instr, state_t *state) {
 
   if (opc & 0x1) {  // sets condition flags
     state->pstate = 0;
-    if (result == 0x0) {
-      state->pstate |= ZRO;
+    if (result) {
+      state->pstate += ZRO;
     }
     if (find_sign(sf, result) == 1) {
-      state->pstate |= NEG;
+      state->pstate += NEG;
     }
 
     if (carry) {
-      state->pstate |= CAR;
+      state->pstate += CAR;
+    }
+    if (overflowed(*select_reg(rn, state), shifted, result)) {
+      state->pstate += OVF;
     }
 
     // may destroy us in the future
