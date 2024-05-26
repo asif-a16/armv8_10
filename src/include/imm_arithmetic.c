@@ -29,9 +29,9 @@ char imm_arithmetic(int instr, state_t *state) {
   }
 
   int carry = 0;
-
+  long rnval = *select_reg(rn, state);
   if (opc >> 1 == 0) {  // add
-    result = state->reg[rn] + imm12;
+    result = rnval + imm12;
     if (sf == 0) {
       result &= 0x0000FFFF;
     }
@@ -39,11 +39,11 @@ char imm_arithmetic(int instr, state_t *state) {
       carry = 1;
     }
   } else {  // sub
-    result = state->reg[rn] - imm12;
+    result = rnval - imm12;
     if (sf == 0) {
       result &= 0x0000FFFF;
     }
-    if (state->reg[rn] >= imm12) {
+    if (rnval >= imm12) {
       carry = 1;
     }
   }
@@ -63,7 +63,7 @@ char imm_arithmetic(int instr, state_t *state) {
   if (sf == 0x0 && ((result & 0x0000FFFF) != result)) {
     return 1;
   }
-  state->reg[rd] = result;
+  *select_reg(rd, state) = result;
   return 0;
 }
 

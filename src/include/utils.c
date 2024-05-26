@@ -1,4 +1,5 @@
 #include "utils.h"
+#include "../emulate.h"
 
 // Inclusive
 int select_bits(int input, char start, char end) {
@@ -6,4 +7,9 @@ int select_bits(int input, char start, char end) {
   return (input & mask) >> start;
 }
 
-int *select_register(int cond, state_t * state, )
+long *select_reg(int reg, state_t * state) {
+  if (reg == ZERO_REG) {
+    return &state->zero;
+  }
+  return &state->reg[reg];
+}
