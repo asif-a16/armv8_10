@@ -7,6 +7,8 @@
 #define OVF 0x1
 // pstate = NZCV
 
+#define ZERO_REG 0x1F
+
 typedef struct {
   long reg[31];
   long zero;

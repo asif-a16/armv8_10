@@ -28,7 +28,7 @@ char branch(int instr, state_t *state) {
       }
       return 0;
     case 3:  // Register
-      state->pc = state->reg[select_bits(instr, 5, 9)];
+      state->pc = *select_reg(select_bits(instr, 5, 9), state);
       return 0;
   }
   return 1;
