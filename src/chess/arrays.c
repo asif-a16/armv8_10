@@ -10,21 +10,14 @@ int getArraySize(int* array) {
 }
 
 void addElement(int* arr, int maxSize, int element) {
-    int size = 0;
-
-    while (arr[size] != '\0') {
-        size++;
-    }
+    int size = getArraySize(arr);
     if (size < maxSize) {
         arr[size] = element;
     }
 }
 
 void printArray(int* array) {
-    int size = 0;
-    while (array[size] != '\0') {
-        size++;
-    }
+    int size = getArraySize(array);
     printf("Array: ");
     for (int i = 0; i < size; i++) {
         printf("%d ", array[i]);
@@ -34,15 +27,8 @@ void printArray(int* array) {
 
 int* mergeArrays(int* arr1, int* arr2) {
     static int mergedArray[28];
-    int size1 = 0;
-    int size2 = 0;
-
-    while (arr1[size1] != '\0') {
-        size1++;
-    }
-    while (arr2[size2] != '\0') {
-        size2++;
-    }
+    int size1 = getArraySize(arr1);
+    int size2 = getArraySize(arr2);
 
     for (int i = 0; i < size1; i++) {
         mergedArray[i] = arr1[i];
@@ -59,15 +45,8 @@ int compare(const void *a, const void *b) {
 }
 
 void intersect(int *arr1, int *arr2, int *result, int *returnSize) {
-    int size1 = 0;
-    int size2 = 0;
-
-    while (arr1[size1] != '\0') {
-        size1++;
-    }
-    while (arr2[size2] != '\0') {
-        size2++;
-    }
+    int size1 = getArraySize(arr1);
+    int size2 = getArraySize(arr2);
 
     qsort(arr1, size1, sizeof(int), compare);
     qsort(arr2, size2, sizeof(int), compare);
