@@ -81,15 +81,16 @@ char wide_move(int instr, state_t *state) {
       *select_reg(rd, state) = imm16;
       break;
     case 3:
-      int first_part = select_bits(*select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
-      int second_part = select_bits(*select_reg(rd, state), 0, hw * 16 - 1);
-      *select_reg(rd, state) = first_part + (imm16 <<= (hw * 16)) + second_part;
+      long first_part = select_bits( *select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
+      long second_part = select_bits( *select_reg(rd, state), 0, hw * 16 - 1);
+      //  printf("second part: %lx\n",second_part);
+       *select_reg(rd, state) = first_part + imm16 + second_part;
       break;
-      break;
+    break;
   }
 
   if (sf == 0x0) {
-    *select_reg(rd, state) &= thirty_two_bit_mask;
+     *select_reg(rd, state) &= thirty_two_bit_mask;
   }
   return 0;
 }
