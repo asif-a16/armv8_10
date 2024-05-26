@@ -55,7 +55,7 @@ char dec_exe_int(int instr, state_t *state, char *mem) {
 
 char dec_exe(int instr, state_t *state, char *mem) {
   if (instr == HALT_INSTR) return 1;
-  int ret = dec_exe_int(instr, state, mem);
+  char ret = dec_exe_int(instr, state, mem);
   state->pc += 4;
   state->zero = 0;
   if (ret) {
