@@ -53,7 +53,7 @@ char imm_arithmetic(int instr, state_t *state) {
 char wide_move(int instr, state_t *state) {
   int opc = select_bits(instr, 29, 30);
   int hw = select_bits(instr, 21, 22);
-  int imm16 = select_bits(instr, 5, 20);
+  long imm16 = select_bits(instr, 5, 20);
   int rd = select_bits(instr, 0, 4);
   int sf = select_bits(instr, 31, 31);
   int shift;
@@ -67,11 +67,12 @@ char wide_move(int instr, state_t *state) {
       imm16 <<= shift;
     }
   }
-  printf("sf is: %d\n", sf);
-  printf("the value of hw is: %d\n", hw);
-  printf("current value of state->reg[rd]: %ld\n", state->reg[rd]);
-  printf("current value of imm16: %d\n", imm16);
-  printf("opc is: %d\n", opc);
+      //  printf("imm16: %lx\n",imm16);
+  // printf("sf is: %d\n", sf);
+  // printf("the value of hw is: %d\n",hw);
+  // printf("current value of state->reg[rd]: %ld\n",state->reg[rd]);
+  // printf("current value of imm16: %d\n",imm16);
+  // printf("opc is: %d\n", opc);
   switch (opc) {
     case 0:
       *select_reg(rd, state) = ~imm16;
