@@ -6,3 +6,5 @@ int select_bits(int input, char start, char end);
 long *select_reg(int reg, state_t * state);
 
 long extended_num(int sf, long number);//gives number in 32 bits if sf == 0, otherwise 64 bits
+
+char overflowed(long num, long num2, long result); // return 1 if overflow, otherwise 0

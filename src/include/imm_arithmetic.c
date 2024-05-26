@@ -52,7 +52,6 @@ char imm_arithmetic(int instr, state_t *state) {
     if (result == 0x0) {
       state->pstate |= ZRO;
     } else {
-      
       state->pstate |= ~ZRO;
     }
     // may destroy us in the future
@@ -61,10 +60,16 @@ char imm_arithmetic(int instr, state_t *state) {
     } else {
       state->pstate |= ~CAR;
     }
+    printf("here is the number: %ld\n", result);
     if (extended_num(sf,result) < 0) {
       state->pstate |= NEG;
     } else {
-      state->pstate |= NEG;
+      state->pstate |= ~NEG;
+    }
+    if (overflowed(rnval, imm12, result)) {
+      state->pstate |= OVF;
+    } else {
+      state->pstate |= ~OVF;
     }
   }
 
