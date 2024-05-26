@@ -14,30 +14,19 @@ int find_sign(int sf, long value) {
 
 long lsl(int sf, long value, int num) {
   value <<= num;
-  if (sf == 0) {
-    value = (int)value;
-  }
-  return value;
+  return sf ? value : (int) value;
 }
 
 long lsr(int sf, long value, int num) {
   long result = ((unsigned long)value) >> num;
-  if (sf == 0x0) {  // may not be necessayr to do this? as value already 32 bits(check)
-    result = (int)result;
-  }
-  return result;
+  return sf ? result : (int) result;
 }
 
 long asr(int sf, long value, int num) {
-  if (sf == 1) {
+  if (sf) {
     return (value >> num);
   }
-  int result = (int)value >> num;
-
-  if (sf == 0x0) {  // may not be necessary to do this?
-    result = (int)result;
-  }
-  return (long)result;
+  return (int)value >> num;
 }
 
 long ror(int sf, long value, int num) {
@@ -74,8 +63,6 @@ long al_shift(int instr, state_t *state) {  // does not include bitwise negated 
           result = ror(sf, *select_reg(rm, state), operand);
           break;
         }
-      default:
-        return 1;
     }
   }
   return result;
