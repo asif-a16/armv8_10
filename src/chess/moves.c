@@ -13,8 +13,8 @@ To add:
 
 
 int validmove(piece_t *board, piece_t piece, int pos, int *validmoves){ //Checks if the move goes to a square occupied by the same piece
-    if ((pos < 64) && (pos > -1)) { //Checks if the move is in the boundaries
-        if (piece&1<<3) { //Checks if the piece is black
+    if (pos >= 0 && pos < 64) { //Checks if the move is in the boundaries
+        if (piece & 0b1000) { //Checks if the piece is black
             return !((board[pos])&1<<3);
         } else {
             return ((board[pos])&3<<3);
@@ -23,6 +23,18 @@ int validmove(piece_t *board, piece_t piece, int pos, int *validmoves){ //Checks
         return 0;
     }
 }
+
+//int validmove(piece_t *board, piece_t piece, int pos, int *validmoves){
+//    if (pos >= 0 && pos < 64) {
+//        if (piece & 0b1000) {
+//            return !(board[pos] & 0b1000);
+//        } else {
+//            return !(board[pos] & 0b1000);
+//        }
+//    } else {
+//        return 0;
+//    }
+//}
 
 int *move(piece_t *board, int turn){
     return 0;

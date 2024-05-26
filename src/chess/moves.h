@@ -2,3 +2,5 @@
 
 // e.g.
 // int func(int my_arg);
+
+int validmove(piece_t *board, piece_t piece, int pos, int *validMove);

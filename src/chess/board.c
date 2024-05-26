@@ -39,4 +39,5 @@ int main(void) {
     // int blackCanCastle = TRUE;
     piece_t board[] = startPos;
     printBoard(board);
+    printf("%d",validmove(board,P,30));
 }
