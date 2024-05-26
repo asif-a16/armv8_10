@@ -34,8 +34,8 @@ int main(void) {
         int startRank, endRank;
 
         while (TRUE) { // will keep prompting for move until valid move provided
-            // move should be in example format a4xh7
-            // which would move piece at a4 to h7
+            // move should be in example format a4xh8
+            // which would move piece at a4 to h8
             char *move = getPlayerMove();
             printf("\n");
             startFile = move[0], endFile = move[3];
@@ -51,10 +51,10 @@ int main(void) {
         }
 
 
-        /*int endPos = calculatePos(endRank, endFile);
+        int endPos = calculatePos(endRank, endFile);
         int testPossibleMoves[] = {9};
 
-        switch (pieceToMove) {
+        /*switch (pieceToMove) {
             case P: {
                 int *wpmoveArr = wpmove(board, pieceToMove, pieceToMoveIndex, testPossibleMoves);
 //                int size = sizeof(wpmoveArr) / sizeof(wpmoveArr[0]);
@@ -67,6 +67,7 @@ int main(void) {
         printf("piece to move is %c\n", getPieceChar(pieceToMove));
         printf("going from: %c%d\n", startFile, startRank);
         printf("to: %c%d\n", endFile, endRank);
+        printf("start position is: %d\n", pieceToMoveIndex);
         isCheckmated = TRUE; // temp to prevent infinite loop
     }
 
