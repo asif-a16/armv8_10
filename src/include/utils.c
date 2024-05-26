@@ -8,6 +8,11 @@ int select_bits(int input, char start, char end) {
   return (input & mask) >> start;
 }
 
+long select_bits_long(long input, char start, char end) {
+  unsigned long mask = ((1U << (end - start + 1)) - 1) << start;
+  return (input & mask) >> start;
+}
+
 long *select_reg(int reg, state_t *state) {
   return reg ^ ZERO_REG ? &state->reg[reg] : &state->zero;
 }

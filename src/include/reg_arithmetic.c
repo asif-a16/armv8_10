@@ -47,7 +47,7 @@ long asr(int sf, long value, int num) {
   return result;
 }
 
-long ror(int instr, int sf, long value, int num) {
+long ror(int sf, long value, int num) {
   int width;
   if (sf == 1) {
     width = 64;
@@ -55,19 +55,24 @@ long ror(int instr, int sf, long value, int num) {
     width = 32;
   }
   int shift = num % width;
-  long left = select_bits(instr, 0, shift) << (width - shift);
-  long right = select_bits(instr, shift, width - 1);
+  if (shift <= 0) { // this does not check neg values
+    return value;
+  }
+          // printf("rm is: %lx\n", value);
+  // printf("rm is: %x\n", select_bits(value, 0, width-1));
+  long left = select_bits_long(value, 0, shift-1) << (width - shift);
+  long right = select_bits_long(value, shift, width - 1);
+  // printf("print rotated: %lx\n",left + right);
   return left + right;
 }
 
 long al_shift(int instr, state_t *state) {  // does not include bitwise negated in logical
-  int sf = select_bits(instr, 31, 31);
+  int sf = select_bits(instr, 31, 31);  
   int al = select_bits(instr, 24, 24);
   int shift = select_bits(instr, 22, 23);
   int rm = select_bits(instr, 16, 20);
   int operand = select_bits(instr, 10, 15);
   long result = 0;
-
   if (rm != 0x1F) {
     switch (shift) {
       case 0:
@@ -81,14 +86,13 @@ long al_shift(int instr, state_t *state) {  // does not include bitwise negated 
         break;
       case 3:
         if (al == 0) {
-          result = ror(instr, sf, state->reg[rm], operand);
+          result = ror(sf, state->reg[rm], operand);
           break;
         }
       default:
         return 1;
     }
   }
-
   return result;
 }
 
@@ -137,8 +141,10 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
   int rd = select_bits(instr, 0, 4);
   char sf = select_bits(instr, 31, 31);
   long shifted;
-
+  //al_shift should be able to just be called in the wswitch (optional?)
   shifted = al_shift(instr, state);//retruns the shifted value from register (value in register remains unchanged)  
+  
+  
   switch (opc) {
     case 1:
       if (n == 0) {
@@ -153,8 +159,7 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
       } else { *select_reg(rd, state) = *select_reg(rn, state) ^ ~(shifted);
       }
       break;
-    case 0:
-    case 3:
+    default:  //cases 0 and 3
       if (n == 0) {
          *select_reg(rd, state) = *select_reg(rn, state) & shifted;
       } else {
