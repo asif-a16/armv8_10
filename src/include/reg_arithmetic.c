@@ -131,7 +131,7 @@ char reg_arithmetic(int instr, state_t *state) {
     if (carry) {
       state->pstate += CAR;
     }
-    if (overflowed(*select_reg(rn, state), shifted, result)) {
+    if (overflowed(*select_reg(rn, state), shifted, result, opc >> 1)) {
       state->pstate += OVF;
     }
 

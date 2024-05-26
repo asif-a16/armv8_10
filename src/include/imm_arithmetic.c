@@ -30,8 +30,10 @@ char imm_arithmetic(int instr, state_t *state) {
 
   int carry = 0;
   long rnval = *select_reg(rn, state);
+  long oldres;
   if (opc >> 1 == 0) {  // add
     result = rnval + imm12;
+    oldres = result;
     if (sf == 0) {
       result &= thirty_two_bit_mask;
     }
@@ -40,6 +42,7 @@ char imm_arithmetic(int instr, state_t *state) {
     }
   } else {  // sub
     result = rnval - imm12;
+    oldres = result;
     if (sf == 0) {
       result &= thirty_two_bit_mask;
     }
@@ -47,6 +50,8 @@ char imm_arithmetic(int instr, state_t *state) {
       carry = 1;
     }
   }
+
+  printf("%ld", oldres);
 
   if (opc & 0x1) {  // set flag command
     state->pstate = 0;
@@ -60,7 +65,7 @@ char imm_arithmetic(int instr, state_t *state) {
     if (extended_num(sf,result) < 0) {
       state->pstate += NEG;
     }
-    if (overflowed(rnval, imm12, result)) {
+    if (overflowed(rnval, imm12, result, opc >> 1)) {
       state->pstate += OVF;
     }
   }
