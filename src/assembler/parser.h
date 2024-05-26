@@ -34,17 +34,20 @@ typedef enum {
 } mnemonic_t;
 
 typedef enum {
-    LSL, LSR, ROR, ASR
+  LSL,
+  LSR,
+  ROR,
+  ASR
 } shift_t;
 
 typedef struct {
-    mnemonic_t type;
-    char sf;
-    char reg1, reg2, reg3, reg4;
-    int imm;
-    shift_t shift;
-    int shift_amount;
-    char *label;
+  mnemonic_t type;
+  char sf;
+  char reg1, reg2, reg3, reg4;
+  int imm;
+  shift_t shift;
+  int shift_amount;
+  char *label;
 } instr_t;
 
 void parse(char *assembly, instr_t *instrs, int *instrs_count);
