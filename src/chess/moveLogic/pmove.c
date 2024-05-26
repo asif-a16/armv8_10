@@ -1,6 +1,6 @@
-//
-// Created by a on 5/26/24.
-//
+#include "arrays.h"
+#include "board.h"
+
 FixedArray *wpmove(piece_t *board, piece_t pawn, int pos, FixedArray *validmoves, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray possiblePushes;
     initFixedArray(&possiblePushes);

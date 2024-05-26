@@ -1,6 +1,6 @@
-//
-// Created by a on 5/26/24.
-//
+#include "arrays.h"
+#include "board.h"
+
 FixedArray *kmove(piece_t *board, piece_t king, int pos, FixedArray *validmoves){
     int possiblemoves[] = {pos+8,pos+9,pos+1,pos-7,pos-8,pos-9,pos-1,pos+7};
 
