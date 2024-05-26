@@ -75,9 +75,6 @@ char reg_arithmetic(int instr, state_t *state) {
   long rnval = *select_reg(rn, state);
   long result = rnval + (opc >> 1 ? -shifted : shifted);
 
-  printf("%ld\n", rnval);
-   printf("%ld\n", shifted);
-
   if (sf == 0) {
     result = (int)result;
   }
