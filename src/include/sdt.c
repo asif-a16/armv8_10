@@ -1,10 +1,10 @@
 #include "sdt.h"
-
 #include "utils.h"
+#include <stdio.h>
 
 long get_at_mem(char *mem, long loc, char sf) {
   if (sf) {
-    return *((int *)(mem + loc));
+    return *((long *)(mem + loc));
   } else {
     return *((long *)(mem + loc));
   }
@@ -52,8 +52,8 @@ char sdt(int instr, state_t *state, char *mem) {
     }
   } else {
     // Load Literal
-    long loc = state->pc + select_bits(instr, 23, 5) * 4;
-    state->reg[rt] = get_at_mem(mem, loc, sf);
+    long loc = state->pc + select_bits(instr, 5, 23) * 4;
+    state->reg[rt] = get_at_mem(mem, loc, 0);
   }
   return 1;
 }
