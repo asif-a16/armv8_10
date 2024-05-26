@@ -122,13 +122,12 @@ char reg_arithmetic(int instr, state_t *state) {
 
   if (opc & 0x1) {  // sets condition flags
     state->pstate = 0;
-    if (result) {
+    if (result == 0) {
       state->pstate += ZRO;
     }
-    if (find_sign(sf, result) == 1) {
+    if (extended_num(sf, result) < 0) {
       state->pstate += NEG;
     }
-
     if (carry) {
       state->pstate += CAR;
     }
