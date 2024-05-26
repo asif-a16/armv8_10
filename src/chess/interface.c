@@ -18,15 +18,19 @@ int main(void) {
     int isCheckMated = FALSE;
     int whiteCanCastle = TRUE;
     int blackCanCastle = TRUE;
-    // Use #DEFINE for these.
-    // otherwise make is sadge :(
 
     piece_t board[] = startPos;
     printBoard(board);
+    printf("\n");
 
     while (!isCheckMated) {
         char* move = getPlayerMove();
-        printf("move is: %s\n", move);
+
+        char startFile = move[0], endFile = move[3];
+        int startRank = move[1] - '0', endRank = move[4] - '0';
+
+        printf("going from: %c%d\n", startFile, startRank);
+        printf("to: %c%d\n", endFile, endRank);
         isCheckMated = TRUE; // temp to prevent infinite loop
     }
 
