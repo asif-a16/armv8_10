@@ -1,6 +1,5 @@
 #include "board.c"
 #include "moves.h"
-#include <string.h>
 
 #define WHITE 0
 #define BLACK 1
@@ -12,6 +11,10 @@ char* getPlayerMove() {
     printf("Enter your move: ");
     scanf("%5s", move);
     return move;
+}
+
+int calculatePos(int rank, char file) {
+    return (rank - 1) * 8 + file - 'a';
 }
 
 int main(void) {
@@ -26,11 +29,11 @@ int main(void) {
 
     while (!isCheckmated) {
 
-        int pieceToMove;
+        int pieceToMove, pieceToMoveIndex;
         char startFile, endFile;
         int startRank, endRank;
 
-        while (TRUE) {
+        while (TRUE) { // will keep prompting for move until valid move provided
             // move should be in example format a4xh7
             // which would move piece at a4 to h7
             char *move = getPlayerMove();
@@ -38,7 +41,7 @@ int main(void) {
             startFile = move[0], endFile = move[3];
             startRank = move[1] - '0', endRank = move[4] - '0';
 
-            int pieceToMoveIndex = (startRank - 1) * 8 + startFile - 'a';
+            pieceToMoveIndex = calculatePos(startRank, startFile);
             pieceToMove = board[pieceToMoveIndex];
             int pieceToMoveColour = pieceToMove & 0b1000;
 
@@ -46,8 +49,22 @@ int main(void) {
                 break;
             }
         }
-        printf("piece to move is %c\n", getPieceChar(pieceToMove));
 
+
+        /*int endPos = calculatePos(endRank, endFile);
+        int testPossibleMoves[] = {9};
+
+        switch (pieceToMove) {
+            case P: {
+                int *wpmoveArr = wpmove(board, pieceToMove, pieceToMoveIndex, testPossibleMoves);
+//                int size = sizeof(wpmoveArr) / sizeof(wpmoveArr[0]);
+                if (isInArray(wpmoveArr, 4, endPos)) {
+                    // movePieceToPosition(startPos, endPos);
+                }
+            }
+        }*/
+
+        printf("piece to move is %c\n", getPieceChar(pieceToMove));
         printf("going from: %c%d\n", startFile, startRank);
         printf("to: %c%d\n", endFile, endRank);
         isCheckmated = TRUE; // temp to prevent infinite loop

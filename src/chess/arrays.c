@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int isInArray(int *array, int size, int value) {
+int isInArray(const int *array, int size, int value) {
     for (int i = 0; i < size; i++) {
         if (array[i] == value) {
             return 1;
