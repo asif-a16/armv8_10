@@ -76,8 +76,8 @@ char wide_move(int instr, state_t *state) {
       *select_reg(rd, state) = imm16;
       break;
     case 3:
-      long first_part = select_bits(*select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
-      long second_part = select_bits(*select_reg(rd, state), 0, hw * 16 - 1);
+      long first_part = select_bits_long(*select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
+      long second_part = select_bits_long(*select_reg(rd, state), 0, hw * 16 - 1);
       *select_reg(rd, state) = first_part + imm16 + second_part;
       break;
       break;

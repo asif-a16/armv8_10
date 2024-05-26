@@ -78,6 +78,7 @@ long al_shift(int instr, state_t *state) {  // does not include bitwise negated 
         return 1;
     }
   }
+  
   return result;
 }
 
