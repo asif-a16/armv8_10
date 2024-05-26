@@ -1,5 +1,5 @@
 #include "board.h"
-#include "../util/arrays.h"
+#include "arrays.h"
 
 /*
 To add:

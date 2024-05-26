@@ -9,6 +9,16 @@ int getArraySize(int* array) {
     return size;
 }
 
+int isInArray(int* array, int value) {
+    int size = getArraySize(array);
+    for (int i = 0; i < size; i++) {
+        if (array[i] == value) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 void addElement(int* arr, int maxSize, int element) {
     int size = getArraySize(arr);
     if (size < maxSize) {
