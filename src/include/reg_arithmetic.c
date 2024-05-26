@@ -131,8 +131,6 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
     shifted = ~shifted;
   }
 
-  printf("%ld\n", shifted);
-
   long res;
 
   switch (opc) {

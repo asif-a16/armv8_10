@@ -12,19 +12,72 @@ To add:
 */
 
 
-int validmove(piece_t *board, piece_t piece, int pos, int *validmoves){ //Checks if the move goes to a square occupied by the same piece
+int validMove(piece_t *board, piece_t piece, int pos){ //Checks if the move goes to a square occupied by the same piece
     if (pos >= 0 && pos < 64) { //Checks if the move is in the boundaries
         if (piece & 0b1000) { //Checks if the piece is black
-            return !((board[pos])&1<<3);
+            if (board[pos] & 0b10000){
+                return 1;
+            } else if (board[pos] & 0b1000){
+                return 0;
+            } else {
+                return 2;
+            }
         } else {
-            return ((board[pos])&3<<3);
+            if (board[pos] & 0b10000) {
+                return 1;
+            } else if (board[pos] & 0b1000){
+                return 2;
+            } else {
+                return 0;
+            }
         }
     } else {
         return 0;
     }
 }
 
-//int validmove(piece_t *board, piece_t piece, int pos, int *validmoves){
+int pawnPush(piece_t *board, piece_t pawn, int pos){
+    if (pos >= 0 && pos < 64) {
+        if(board[pos] & 0b10000){
+            return 1;
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
+}
+
+int pawnTake(piece_t *board, piece_t pawn, int pos){
+    if (pos >= 0 && pos < 64) {
+        if (pawn & 0b1000) { //Checks if the piece is black
+            return !((board[pos]) & 0b11000);
+        } else {
+            return ((board[pos]) & 0b1000);
+        }
+    } else {
+        return 0;
+    }
+}
+
+int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev){ //prev is the last double pawn push position
+    if (pos >= 40 && pos < 48) {
+        return (pos - 8 == prev);
+    } else {
+        return 0;
+    }
+}
+
+int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev){ //prev is the last double pawn push position
+    if (pos >= 24 && pos < 32) {
+        return (pos + 8 == prev);
+    } else {
+        return 0;
+    }
+}
+
+
+// int validMove(piece_t *board, piece_t piece, int pos, int *validmoves){
 //    if (pos >= 0 && pos < 64) {
 //        if (piece & 0b1000) {
 //            return !(board[pos] & 0b1000);
@@ -34,25 +87,62 @@ int validmove(piece_t *board, piece_t piece, int pos, int *validmoves){ //Checks
 //    } else {
 //        return 0;
 //    }
-//}
+// }
 
-int *move(piece_t *board, int turn){
+int *move(piece_t *board, int turn, int prev){
     return 0;
 }
 
-int *wpmove(piece_t *board, piece_t pawn, int pos, int *validmoves){ //Return a list of possible moves for that singular pawn
-    int possiblemoves[] = {pos+8};
-    for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
-        if(validmove(board,pawn,possiblemoves[i], validmoves)) {addElement(validmoves,28,possiblemoves[i]);}
+int *wpmove(piece_t *board, piece_t pawn, int pos, int *validmoves, int prev){ //Return a list of possible moves for that singular pawn
+    int possiblePushes[] = {pos+8};
+    int possibleCaptures[] = {pos+7, pos+9};
+    if (pos >= 8 && pos < 16){
+        addElement(possiblePushes,28,pos+16);
+        int isBlocked = 0;
+        int i = 0;
+        while (i < 2 && !isBlocked){
+            if(pawnPush(board,pawn,possiblePushes[i])) {
+                addElement(validmoves,28,possiblePushes[i]);
+            } else {
+                isBlocked = 1;
+            }
+        }
+    }
+    for (int i = 0; i < sizeof(possiblePushes)/sizeof(int); i++){
+        if(pawnPush(board,pawn,possiblePushes[i])) {addElement(validmoves,28,possiblePushes[i]);}
+    }
+    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
+        if(pawnTake(board,pawn,possibleCaptures[i])) {addElement(validmoves,28,possibleCaptures[i]);}
+    }
+    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
+        if(wEnPassant(board,pawn,possibleCaptures[i],prev)) {addElement(validmoves,28,possibleCaptures[i]);}
     }
     return validmoves;
 }
 
-int *bpmove(piece_t *board, piece_t pawn, int pos, int *validmoves){ //Return a list of possible moves for that singular pawn
-    int possiblemoves[] = {pos-8};
-
-    for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
-        if(validmove(board,pawn,possiblemoves[i], validmoves)) {addElement(validmoves,28,possiblemoves[i]);}
+int *bpmove(piece_t *board, piece_t pawn, int pos, int *validmoves, int prev){ //Return a list of possible moves for that singular pawn
+    int possiblePushes[] = {pos-8};
+    int possibleCaptures[] = {pos-7, pos-9};
+    if (pos >= 48 && pos < 56){
+        addElement(possiblePushes,28,pos-16);
+        int isBlocked = 0;
+        int i = 0;
+        while (i < 2 && !isBlocked){
+            if(pawnPush(board,pawn,possiblePushes[i])) {
+                addElement(validmoves,28,possiblePushes[i]);
+            } else {
+                isBlocked = 1;
+            }
+        }
+    }
+    for (int i = 0; i < sizeof(possiblePushes)/sizeof(int); i++){
+        if(pawnPush(board,pawn,possiblePushes[i])) {addElement(validmoves,28,possiblePushes[i]);}
+    }
+    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
+        if(pawnTake(board,pawn,possibleCaptures[i])) {addElement(validmoves,28,possibleCaptures[i]);}
+    }
+    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
+        if(bEnPassant(board,pawn,possibleCaptures[i],prev)) {addElement(validmoves,28,possibleCaptures[i]);}
     }
     return validmoves;
 }
@@ -61,21 +151,50 @@ int *nmove(piece_t *board, piece_t knight, int pos, int *validmoves){
     int possiblemoves[] = {pos+17,pos+10,pos-6,pos-15,pos-17,pos-10,pos+6,pos+15};
 
     for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
-        if(validmove(board,knight,possiblemoves[i], validmoves)) {addElement(validmoves,28,possiblemoves[i]);}
+        if(validMove(board,knight,possiblemoves[i])) {addElement(validmoves,28,possiblemoves[i]);}
     }
     return validmoves;
 }
 
 int *rmove(piece_t *board, piece_t rook, int pos, int *validmoves){
-    int possiblemoves[] = {
-        pos+8,pos+16,pos+24,pos+32,pos+40,pos+48,pos+56,
-        pos+1,pos+2, pos+3, pos+4, pos+5, pos+6, pos+7,
-        pos-8,pos-16,pos-24,pos-32,pos-40,pos-48,pos-56,
-        pos-1,pos-2, pos-3, pos-4, pos-5, pos-6, pos-7
-    };
-
-    for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
-        if(validmove(board,rook,possiblemoves[i], validmoves)) {addElement(validmoves,28,possiblemoves[i]);}
+    int NPossibleMoves[] = {pos+8,pos+16,pos+24,pos+32,pos+40,pos+48,pos+56};
+    int EPossibleMoves[] = {pos+1,pos+2, pos+3, pos+4, pos+5, pos+6, pos+7};
+    int SPossibleMoves[] = {pos-8,pos-16,pos-24,pos-32,pos-40,pos-48,pos-56};
+    int WPossibleMoves[] = {pos-1,pos-2, pos-3, pos-4, pos-5, pos-6, pos-7};
+    int isBlocked = 0;
+    int i = 0;
+    int temp = 0;
+    while (!isBlocked && i < 8){
+        temp = validMove(board,rook,NPossibleMoves[i]);
+        switch (temp) {
+            case 0: isBlocked = 1;
+            case 1: addElement(validmoves,28,NPossibleMoves[i]);
+            case 2: addElement(validmoves,28,NPossibleMoves[i]); isBlocked = 1;
+        }
+    }
+    while (!isBlocked && i < 8){
+        temp = validMove(board,rook,EPossibleMoves[i]);
+        switch (temp) {
+            case 0: isBlocked = 1;
+            case 1: addElement(validmoves,28,EPossibleMoves[i]);
+            case 2: addElement(validmoves,28,EPossibleMoves[i]); isBlocked = 1;
+        }
+    }
+    while (!isBlocked && i < 8){
+        temp = validMove(board,rook,SPossibleMoves[i]);
+        switch (temp) {
+            case 0: isBlocked = 1;
+            case 1: addElement(validmoves,28,SPossibleMoves[i]);
+            case 2: addElement(validmoves,28,SPossibleMoves[i]); isBlocked = 1;
+        }
+    }
+    while (!isBlocked && i < 8){
+        temp = validMove(board,rook,WPossibleMoves[i]);
+        switch (temp) {
+            case 0: isBlocked = 1;
+            case 1: addElement(validmoves,28,WPossibleMoves[i]);
+            case 2: addElement(validmoves,28,WPossibleMoves[i]); isBlocked = 1;
+        }
     }
     return validmoves;
 }
@@ -87,9 +206,44 @@ int *bmove(piece_t *board, piece_t bishop, int pos, int *validmoves){
         pos-9,pos-18,pos-27,pos-36,pos-45,pos-54,pos-63,
         pos+7,pos+14,pos+21,pos+28,pos+35,pos+42,pos+49
     };
-
-    for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
-        if(validmove(board,bishop,possiblemoves[i], validmoves)) {addElement(validmoves,28,possiblemoves[i]);}
+    int NEPossibleMoves[] = {pos+9,pos+18,pos+27,pos+36,pos+45,pos+54,pos+63};
+    int SEPossibleMoves[] = {pos-7,pos-14,pos-21,pos-28,pos-35,pos-42,pos-49};
+    int SWPossibleMoves[] = {pos-9,pos-18,pos-27,pos-36,pos-45,pos-54,pos-63};
+    int NWPossibleMoves[] = {pos+7,pos+14,pos+21,pos+28,pos+35,pos+42,pos+49};
+    int isBlocked = 0;
+    int i = 0;
+    int temp = 0;
+    while (!isBlocked && i < 8){
+        temp = validMove(board,bishop,NEPossibleMoves[i]);
+        switch (temp) {
+            case 0: isBlocked = 1;
+            case 1: addElement(validmoves,28,NEPossibleMoves[i]);
+            case 2: addElement(validmoves,28,NEPossibleMoves[i]); isBlocked = 1;
+        }
+    }
+    while (!isBlocked && i < 8){
+        temp = validMove(board,bishop,SEPossibleMoves[i]);
+        switch (temp) {
+            case 0: isBlocked = 1;
+            case 1: addElement(validmoves,28,SEPossibleMoves[i]);
+            case 2: addElement(validmoves,28,SEPossibleMoves[i]); isBlocked = 1;
+        }
+    }
+    while (!isBlocked && i < 8){
+        temp = validMove(board,bishop,SWPossibleMoves[i]);
+        switch (temp) {
+            case 0: isBlocked = 1;
+            case 1: addElement(validmoves,28,SWPossibleMoves[i]);
+            case 2: addElement(validmoves,28,SWPossibleMoves[i]); isBlocked = 1;
+        }
+    }
+    while (!isBlocked && i < 8){
+        temp = validMove(board,bishop,NWPossibleMoves[i]);
+        switch (temp) {
+            case 0: isBlocked = 1;
+            case 1: addElement(validmoves,28,NWPossibleMoves[i]);
+            case 2: addElement(validmoves,28,NWPossibleMoves[i]); isBlocked = 1;
+        }
     }
     return validmoves;
 }
@@ -102,7 +256,7 @@ int *kmove(piece_t *board, piece_t king, int pos, int *validmoves){
     int possiblemoves[] = {pos+8,pos+9,pos+1,pos-7,pos-8,pos-9,pos-1,pos+7};
 
     for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
-        if(validmove(board,king,possiblemoves[i], validmoves)) {addElement(validmoves,28,possiblemoves[i]);}
+        if(validMove(board,king,possiblemoves[i])) {addElement(validmoves,28,possiblemoves[i]);}
     }
     return validmoves;
 }
