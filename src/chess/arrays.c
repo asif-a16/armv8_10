@@ -1,6 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+int getArraySize(int* array) {
+    int size = 0;
+    while (array[size] != '\0') {
+        size++;
+    }
+    return size;
+}
+
 void addElement(int* arr, int maxSize, int element) {
     int size = 0;
 
