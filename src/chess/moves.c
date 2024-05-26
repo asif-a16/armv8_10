@@ -15,17 +15,17 @@ To add:
 int validmove(piece_t *board, piece_t piece, int pos){ //Checks if the move goes to a square occupied by the same piece
     if (pos >= 0 && pos < 64) { //Checks if the move is in the boundaries
         if (piece & 0b1000) { //Checks if the piece is black
-            if (board[pos]&1<<4){
+            if (board[pos] & 0b10000){
                 return 1;
-            } else if (board[pos]&1<<3){
+            } else if (board[pos] & 0b1000){
                 return 0;
             } else {
                 return 2;
             }
         } else {
-            if (board[pos]&1<<4){
+            if (board[pos] & 0b10000) {
                 return 1;
-            } else if (board[pos]&1<<3){
+            } else if (board[pos] & 0b1000){
                 return 2;
             } else {
                 return 0;
@@ -38,7 +38,7 @@ int validmove(piece_t *board, piece_t piece, int pos){ //Checks if the move goes
 
 int pawnPush(piece_t *board, piece_t pawn, int pos){
     if (pos >= 0 && pos < 64) {
-        if(board[pos]&1<<4){
+        if(board[pos] & 0b10000){
             return 1;
         } else {
             return 0;
@@ -51,9 +51,9 @@ int pawnPush(piece_t *board, piece_t pawn, int pos){
 int pawnTake(piece_t *board, piece_t pawn, int pos){
     if (pos >= 0 && pos < 64) {
         if (pawn & 0b1000) { //Checks if the piece is black
-            return !((board[pos])&3<<3);
+            return !((board[pos]) & 0b11000);
         } else {
-            return ((board[pos])&1<<3);
+            return ((board[pos]) & 0b1000);
         }
     } else {
         return 0;
