@@ -37,14 +37,12 @@ long asr(int sf, long value, int num) {
   if (sf == 1) {
     return (value >> num);
   }
-  int result = value & thirty_two_bit_mask;
-  int number = result;
-  number >>= num;
+  int result = (int) value >> num;
 
   if (sf == 0x0) {  // may not be necessary to do this?
     result &= thirty_two_bit_mask;
   }
-  return result;
+  return (long) result;
 }
 
 long ror(int sf, long value, int num) {
