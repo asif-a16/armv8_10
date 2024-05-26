@@ -1,40 +1,47 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "arrays.h"
 
-int isInArray(const int *array, int size, int value) {
-    for (int i = 0; i < size; i++) {
-        if (array[i] == value) {
+int isInArray(FixedArray *fa, int value) {
+    for (int i = 0; i < fa->size; i++) {
+        if (fa->array[i] == value) {
             return 1;
         }
     }
     return 0;
 }
 
-void addElement(int* arr, int size, int maxSize, int element) {
-    if (size < maxSize) {
-        arr[size] = element;
+void initFixedArray(FixedArray *fa) {
+    fa->size = 0;
+}
+
+void addElement(FixedArray *fa, int element) {
+    if (fa->size < MAX_SIZE) {
+        fa->array[fa->size] = element;
+        fa->size++;
     }
 }
 
-void printArray(int* array, int size) {
+void printArray(FixedArray *fa) {
     printf("Array: ");
-    for (int i = 0; i < size; i++) {
-        printf("%d ", array[i]);
+    for (int i = 0; i < fa->size; i++) {
+        printf("%d ", fa->array[i]);
     }
     printf("\n");
 }
 
-int* mergeArrays(int* arr1, int size1, int* arr2, int size2) {
-    static int mergedArray[28];
+FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
+    FixedArray mergedArray;
+    initFixedArray(&mergedArray);
 
-    for (int i = 0; i < size1; i++) {
-        mergedArray[i] = arr1[i];
+    for (int i = 0; i < fa1->size; i++) {
+        addElement(&mergedArray, fa1->array[i]);
     }
 
-    for (int i = 0; i < size2; i++) {
-        mergedArray[size1 + i] = arr2[i];
+    for (int i = 0; i < fa2->size; i++) {
+        addElement(&mergedArray, fa2->array[i]);
     }
-    return mergedArray;
+    return mergedArray; // will return actual structure
 }
 
 int compare(const void *a, const void *b) {
