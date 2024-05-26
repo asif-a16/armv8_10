@@ -30,10 +30,10 @@ char imm_arithmetic(int instr, state_t *state) {
 
   int carry = 0;
   long rnval = *select_reg(rn, state);
-  long oldres;
+  // long oldres;
   if (opc >> 1 == 0) {  // add
     result = rnval + imm12;
-    oldres = result;
+    // oldres = result;
     if (sf == 0) {
       result &= thirty_two_bit_mask;
     }
@@ -42,7 +42,7 @@ char imm_arithmetic(int instr, state_t *state) {
     }
   } else {  // sub
     result = rnval - imm12;
-    oldres = result;
+    // oldres = result;
     if (sf == 0) {
       result &= thirty_two_bit_mask;
     }
@@ -51,7 +51,7 @@ char imm_arithmetic(int instr, state_t *state) {
     }
   }
 
-  printf("%ld", oldres);
+  // printf("%ld", oldres);
 
   if (opc & 0x1) {  // set flag command
     state->pstate = 0;
@@ -80,7 +80,7 @@ char imm_arithmetic(int instr, state_t *state) {
 char wide_move(int instr, state_t *state) {
   int opc = select_bits(instr, 29, 30);
   int hw = select_bits(instr, 21, 22);
-  int imm16 = select_bits(instr, 5, 20);
+  long imm16 = select_bits(instr, 5, 20);
   int rd = select_bits(instr, 0, 4);
   int sf = select_bits(instr, 31, 31);
   int shift;
@@ -94,11 +94,12 @@ char wide_move(int instr, state_t *state) {
       imm16 <<= shift;
     }
   }
-  printf("sf is: %d\n", sf);
-  printf("the value of hw is: %d\n",hw);
-  printf("current value of state->reg[rd]: %ld\n",state->reg[rd]);
-  printf("current value of imm16: %d\n",imm16);
-  printf("opc is: %d\n", opc);
+      //  printf("imm16: %lx\n",imm16);
+  // printf("sf is: %d\n", sf);
+  // printf("the value of hw is: %d\n",hw);
+  // printf("current value of state->reg[rd]: %ld\n",state->reg[rd]);
+  // printf("current value of imm16: %d\n",imm16);
+  // printf("opc is: %d\n", opc);
   switch (opc) {
     case 0:
       *select_reg(rd, state) = ~imm16;
@@ -107,9 +108,10 @@ char wide_move(int instr, state_t *state) {
       *select_reg(rd, state) = imm16;
       break;
     case 3:
-      int first_part = select_bits( *select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
-      int second_part = select_bits( *select_reg(rd, state), 0, hw * 16 - 1);
-       *select_reg(rd, state) = first_part + (imm16 <<= (hw * 16)) + second_part;
+      long first_part = select_bits( *select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
+      long second_part = select_bits( *select_reg(rd, state), 0, hw * 16 - 1);
+      //  printf("second part: %lx\n",second_part);
+       *select_reg(rd, state) = first_part + imm16 + second_part;
       break;
     break;
   }
