@@ -14,8 +14,8 @@ int find_sign(int sf, long value) {
 
 long lsl(int sf, long value, int num) {
   value <<= num;
-  if (sf == 0x0) {
-    value &= thirty_two_bit_mask;
+  if (sf == 0) {
+    value = (int)value;
   }
   return value;
 }
@@ -23,7 +23,7 @@ long lsl(int sf, long value, int num) {
 long lsr(int sf, long value, int num) {
   long result = ((unsigned long)value) >> num;
   if (sf == 0x0) {  // may not be necessayr to do this? as value already 32 bits(check)
-    result &= thirty_two_bit_mask;
+    result = (int)result;
   }
   return result;
 }
@@ -35,7 +35,7 @@ long asr(int sf, long value, int num) {
   int result = (int)value >> num;
 
   if (sf == 0x0) {  // may not be necessary to do this?
-    result &= thirty_two_bit_mask;
+    result = (int)result;
   }
   return (long)result;
 }
@@ -43,7 +43,7 @@ long asr(int sf, long value, int num) {
 long ror(int sf, long value, int num) {
   int width = sf ? 64 : 32;
   int shift = num % width;
-  if (shift <= 0) { 
+  if (shift <= 0) {
     return value;
   }
   long left = select_bits_long(value, 0, shift - 1) << (width - shift);
