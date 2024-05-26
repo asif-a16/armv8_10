@@ -9,7 +9,7 @@ int select_bits(int input, char start, char end) {
 }
 
 long select_bits_long(long input, char start, char end) {
-  unsigned long mask = ((1U << (end - start + 1)) - 1) << start;
+  unsigned long mask = ((1UL << (end - start + 1)) - 1) << start;
   return (input & mask) >> start;
 }
 
@@ -19,17 +19,6 @@ long *select_reg(int reg, state_t *state) {
 
 long extended_num(int sf, long number) {
   return sf ? number : (int)number;
-}
-
-char overflowed(long num, long num2, long result, char sub) {  // return 1 if overflow, otherwise 0
-  if (!sub) num2 *= -1;
-  if (num >= 0 && num2 >= 0 && result < 0) {
-    return 1;
-  }
-  if (num < 0 && num2 < 0 && result >= 0) {
-    return 1;
-  }
-  return 0;
 }
 
 long sign_extend(int simm, int n) {
