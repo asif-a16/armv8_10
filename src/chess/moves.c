@@ -29,7 +29,7 @@ int validmove(piece_t *board, piece_t piece, int pos, int *validmoves){ //Checks
 //        if (piece & 0b1000) {
 //            return !(board[pos] & 0b1000);
 //        } else {
-//            return !(board[pos] & 0b1000);
+//            return board[pos] & 0b1000;
 //        }
 //    } else {
 //        return 0;
