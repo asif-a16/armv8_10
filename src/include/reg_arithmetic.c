@@ -168,18 +168,8 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
   }
   if (opc == 3) {
   state->pstate = 0;
-  int sign;
-  if (rd == ZERO_REG) {
-    sign = 0;
-  } else {
-    sign = find_sign(sf, state->reg[rd]);
-  }
-  if (sign == 1) {
-    state->pstate += NEG;
-  }
-  if (rd == ZERO_REG || state->reg[rd] == 0) {
-    state->pstate += ZRO;
-  }
+  state->pstate += NEG * find_sign(sf, state->reg[rd]);
+  state->pstate += ZRO * (*select_reg(rd, state) == 0);
 }
   return 0;
 }  // remeber cleansing upper half if 32 bits
