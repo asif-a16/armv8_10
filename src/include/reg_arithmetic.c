@@ -76,13 +76,13 @@ long al_shift(int instr, state_t *state) {  // does not include bitwise negated 
   if (rm != 0x1F) {
     switch (shift) {
       case 0:
-        result = lsl(sf, state->reg[rm], operand);
+        result = lsl(sf, *select_reg(rm, state), operand);
         break;
       case 1:
-        result = lsr(sf, state->reg[rm], operand);
+        result = lsr(sf, *select_reg(rm, state), operand);
         break;
       case 2:
-        result = asr(sf, state->reg[rm], operand);
+        result = asr(sf, *select_reg(rm, state), operand);
         break;
       case 3:
         if (al == 0) {
@@ -173,24 +173,13 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
   }
   if (opc == 3) {
   state->pstate = 0;
-  int sign;
-  if (rd == ZERO_REG) {
-    sign = 0;
-  } else {
-    sign = find_sign(sf, state->reg[rd]);
-  }
-  if (sign == 1) {
-    state->pstate += NEG;
-  }
-  if (rd == ZERO_REG || state->reg[rd] == 0) {
-    state->pstate += ZRO;
-  }
+  state->pstate += NEG * find_sign(sf, *select_reg(rd, state));
+  state->pstate += ZRO * (*select_reg(rd, state) == 0);
 }
   return 0;
-}  // remeber cleansing upper half if 32 bits
+}
 
-char reg_multiply(int instr, state_t *state) {  // need to include zero register
-//only ra may be zero register, (seemingly from the spec)
+char reg_multiply(int instr, state_t *state) {
   char sf = select_bits(instr, 31, 31);
   int x = select_bits(instr, 15, 15);
   int rm = select_bits(instr, 16, 20);

@@ -1,13 +1,11 @@
 #include "sdt.h"
-#include "utils.h"
+
 #include <stdio.h>
 
-long get_at_mem(char *mem, long loc, char sf) {
-  if (sf) {
-    return *((long *)(mem + loc));
-  } else {
-    return *((long *)(mem + loc));
-  }
+#include "utils.h"
+
+long get_at_mem(char *mem, long loc) {
+  return *((long *)(mem + loc));
 }
 
 void put_to_mem(char *mem, long loc, state_t *state, int rt) {
@@ -25,7 +23,10 @@ char sdt(int instr, state_t *state, char *mem) {
     long loc;
     if (instr & 1 << 24) {
       // Unsigned Offset
-      loc = xn + select_bits(instr, 10, 21) * (sf ? 4 : 8);
+      printf("%x\n", select_bits(instr, 10, 21));
+      printf("%x\n", sf);
+      loc = xn + select_bits(instr, 10, 21) * (sf ? 8 : 4);
+      printf("%lx\n", loc);
     } else {
       if (instr & 1 << 21) {
         // Register Offset
@@ -33,7 +34,7 @@ char sdt(int instr, state_t *state, char *mem) {
       } else {
         // IMPORTANT! I am adding it before applying the actual load / store here.
         // This is not what it says in the spec, but I dont think it matters. I may be wrong - tom.
-        int simm9 = simm(select_bits(instr, 12, 20), 9);
+        int simm9 = sign_extend(select_bits(instr, 12, 20), 9);
         *select_reg(select_bits(instr, 5, 9), state) += simm9;
         if (instr & 1 << 11) {
           // Pre-Index
@@ -45,14 +46,15 @@ char sdt(int instr, state_t *state, char *mem) {
       }
     }
     if (load) {
-      *select_reg(rt, state) = get_at_mem(mem, loc, sf);
+      *select_reg(rt, state) = get_at_mem(mem, loc);
     } else {
       put_to_mem(mem, loc, state, rt);
     }
   } else {
     // Load Literal
-    long loc = state->pc + simm(select_bits(instr, 5, 23), 19) * 4;
-    *select_reg(rt, state) = get_at_mem(mem, loc, 0);
+    long loc = state->pc + sign_extend(select_bits(instr, 5, 23), 19) * 4;
+
+    state->reg[rt] = get_at_mem(mem, loc);
   }
   return 0;
 }

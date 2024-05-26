@@ -32,13 +32,12 @@ char overflowed(long num, long num2, long result, char sub) {  // return 1 if ov
   return 0;
 }
 
-long simm(int x, int n) {
-    unsigned long mask = (1U << n) - 1;
-    unsigned long value = x & mask;
+long sign_extend(int simm, int n) {
+  if (simm & (1 << (n - 1))) {
+    simm |= ~((1 << n) - 1);
+  } else {
+    simm &= (1 << n) - 1;
+  }
 
-    if (value & (1U << (n - 1))) {
-        value |= ~mask;
-    }
-
-    return (long)value;
+  return (long)simm;
 }
