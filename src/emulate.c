@@ -6,7 +6,7 @@
 #include <sys/types.h>
 #include <unistd.h>
 
-#include "include/execute.h"
+#include "emulator/execute.h"
 
 char *create_mem(char *filename) {
   FILE *file;
