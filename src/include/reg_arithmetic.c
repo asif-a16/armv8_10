@@ -100,49 +100,33 @@ char reg_arithmetic(int instr, state_t *state) {
   long shifted = 0;
 
   shifted = al_shift(instr, state); //retruns the shifted value from register (value in register remains unchanged)
-  int carry = 0;
-  long result;
-  if (opc >> 1 == 0) {  // add
-    result = *select_reg(rn, state) + shifted;
-    if (sf == 0) {
-      result &= thirty_two_bit_mask;
-    }
-    if (overflowed(*select_reg(rn, state), shifted, result, 1)) {
-      carry = 1;
-    }
-  } else {  // sub
-    result = *select_reg(rn, state) - shifted;
-    if (sf == 0) {
-      result &= thirty_two_bit_mask;
-    }
-    if (*select_reg(rn, state) >= shifted) {
-      carry = 1;
+  long rnval = *select_reg(rn, state);
+  long result = rnval + (opc >> 1 ? -shifted : shifted);
+
+  if (sf == 0) {
+    result = (int) result;
+  }
+
+  if (opc & 0x1) {  // set flag command
+    state->pstate = 0;
+    state->pstate += ZRO * (result == 0);
+    state->pstate += NEG * (result < 0);
+    if (opc >> 1) {
+      // Sub
+      state->pstate += CAR * (rnval >= shifted);
+      state->pstate += OVF * ((rnval > 0 && shifted < 0 && result < 0) || (rnval < 0 && shifted > 0 && result > 0));
+    } else {
+      // Add
+      state->pstate += CAR * ((unsigned long)result < (unsigned long)rnval);
+      state->pstate += OVF * ((rnval > 0 && shifted > 0 && result < 0) || (rnval < 0 && shifted < 0 && result > 0));
     }
   }
 
-  if (opc & 0x1) {  // sets condition flags
-    state->pstate = 0;
-    if (result == 0) {
-      state->pstate += ZRO;
-    }
-    if (extended_num(sf, result) < 0) {
-      state->pstate += NEG;
-    }
-    if (carry) {
-      state->pstate += CAR;
-    }
-    if (overflowed(*select_reg(rn, state), shifted, result, opc >> 1)) {
-      state->pstate += OVF;
-    }
-
-    // may destroy us in the future
+  if (sf == 0) {
+    result &= thirty_two_bit_mask;
   }
 
   *select_reg(rd, state) = result;
-
-  if (sf == 0) {
-    *select_reg(rd, state) &= thirty_two_bit_mask;
-  }
   return 0;
 }
 
