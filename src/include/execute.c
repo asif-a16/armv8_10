@@ -65,7 +65,7 @@ char dec_exe(int instr, state_t *state, char *mem) {
 
 state_t execute(char *mem) {
           printf("helllllo\n");
-  state_t state = {.pstate = 0x4};
+  state_t state = {.pstate = 0x0};
   while (!dec_exe(fetch(&state, mem), &state, mem)) {
   }
   return state;

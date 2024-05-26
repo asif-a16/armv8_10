@@ -22,9 +22,9 @@ char imm_arithmetic(int instr, state_t *state) {
   int sh = select_bits(instr, 22, 22);
   int rd = select_bits(instr, 0, 4);
   int sf = select_bits(instr, 31, 31);
-  int result;
+  long result;
 
-  if (sh != 0) {  // shifting immediate flag
+  if (sh == 1) {  // shifting immediate flag
     imm12 <<= 12;
   }
 
@@ -33,15 +33,15 @@ char imm_arithmetic(int instr, state_t *state) {
   if (opc >> 1 == 0) {  // add
     result = rnval + imm12;
     if (sf == 0) {
-      result &= 0x0000FFFF;
+      result &= thirty_two_bit_mask;
     }
-    if (result < imm12) {
+    if (extended_num(sf,result) < imm12) {
       carry = 1;
     }
   } else {  // sub
     result = rnval - imm12;
     if (sf == 0) {
-      result &= 0x0000FFFF;
+      result &= thirty_two_bit_mask;
     }
     if (rnval >= imm12) {
       carry = 1;
@@ -51,6 +51,9 @@ char imm_arithmetic(int instr, state_t *state) {
   if (opc & 0x1) {  // set flag command
     if (result == 0x0) {
       state->pstate |= ZRO;
+    } else {
+      
+      state->pstate |= ~ZRO;
     }
     // may destroy us in the future
     if (carry) {
@@ -58,9 +61,14 @@ char imm_arithmetic(int instr, state_t *state) {
     } else {
       state->pstate |= ~CAR;
     }
+    if (extended_num(sf,result) < 0) {
+      state->pstate |= NEG;
+    } else {
+      state->pstate |= NEG;
+    }
   }
 
-  if (sf == 0x0 && ((result & 0x0000FFFF) != result)) {
+  if (sf == 0x0 && ((result & thirty_two_bit_mask) != result)) {
     return 1;
   }
   *select_reg(rd, state) = result;
@@ -84,26 +92,28 @@ char wide_move(int instr, state_t *state) {
       imm16 <<= shift;
     }
   }
+  printf("sf is: %d\n", sf);
   printf("the value of hw is: %d\n",hw);
   printf("current value of state->reg[rd]: %ld\n",state->reg[rd]);
   printf("current value of imm16: %d\n",imm16);
+  printf("opc is: %d\n", opc);
   switch (opc) {
     case 0:
-      state->reg[rd] = ~imm16;
+      *select_reg(rd, state) = ~imm16;
       break;
     case 2:
-      state->reg[rd] = imm16;
+      *select_reg(rd, state) = imm16;
       break;
     case 3:
-      int first_part = select_bits(state->reg[rd], hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
-      int second_part = select_bits(state->reg[rd], 0, hw * 16 - 1);
-      state->reg[rd] = first_part + (imm16 <<= (hw * 16)) + second_part;
+      int first_part = select_bits( *select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
+      int second_part = select_bits( *select_reg(rd, state), 0, hw * 16 - 1);
+       *select_reg(rd, state) = first_part + (imm16 <<= (hw * 16)) + second_part;
       break;
     break;
   }
 
   if (sf == 0x0) {
-    state->reg[rd] &= 0x0000FFFF;
+     *select_reg(rd, state) &= thirty_two_bit_mask;
   }
   return 0;
 }
