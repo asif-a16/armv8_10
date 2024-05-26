@@ -10,6 +10,7 @@ typedef struct {
 
 void addElement(FixedArray *fa, int element);
 FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2);
+void printArray(FixedArray *fa);
 void initFixedArray(FixedArray *fa);
 
 #endif

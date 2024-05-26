@@ -22,10 +22,10 @@ void addElement(FixedArray *fa, int element) {
     }
 }
 
-void printArray(int* array, int size) {
+void printArray(FixedArray *fa) {
     printf("Array: ");
-    for (int i = 0; i < size; i++) {
-        printf("%d ", array[i]);
+    for (int i = 0; i < fa->size; i++) {
+        printf("%d ", fa->array[i]);
     }
     printf("\n");
 }
