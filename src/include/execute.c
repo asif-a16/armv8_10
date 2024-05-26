@@ -1,11 +1,12 @@
 #include "execute.h"
 
+#include <stdio.h>
+
 #include "branch.h"
 #include "imm_arithmetic.h"
 #include "reg_arithmetic.h"
 #include "sdt.h"
 #include "utils.h"
-#include <stdio.h>
 
 int fetch(state_t *state, char *mem) {
   return *((int *)(mem + state->pc));
@@ -64,8 +65,7 @@ char dec_exe(int instr, state_t *state, char *mem) {
 }
 
 state_t execute(char *mem) {
-          printf("helllllo\n");
-  state_t state = {.pstate = 0x0};
+  state_t state = {.pstate = 0x4};  // Zero flag is set initially
   while (!dec_exe(fetch(&state, mem), &state, mem)) {
   }
   return state;

@@ -10,15 +10,9 @@ int select_bits(int input, char start, char end) {
 }
 
 long *select_reg(int reg, state_t * state) {
-  if (reg == ZERO_REG) {
-    return &state->zero;
-  }
-  return &state->reg[reg];
+  return reg ^ ZERO_REG ? &state->reg[reg] : &state->zero;
 }
 
 long extended_num(int sf, long number) {
-  if (sf) {
-    return number;
-  }
-  return ((int) number);
+  return sf ? number : (int) number;
 }
