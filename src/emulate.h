@@ -5,13 +5,13 @@
 #define ZRO 0x4
 #define CAR 0x2
 #define OVF 0x1
-//pstate = NZCV
+// pstate = NZCV
 
 typedef struct {
-	long reg[31];
-	long zero;
-	long pc;
-	char pstate;
+  long reg[31];
+  long zero;
+  long pc;
+  char pstate;
 } state_t;
 
 #endif

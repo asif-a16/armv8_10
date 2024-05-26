@@ -1,13 +1,14 @@
-#include <stdlib.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <sys/stat.h>
-#include <sys/mman.h>
-#include "execute.h"
 
-#define MEM_SIZE 2097152 // 2 MB
+#include "include/execute.h"
+
+#define MEM_SIZE 2097152  // 2 MB
 
 char *create_mem(char *filename) {
   FILE *file;
@@ -43,8 +44,8 @@ void mask_string(const char *input, char mask, char *output) {
   output[len] = '\0';
 }
 
-void debug_state(FILE* out, state_t state, char *mem) {
-  for(int i = 0; i < 31; i++) {
+void debug_state(FILE *out, state_t state, char *mem) {
+  for (int i = 0; i < 31; i++) {
     fprintf(out, "X%02d    = %016lx\n", i, state.reg[i]);
   }
   fprintf(out, "PC     = %016lx\n", state.pc);
@@ -54,8 +55,8 @@ void debug_state(FILE* out, state_t state, char *mem) {
   fprintf(out, "PSTATE : %s\n", masked_state);
 
   fprintf(out, "Non-Zero Memory:\n");
-  int *chunked_mem = (int *) mem;
-  long size = ((long) MEM_SIZE) / sizeof(int);
+  int *chunked_mem = (int *)mem;
+  long size = ((long)MEM_SIZE) / sizeof(int);
   for (int i = 0; i < size; i++) {
     if (chunked_mem[i] != 0) {
       fprintf(out, "0x%08lx : %08x\n", i * sizeof(int), chunked_mem[i]);
@@ -64,7 +65,6 @@ void debug_state(FILE* out, state_t state, char *mem) {
 }
 
 int main(int argc, char **argv) {
-
   // Check args
   if (argc < 2) {
     fprintf(stderr, "Must supply input filename.\n");
@@ -83,7 +83,7 @@ int main(int argc, char **argv) {
     return 1;
   }
 
-  state_t state = execute(mem); 
+  state_t state = execute(mem);
 
   debug_state(output, state, mem);
 

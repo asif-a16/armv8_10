@@ -1,4 +1,4 @@
-#include "emulate.h"
+#include "../emulate.h"
 
 char reg_arithmetic(int instr, state_t *state);
 

@@ -5,6 +5,9 @@ Capital letters are used for white pieces
 N is used for knights and K for kings (just like in normal chess notation)
 */
 
+#ifndef BOARD_H
+#define BOARD_H
+
 typedef enum {
     x = 16,
     P = 0,
@@ -39,3 +42,5 @@ const char pieceChar(piece_t piece){
     }
     
 }
+
+#endif

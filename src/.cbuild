@@ -1,1 +1,1 @@
-BUILD = assemble emulate
+BUILD = assemble include/execute emulate
