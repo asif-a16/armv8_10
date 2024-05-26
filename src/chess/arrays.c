@@ -1,5 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
+#define MAX_SIZE 28
+
+typedef struct {
+    int array[MAX_SIZE];
+    int size;
+} FixedArray;
 
 int isInArray(const int *array, int size, int value) {
     for (int i = 0; i < size; i++) {
@@ -10,9 +16,10 @@ int isInArray(const int *array, int size, int value) {
     return 0;
 }
 
-void addElement(int* arr, int size, int maxSize, int element) {
-    if (size < maxSize) {
-        arr[size] = element;
+void addElement(int* arr, int *size, int maxSize, int element) {
+    if (*size < maxSize) {
+        arr[*size] = element;
+        (*size)++;
     }
 }
 
@@ -24,15 +31,15 @@ void printArray(int* array, int size) {
     printf("\n");
 }
 
-int* mergeArrays(int* arr1, int size1, int* arr2, int size2) {
+int* mergeArrays(int* arr1, int *size1, int* arr2, int *size2) {
     static int mergedArray[28];
 
-    for (int i = 0; i < size1; i++) {
+    for (int i = 0; i < *size1; i++) {
         mergedArray[i] = arr1[i];
     }
 
-    for (int i = 0; i < size2; i++) {
-        mergedArray[size1 + i] = arr2[i];
+    for (int i = 0; i < *size2; i++) {
+        mergedArray[*size1 + i] = arr2[i];
     }
     return mergedArray;
 }
