@@ -149,7 +149,7 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
   int n = select_bits(instr, 21, 21);
   int rn = select_bits(instr, 5, 9);
   int rd = select_bits(instr, 0, 4);
-  char sf = select_bits(instr, 21, 21);
+  char sf = select_bits(instr, 31, 31);
   long shifted;
 
   shifted = al_shift(instr, state);//retruns the shifted value from register (value in register remains unchanged)
@@ -212,18 +212,24 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
 
 char reg_multiply(int instr, state_t *state) {  // need to include zero register
 //only ra may be zero register, (seemingly from the spec)
+  char sf = select_bits(instr, 31, 31);
   int x = select_bits(instr, 15, 15);
   int rm = select_bits(instr, 16, 20);
   int ra = select_bits(instr, 10, 14);
   int rn = select_bits(instr, 5, 9);
   int rd = select_bits(instr, 0, 4);
 
-  int value = state->reg[rn] * state->reg[rm];
-  if (x == 1) {
-    state->reg[rd] = *select_reg(ra, state) - value;
-  } else {
-    state->reg[rd] = *select_reg(ra, state) + value;
+  long value = *select_reg(rn, state) * *select_reg(rm, state);
+  if (sf == 0) {
+    value &= thirty_two_bit_mask;
   }
-
+  if (x == 1) {
+    *select_reg(rd, state) = *select_reg(ra, state) - value;
+  } else {
+    *select_reg(rd, state) = *select_reg(ra, state) + value;
+  }
+  if (sf == 0) {
+    *select_reg(rd, state) &= thirty_two_bit_mask;
+  }
   return 0;
 }

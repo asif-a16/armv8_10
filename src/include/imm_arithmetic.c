@@ -51,12 +51,20 @@ char imm_arithmetic(int instr, state_t *state) {
   if (opc & 0x1) {  // set flag command
     if (result == 0x0) {
       state->pstate |= ZRO;
+    } else {
+      
+      state->pstate |= ~ZRO;
     }
     // may destroy us in the future
     if (carry) {
       state->pstate |= CAR;
     } else {
       state->pstate |= ~CAR;
+    }
+    if (extended_num(sf,result) < 0) {
+      state->pstate |= NEG;
+    } else {
+      state->pstate |= NEG;
     }
   }
 
