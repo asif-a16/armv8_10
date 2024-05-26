@@ -9,7 +9,7 @@ int select_bits(int input, char start, char end) {
 }
 
 long select_bits_long(long input, char start, char end) {
-  unsigned long mask = ((1U << (end - start + 1)) - 1) << start;
+  unsigned long mask = ((1UL << (end - start + 1)) - 1) << start;
   return (input & mask) >> start;
 }
 

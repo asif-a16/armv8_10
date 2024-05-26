@@ -142,6 +142,7 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
   //al_shift should be able to just be called in the wswitch (optional?)
   shifted = al_shift(instr, state);//retruns the shifted value from register (value in register remains unchanged)  
   
+  printf("shifted: %lx\n", shifted);
   
   switch (opc) {
     case 1:
@@ -154,12 +155,14 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
     case 2:
       if (n == 0) {
          *select_reg(rd, state) = *select_reg(rn, state) ^ shifted;
-      } else { *select_reg(rd, state) = *select_reg(rn, state) ^ ~(shifted);
+      } else { 
+        *select_reg(rd, state) = *select_reg(rn, state) ^ ~(shifted);
       }
       break;
     default:  //cases 0 and 3
       if (n == 0) {
          *select_reg(rd, state) = *select_reg(rn, state) & shifted;
+         
       } else {
          *select_reg(rd, state) = *select_reg(rn, state) & ~(shifted);
       }
