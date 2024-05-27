@@ -72,7 +72,7 @@ typedef enum {
 typedef struct {
   mnemonic_t type;
   char sf;
-  char reg1, reg2, reg3, reg4;
+  char rdest, rsrc, rsrc2, rsrc3;
   char is_immediate;
   int imm;
   shift_t shift;

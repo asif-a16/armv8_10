@@ -4,6 +4,21 @@ char arith_logic(instr_t instr, int *bin, int pos) {
   int out = 0;
   out |= instr.sf << 31;
   out |= instr.type & OPCODE << 29;
+
+  if (instr.is_immediate) {
+    out |= 1 << 28;
+    if (instr.type & M) {
+        // Wide Move
+        out |= 5 << 23;
+        
+    } else {
+        // Arithmetic
+        out |= 2 << 23;
+    }
+
+  } else {
+
+  }
   bin[pos] = out;
 }
 
