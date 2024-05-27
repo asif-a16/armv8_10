@@ -3,11 +3,11 @@
 #include "moveLogic/move_validation.c"
 #include "moveLogic/get_moves.c"
 
-typedef struct {
-    int strtPos;
-    int endPos;
-    piece_t pieceToMove;
-} Move;
+//typedef struct {
+//    int strtPos;
+//    int endPos;
+//    piece_t pieceToMove;
+//} Move;
 
 #define WHITE 0
 #define BLACK 1
@@ -23,36 +23,36 @@ int calculatePos(int rank, char file) {
     return (rank - 1) * 8 + file - 'a';
 }
 
-Move getValidMove(piece_t *board, int *currentPlayer) {
-    Move moveResult;
-    int pieceToMove, pieceToMoveColour;
-    char startFile, endFile;
-    int startRank, endRank;
-
-    while (true) {
-        char *move = getPlayerMove();
-        printf("\n");
-
-        startFile = move[0];
-        endFile = move[3];
-        startRank = move[1] - '0';
-        endRank = move[4] - '0';
-
-        moveResult.strtPos = calculatePos(startRank, startFile);
-        moveResult.endPos = calculatePos(endRank, endFile);
-
-        pieceToMove = board[moveResult.strtPos];
-        pieceToMoveColour = pieceToMove & 0b1000;
-
-        if (pieceToMoveColour == *currentPlayer && pieceToMove != x) {
-            moveResult.pieceToMove = pieceToMove;
-            break;
-        } else {
-            printf("Invalid move, please try again.\n");
-        }
-    }
-    return moveResult;
-}
+//Move getValidMove(piece_t *board, int *currentPlayer) {
+//    Move moveResult;
+//    int pieceToMove, pieceToMoveColour;
+//    char startFile, endFile;
+//    int startRank, endRank;
+//
+//    while (true) {
+//        char *move = getPlayerMove();
+//        printf("\n");
+//
+//        startFile = move[0];
+//        endFile = move[3];
+//        startRank = move[1] - '0';
+//        endRank = move[4] - '0';
+//
+//        moveResult.strtPos = calculatePos(startRank, startFile);
+//        moveResult.endPos = calculatePos(endRank, endFile);
+//
+//        pieceToMove = board[moveResult.strtPos];
+//        pieceToMoveColour = pieceToMove & 0b1000;
+//
+//        if (pieceToMoveColour == *currentPlayer && pieceToMove != x) {
+//            moveResult.pieceToMove = pieceToMove;
+//            break;
+//        } else {
+//            printf("Invalid move, please try again.\n");
+//        }
+//    }
+//    return moveResult;
+//}
 
 int main(void) {
     int currentPlayer = WHITE;
