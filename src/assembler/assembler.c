@@ -1,6 +1,6 @@
 #include <assembler.h>
 
-char arith_logic(instr_t instr, int *bin, int pos) {
+void arith_logic(instr_t instr, int *bin, int pos) {
   int out = instr.sf << 31;
   out |= (instr.type & OPCODE) << 29;
 
@@ -33,7 +33,7 @@ char arith_logic(instr_t instr, int *bin, int pos) {
   bin[pos] = out;
 }
 
-char mult(instr_t instr, int *bin, int pos) {
+void mult(instr_t instr, int *bin, int pos) {
   int out = instr.sf << 31;
   out |= 0x1B << 24;
   out |= instr.rsrc2 << 16;
@@ -44,7 +44,7 @@ char mult(instr_t instr, int *bin, int pos) {
   bin[pos] = out;
 }
 
-char mem_acc(instr_t instr, int *bin, int pos) {
+void mem_acc(instr_t instr, int *bin, int pos) {
   int out = instr.sf << 30;
   if (instr.memory_access == LIT) {
     // Literal
@@ -79,7 +79,7 @@ char mem_acc(instr_t instr, int *bin, int pos) {
   bin[pos] = out;
 }
 
-char branch(instr_t instr, int *bin, int pos) {
+void branch(instr_t instr, int *bin, int pos) {
   char opcode = instr.type & OPCODE;
   int out = opcode << 30;
   out |= 0x5 << 26;
@@ -99,29 +99,19 @@ char branch(instr_t instr, int *bin, int pos) {
   bin[pos] = out;
 }
 
-char assemble(instr_t *instrs, int instrs_count, int *bin) {
+void assemble(instr_t *instrs, int instrs_count, int *bin) {
   for (int i = 0; i < instrs_count; i++) {
     instr_t instr = instrs[i];
 
-    char res;
     switch (instr.type >> 5) {
       case 0:
-        res = arith_logic(instr, bin, i);
-        break;
+        arith_logic(instr, bin, i);
       case 1:
-        res = mult(instr, bin, i);
-        break;
+        mult(instr, bin, i);
       case 2:
-        res = mem_acc(instr, bin, i);
-        break;
+        mem_acc(instr, bin, i);
       case 3:
-        res = branch(instr, bin, i);
-        break;
-      default:
-        return 1;
+        branch(instr, bin, i);
     }
-
-    if (res) return 1;
   }
-  return 0;
 }
