@@ -393,7 +393,6 @@ void parse(char *assembly, instr_t **instrs, int *instrs_count) {
       free_tokens(tokens, num_tokens);
     }
   }
-  free(table->table);
-  free(table);
+  free_SymbolTable(table);
   free_tokens(lines, num_lines);
 }
