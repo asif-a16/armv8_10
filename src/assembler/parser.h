@@ -80,4 +80,4 @@ typedef struct {
   int label_addr;
 } instr_t;
 
-void parse(char *assembly, instr_t *instrs, int *instrs_count);
+void parse(char *assembly, SymbolTable_t table, instr_t *instrs, int *instrs_count, int *labels);
