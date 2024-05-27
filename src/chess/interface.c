@@ -48,7 +48,7 @@ int calculatePos(int rank, char file) {
 //            moveResult.pieceToMove = pieceToMove;
 //            break;
 //        } else {
-//            printf("Invalid move, please try again.\n");
+//            printf("Invalid move\n");
 //        }
 //    }
 //    return moveResult;
