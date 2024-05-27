@@ -22,10 +22,8 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
     case n:
         return nmove(board, piece, pos);
 
-    case RA:
-    case RH:
-    case ra:
-    case rh:
+    case R:
+    case r:
         return rmove(board, piece, pos);
 
     case B:
@@ -65,4 +63,9 @@ FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
         
     }
     return allMovesPossible;
+}
+
+FixedArrayLarge allMoves(piece_t *board, int *currentPlayer, int prev){
+    FixedArrayLarge allM;
+    initFixedArrayLarge(&allM);
 }
