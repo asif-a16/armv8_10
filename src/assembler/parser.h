@@ -70,12 +70,20 @@ typedef enum {
   ROR
 } shift_t;
 
+typedef enum {
+  REG,
+  PRE,
+  POST,
+  UNS,
+  LIT,
+} memory_access_t;
+
 typedef struct {
   mnemonic_t type;
   char sf;
   char rdest, rsrc, rsrc2, rsrc3;
   char is_immediate;
-  char is_memory;
+  memory_access_t memory_access;
   int imm, imm2;
   shift_t shift;
   int shift_amount;

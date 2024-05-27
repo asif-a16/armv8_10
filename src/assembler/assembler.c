@@ -6,22 +6,22 @@ char arith_logic(instr_t instr, int *bin, int pos) {
 
   if (instr.is_immediate) {
     // Immediate
-    out |= 1 << 28;
+    out |= 0x1 << 28;
     if (instr.type & M) {
       // Wide Move
-      out |= 5 << 23;
+      out |= 0x5 << 23;
       out |= (instr.imm2 & 0x3) << 21;
       out |= (instr.imm & 0xFFFF) << 5;
     } else {
       // Arithmetic
-      out |= 2 << 23;
+      out |= 0x2 << 23;
       out |= (instr.shift_amount > 0) << 22;
       out |= (instr.imm & 0xFFF) << 10;
       out |= instr.rsrc << 5;
     }
   } else {
     // Register
-    out |= 5 << 25;
+    out |= 0x5 << 25;
     out |= (instr.type & OPR) << 24;
     out |= instr.shift << 22;
     out |= (instr.type & N) << 21;
@@ -45,8 +45,34 @@ char mult(instr_t instr, int *bin, int pos) {
 }
 
 char mem_acc(instr_t instr, int *bin, int pos) {
-  int out = 0;
+  int out = instr.sf << 30;
+  if (instr.memory_access == LIT) {
+    // Literal
+    out |= 0x3 << 27;
+    out |= (instr.imm & 0x7FFFF) << 5;
+  } else {
+    // SDT
+    out |= 0x17 << 27;
+    out |= (instr.type & M) << 22;
+    out |= instr.rsrc << 5;
+    switch (instr.memory_access) {
+      case UNS:
+        out |= 0x1 << 24;
+        out |= (instr.imm & 0xFFF) << 10;
+        break;
+      case REG:
+        out |= 0x1 << 21;
+        out |= 0xD << 11;
+        out |= instr.rsrc2 << 16;
+        break;
+      default:
+        out |= (instr.imm & 0x1FF) << 12;
+        out |= (instr.memory_access == PRE) << 11;
+        out |= 0x1 << 10;
+    }
+  }
 
+  out |= instr.rdest;
   bin[pos] = out;
 }
 
