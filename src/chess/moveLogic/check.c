@@ -1,5 +1,6 @@
 #include "arrays.h"
 #include "board.h"
+#include "get_moves.c"
 
 int inCheck(piece_t *board, int currentPlayer){
     //int enemyMoves[] = allPossibleMoves(board,!currentPlayer);
@@ -18,4 +19,22 @@ int inCheck(piece_t *board, int currentPlayer){
 
 int isCheckated(piece_t *board, int currentPlayer){
     // return (0 == sizeof(allPossibleMoves(board,currentplayer)))
+}
+
+FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
+    FixedArrayLarge allMovesPossible;
+    initFixedArrayLarge(&allMovesPossible);
+
+    for (int i = 0; i < FULL_BOARD_SIZE; i++) {
+        int currentPiece = board[i];
+        bool isSameColour = currentPiece & (0b0111 + *currentPlayer);
+        if (isSameColour) {
+            FixedArray movesPossibleForCurrentPiece =
+             getMoves(board, currentPiece, i, prev);
+
+            arrayUnion(&allMovesPossible, &movesPossibleForCurrentPiece);
+        }
+        
+    }
+    return allMovesPossible;
 }
