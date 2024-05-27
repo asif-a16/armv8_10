@@ -13,27 +13,23 @@ typedef enum {
     P = 0,
     Q = 1,
     N = 2,
-    RA = 3,
-    RH = 4,
-    B = 5,
-    K = 6,
+    R = 3,
+    B = 4,
+    K = 5,
     p = 8,
     q = 9,
     n = 10,
     r = 11,
     b = 12,
-    k = 13,
-    ra = 14,
-    rh = 15
-} piece_t;;
+    k = 13
+} piece_t;
 
 char getPieceChar(piece_t piece){
     switch(piece){
         case P:  return 'P';
         case Q:  return 'Q';
         case N:  return 'N';
-        case RA: return 'R';
-        case RH: return 'R';
+        case R:  return 'R';
         case B:  return 'B';
         case K:  return 'K';
         case p:  return 'p';

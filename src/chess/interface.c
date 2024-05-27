@@ -57,8 +57,8 @@ int calculatePos(int rank, char file) {
 int main(void) {
     int currentPlayer = WHITE;
     int isCheckmated = false;
-    int whiteCanCastle = true;
-    int blackCanCastle = true;
+    int wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved = false;
+    // ^^^ Make sure to update these iff the player moves the according piece. If anything moves to/from a1, wARookHasMoved will be true, etc. for all starting squares of those pieces
 
     piece_t board[] = startPos;
     printBoard(board);

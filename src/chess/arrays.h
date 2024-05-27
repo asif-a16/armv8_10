@@ -15,6 +15,11 @@ typedef struct {
     int size;
 } FixedArrayLarge;
 
+typedef struct {
+    int array[FULL_BOARD_SIZE][MAX_SIZE];
+    int size;
+} FixedArrayMassive;
+
 void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
 
