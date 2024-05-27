@@ -1,3 +1,3 @@
 #include "parser.h"
 
-void assemble(instr_t *instrs, int instrs_count, int *bin);
+char assemble(instr_t *instrs, int instrs_count, int *bin);
