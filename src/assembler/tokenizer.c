@@ -42,6 +42,7 @@ char **split_to_tokens(char *str, int *num_tokens, const char *delims, char spli
     }
 
     if (*token != '\0') {
+      free(tokens[count]); //i hope count is always less than the size of tokens bro...
       tokens[count] = strdup(token);
       count++;
     }
