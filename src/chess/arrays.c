@@ -1,17 +1,31 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "arrays.h"
+#include <stdbool.h>
 
-int isInArray(FixedArray *fa, int value) {
+bool isInArray(FixedArray *fa, int value) {
     for (int i = 0; i < fa->size; i++) {
         if (fa->array[i] == value) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
+}
+
+bool isInLargeArray(FixedArrayLarge *fa, int value) {
+    for (int i = 0; i < fa->size; i++) {
+        if (fa->array[i] == value) {
+            return true;
+        }
+    }
+    return false;
 }
 
 void initFixedArray(FixedArray *fa) {
+    fa->size = 0;
+}
+
+void initFixedArrayLarge(FixedArrayLarge *fa) {
     fa->size = 0;
 }
 
@@ -42,6 +56,25 @@ FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
         addElement(&mergedArray, fa2->array[i]);
     }
     return mergedArray; // will return actual structure
+}
+
+FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2) {
+    FixedArrayLarge result;
+    initFixedArrayLarge (&result);
+
+    for (int i = 0; i < fa1->size; i++) {
+        if (!isInLargeArray(&result, fa1->array[i])) {
+            result.array[result.size++] = fa1->array[i];
+        }
+    }
+
+    for (int i = 0; i < fa2->size; i++) {
+        if (!isInLargeArray(&result, fa2->array[i])) {
+            result.array[result.size++] = fa2->array[i];
+        }
+    }
+
+    return result;
 }
 
 int compare(const void *a, const void *b) {
