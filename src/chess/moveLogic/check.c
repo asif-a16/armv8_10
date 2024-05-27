@@ -7,10 +7,10 @@ bool isInCheck(piece_t *board, int currentPlayer, int prev) {
     FixedArrayLarge enemyMoves = allPossibleMoves(board, !currentPlayer, prev);
     int kingPos = -1;
     for (int i = 0; i < 64; i++){
-        if(currentPlayer == 0 && board[i]==0b0101) {
+        if(currentPlayer == 0 && board[i] == 0b0101) {
             kingPos = i;
         }
-        if(currentPlayer == 1 && board[i]==0b1101) {
+        if(currentPlayer == 1 && board[i] == 0b1101) {
             kingPos = i;
         }
     }
@@ -18,5 +18,5 @@ bool isInCheck(piece_t *board, int currentPlayer, int prev) {
 }
 
 bool hasLegalMoves(piece_t *board, int currentPlayer, int prev) {
-    return (0 == allPossibleMoves(board, currentPlayer, prev).size);
+    return 0 == allPossibleMoves(board, currentPlayer, prev).size;
 }
