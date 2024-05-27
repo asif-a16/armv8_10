@@ -101,6 +101,9 @@ char get_register(char *str) {
 }
 
 int get_imm(char *str) {
+  if (str[1] == '-') {
+    return atoi(str + 1);
+  }
   if (str[2] == 'x') {
     return (int)strtol(str + 3, NULL, 16);
   }
@@ -183,6 +186,7 @@ void mem(instr_t *builder, char **tokens, int num_tokens) {
     if (num_tokens == 4) {
       builder->imm = get_imm(tokens[3]);
       builder->memory_access = POST;
+      return;
     }
     builder->memory_access = UNS;
     return;
