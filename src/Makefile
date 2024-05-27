@@ -9,7 +9,7 @@ CFLAGS  ?= -std=c17 -g\
 
 all: assemble emulate chess
 
-assemble: assembler/symbol_table.o assembler/parser.o assembler/assembler.o assemble.o
+assemble: assembler/tokenizer.o assembler/symbol_table.o assembler/parser.o assembler/assembler.o assemble.o
 emulate: emulator/utils.o emulator/branch.o emulator/branch.o emulator/imm_arithmetic.o emulator/reg_arithmetic.o emulator/sdt.o emulator/execute.o emulate.o 
 chess: chess/board.o
 

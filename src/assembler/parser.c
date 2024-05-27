@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "tokenizer.h"
 #include "symbol_table.h"
 
 char *debug_instr(instr_t instr) {
@@ -89,58 +90,6 @@ char *debug_instr(instr_t instr) {
   len += sprintf(str + len, "sf=%d, rdest=%d, rsrc=%d, rsrc2=%d, rsrc3=%d, is_immediate=%d, imm=%d, imm2=%d, shift=%d, shift_amount=%d, memory_access=%d",
                  instr.sf, instr.rdest, instr.rsrc, instr.rsrc2, instr.rsrc3, instr.is_immediate, instr.imm, instr.imm2, instr.shift, instr.shift_amount, instr.memory_access);
   return str;
-}
-
-char **split_to_tokens(const char *str, int *num_tokens, const char *delims, char split_dots) {
-  int capacity = 1;
-  int count = 0;
-  char **tokens = (char **)malloc(sizeof(char *));
-
-  if (tokens == NULL) {
-    fprintf(stderr, "Memory allocation failed\n");
-    exit(EXIT_FAILURE);
-  }
-
-  char *token = strtok((char *)str, delims);
-  while (token != NULL) {
-    if (split_dots) {
-      char *dot_ptr = token;
-      while ((dot_ptr = strchr(dot_ptr, '.')) != NULL) {
-        char temp[256];
-        strncpy(temp, token, dot_ptr - token + 1);
-        temp[dot_ptr - token + 1] = '\0';
-        tokens[count] = strdup(temp);
-        count++;
-        token = dot_ptr + 1;
-        dot_ptr++;
-      }
-    }
-
-    if (*token != '\0') {
-      tokens[count] = strdup(token);
-      count++;
-    }
-
-    if (count >= capacity) {
-      capacity *= 2;
-      tokens = realloc(tokens, capacity * sizeof(char *));
-      if (tokens == NULL) {
-        fprintf(stderr, "Memory reallocation failed\n");
-        exit(EXIT_FAILURE);
-      }
-    }
-    token = strtok(NULL, delims);
-  }
-
-  *num_tokens = count;
-  return tokens;
-}
-
-void free_tokens(char **tokens, int num_tokens) {
-  for (int i = 0; i < num_tokens; i++) {
-    free(tokens[i]);
-  }
-  free(tokens);
 }
 
 char is_label(char *str) {
