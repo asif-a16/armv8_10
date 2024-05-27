@@ -89,14 +89,14 @@ void branch(instr_t instr, int *bin, int pos) {
   int out = opcode << 30;
   out |= 0x5 << 26;
   switch (opcode) {
-    case B:
+    case 0:
       out |= (instr.imm & 0x3FFFFFF);
       break;
-    case BCOND:
+    case 1:
       out |= (instr.imm & 0x7FFFF) << 5;
       out |= instr.cond;
       break;
-    case BR:
+    case 3:
       out |= 0x21F << 16;
       out |= instr.rsrc << 5;
       break;
