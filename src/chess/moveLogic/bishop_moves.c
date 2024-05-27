@@ -16,7 +16,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
     while (!isBlocked && i < 7){
         temp = validMove(board,bishop,NEPossibleMoves[i]);
         switch (temp) {
-            case 0: isBlocked = 1;
+            case 0: isBlocked = true;
             case 1: addElement(&validmoves,NEPossibleMoves[i]);
             case 2: addElement(&validmoves,NEPossibleMoves[i]); isBlocked = true;
         }
@@ -24,7 +24,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
     while (!isBlocked && i < 7){
         temp = validMove(board,bishop,SEPossibleMoves[i]);
         switch (temp) {
-            case 0: isBlocked = 1;
+            case 0: isBlocked = true;
             case 1: addElement(&validmoves,SEPossibleMoves[i]);
             case 2: addElement(&validmoves,SEPossibleMoves[i]); isBlocked = true;
         }
@@ -32,7 +32,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
     while (!isBlocked && i < 7){
         temp = validMove(board,bishop,SWPossibleMoves[i]);
         switch (temp) {
-            case 0: isBlocked = 1;
+            case 0: isBlocked = true;
             case 1: addElement(&validmoves,SWPossibleMoves[i]);
             case 2: addElement(&validmoves,SWPossibleMoves[i]); isBlocked = true;
         }
@@ -40,7 +40,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
     while (!isBlocked && i < 7){
         temp = validMove(board,bishop,NWPossibleMoves[i]);
         switch (temp) {
-            case 0: isBlocked = 1;
+            case 0: isBlocked = true;
             case 1: addElement(&validmoves,NWPossibleMoves[i]);
             case 2: addElement(&validmoves,NWPossibleMoves[i]); isBlocked = true;
         }

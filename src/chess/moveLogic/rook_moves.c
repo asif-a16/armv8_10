@@ -16,7 +16,7 @@ FixedArray rmove(piece_t *board, piece_t rook, int pos){
     while (!isBlocked && i < 7){
         temp = validMove(board,rook,NPossibleMoves[i]);
         switch (temp) {
-            case 0: isBlocked = 1;
+            case 0: isBlocked = true;
             case 1: addElement(&validmoves,NPossibleMoves[i]);
             case 2: addElement(&validmoves,NPossibleMoves[i]); isBlocked = true;
         }
@@ -24,7 +24,7 @@ FixedArray rmove(piece_t *board, piece_t rook, int pos){
     while (!isBlocked && i < 7){
         temp = validMove(board,rook,EPossibleMoves[i]);
         switch (temp) {
-            case 0: isBlocked = 1;
+            case 0: isBlocked = true;
             case 1: addElement(&validmoves,EPossibleMoves[i]);
             case 2: addElement(&validmoves,EPossibleMoves[i]); isBlocked = true;
         }
@@ -32,7 +32,7 @@ FixedArray rmove(piece_t *board, piece_t rook, int pos){
     while (!isBlocked && i < 7){
         temp = validMove(board,rook,SPossibleMoves[i]);
         switch (temp) {
-            case 0: isBlocked = 1;
+            case 0: isBlocked = true;
             case 1: addElement(&validmoves,SPossibleMoves[i]);
             case 2: addElement(&validmoves,SPossibleMoves[i]); isBlocked = true;
         }
@@ -40,7 +40,7 @@ FixedArray rmove(piece_t *board, piece_t rook, int pos){
     while (!isBlocked && i < 7){
         temp = validMove(board,rook,WPossibleMoves[i]);
         switch (temp) {
-            case 0: isBlocked = 1;
+            case 0: isBlocked = true;
             case 1: addElement(&validmoves,WPossibleMoves[i]);
             case 2: addElement(&validmoves,WPossibleMoves[i]); isBlocked = true;
         }

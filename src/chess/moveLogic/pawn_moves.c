@@ -1,7 +1,11 @@
 #include "arrays.h"
 #include "board.h"
+#include <stdbool.h>
 
-FixedArray *wpmove(piece_t *board, piece_t pawn, int pos, FixedArray *validmoves, int prev) { //Return a list of possible moves for that singular pawn
+FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
+    FixedArray validmoves;
+    initFixedArray(&validmoves);
+
     FixedArray possiblePushes;
     initFixedArray(&possiblePushes);
     addElement(&possiblePushes, pos+8);
@@ -10,35 +14,38 @@ FixedArray *wpmove(piece_t *board, piece_t pawn, int pos, FixedArray *validmoves
     int pawnHasNotBeenMoved = pos >= 8 && pos < 16;
     if (pawnHasNotBeenMoved) {
         addElement(&possiblePushes, pos+16);
-        int isBlocked = 0;
+        bool isBlocked = false;
         int i = 0;
         while (i < 2 && !isBlocked){
             if(pawnPush(board,pawn,possiblePushes.array[i])) {
-                addElement(validmoves, possiblePushes.array[i]);
+                addElement(&validmoves, possiblePushes.array[i]);
             } else {
-                isBlocked = 1;
+                isBlocked = true;
             }
         }
     }
     for (int i = 0; i < possiblePushes.size; i++){
         if(pawnPush(board,pawn,possiblePushes.array[i])) {
-            addElement(validmoves,possiblePushes.array[i]);
+            addElement(&validmoves,possiblePushes.array[i]);
         }
     }
     for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
         if(pawnTake(board,pawn,possibleCaptures[i])) {
-            addElement(validmoves,possibleCaptures[i]);
+            addElement(&validmoves,possibleCaptures[i]);
         }
     }
     for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
         if(wEnPassant(board,pawn,possibleCaptures[i],prev)) {
-            addElement(validmoves,possibleCaptures[i]);
+            addElement(&validmoves,possibleCaptures[i]);
         }
     }
     return validmoves;
 }
 
-FixedArray *bpmove(piece_t *board, piece_t pawn, int pos, FixedArray *validmoves, int prev){ //Return a list of possible moves for that singular pawn
+FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev){ //Return a list of possible moves for that singular pawn
+    FixedArray validmoves;
+    initFixedArray(&validmoves);
+
     FixedArray possiblePushes;
     initFixedArray(&possiblePushes);
     addElement(&possiblePushes, pos-8);
@@ -46,29 +53,29 @@ FixedArray *bpmove(piece_t *board, piece_t pawn, int pos, FixedArray *validmoves
     int pawnHasNotBeenMoved = pos >= 48 && pos < 56;
     if (pawnHasNotBeenMoved){
         addElement(&possiblePushes,pos-16);
-        int isBlocked = 0;
+        bool isBlocked = false;
         int i = 0;
         while (i < 2 && !isBlocked){
             if(pawnPush(board,pawn,possiblePushes.array[i])) {
-                addElement(validmoves,possiblePushes.array[i]);
+                addElement(&validmoves,possiblePushes.array[i]);
             } else {
-                isBlocked = 1;
+                isBlocked = true;
             }
         }
     }
     for (int i = 0; i < sizeof(possiblePushes)/sizeof(int); i++){
         if(pawnPush(board,pawn,possiblePushes.array[i])) {
-            addElement(validmoves,possiblePushes.array[i]);
+            addElement(&validmoves,possiblePushes.array[i]);
         }
     }
     for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
         if(pawnTake(board,pawn,possibleCaptures[i])) {
-            addElement(validmoves,possibleCaptures[i]);
+            addElement(&validmoves,possibleCaptures[i]);
         }
     }
     for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
         if(bEnPassant(board,pawn,possibleCaptures[i],prev)) {
-            addElement(validmoves,possibleCaptures[i]);
+            addElement(&validmoves,possibleCaptures[i]);
         }
     }
     return validmoves;
