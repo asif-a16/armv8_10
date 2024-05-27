@@ -30,7 +30,10 @@ int main(int argc, char **argv) {
 
   int output[instr_count];
   assemble(instrs, instr_count, output);
+
   free(instrs);
+  free(input_str); //i hope this doest destroy everything
+
 
   // Print binary to stdout
   for (int i = 0; i < instr_count; i++) {
