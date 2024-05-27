@@ -78,16 +78,26 @@ typedef enum {
   LIT,
 } memory_access_t;
 
+typedef enum {
+  EQ = 0x0,
+  NE = 0x1,
+  GE = 0xA,
+  LT = 0xB,
+  GT = 0xC,
+  LE = 0xD,
+  AL = 0xE
+} condition_t;
+
 typedef struct {
   mnemonic_t type;
   char sf;
   char rdest, rsrc, rsrc2, rsrc3;
   char is_immediate;
   memory_access_t memory_access;
+  condition_t cond;
   int imm, imm2;
   shift_t shift;
   int shift_amount;
-  int label_addr;
 } instr_t;
 
 void parse(char *assembly, instr_t *instrs, int *instrs_count);
