@@ -41,3 +41,21 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
         return fa;
     }
 }
+
+FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
+    FixedArrayLarge allMovesPossible;
+    initFixedArrayLarge(&allMovesPossible);
+
+    for (int i = 0; i < FULL_BOARD_SIZE; i++) {
+        int currentPiece = board[i];
+        bool isSameColour = currentPiece & (0b0111 + *currentPlayer);
+        if (isSameColour) {
+            FixedArray movesPossibleForCurrentPiece =
+             getMoves(board, currentPiece, i, prev);
+
+            arrayUnion(&allMovesPossible, &movesPossibleForCurrentPiece);
+        }
+        
+    }
+    return allMovesPossible;
+}
