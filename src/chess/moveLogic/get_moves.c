@@ -48,7 +48,14 @@ FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
-        bool isSameColour = currentPiece & (0b0111 + *currentPlayer);
+        bool isEmpty = currentPiece & 0b10000;
+        if (isEmpty) {
+            continue;
+        }
+        
+        bool isBlack = (currentPiece & 0b1000) != 0;
+        bool isSameColour = isBlack == (*currentPlayer == 1);
+        
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece =
              getMoves(board, currentPiece, i, prev);
