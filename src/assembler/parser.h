@@ -74,7 +74,7 @@ typedef struct {
   char sf;
   char rdest, rsrc, rsrc2, rsrc3;
   char is_immediate;
-  int imm;
+  int imm, imm2;
   shift_t shift;
   int shift_amount;
   int label_addr;

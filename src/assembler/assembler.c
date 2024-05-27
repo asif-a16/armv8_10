@@ -10,15 +10,15 @@ char arith_logic(instr_t instr, int *bin, int pos) {
     if (instr.type & M) {
         // Wide Move
         out |= 5 << 23;
-        
+
     } else {
         // Arithmetic
         out |= 2 << 23;
     }
-
   } else {
 
   }
+  out |= instr.rdest;
   bin[pos] = out;
 }
 
