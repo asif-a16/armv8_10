@@ -5,8 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "tokenizer.h"
 #include "symbol_table.h"
+#include "tokenizer.h"
 
 char *debug_instr(instr_t instr) {
   char *str = malloc(256);
@@ -14,81 +14,10 @@ char *debug_instr(instr_t instr) {
     fprintf(stderr, "Memory allocation failed\n");
     exit(EXIT_FAILURE);
   }
-  int len = 0;
 
-  switch (instr.type) {
-    case ADD:
-      len += sprintf(str, "ADD");
-      break;
-    case ADDS:
-      len += sprintf(str, "ADDS");
-      break;
-    case SUB:
-      len += sprintf(str, "SUB");
-      break;
-    case SUBS:
-      len += sprintf(str, "SUBS");
-      break;
-    case AND:
-      len += sprintf(str, "AND");
-      break;
-    case ANDS:
-      len += sprintf(str, "ANDS");
-      break;
-    case BIC:
-      len += sprintf(str, "BIC");
-      break;
-    case BICS:
-      len += sprintf(str, "BICS");
-      break;
-    case EOR:
-      len += sprintf(str, "EOR");
-      break;
-    case ORR:
-      len += sprintf(str, "ORR");
-      break;
-    case EON:
-      len += sprintf(str, "EON");
-      break;
-    case ORN:
-      len += sprintf(str, "ORN");
-      break;
-    case MOVK:
-      len += sprintf(str, "MOVK");
-      break;
-    case MOVN:
-      len += sprintf(str, "MOVN");
-      break;
-    case MOVZ:
-      len += sprintf(str, "MOVZ");
-      break;
-    case MADD:
-      len += sprintf(str, "MADD");
-      break;
-    case MSUB:
-      len += sprintf(str, "MSUB");
-      break;
-    case B:
-      len += sprintf(str, "B");
-      break;
-    case BCOND:
-      len += sprintf(str, "BCOND");
-      break;
-    case BR:
-      len += sprintf(str, "BR");
-      break;
-    case STR:
-      len += sprintf(str, "STR");
-      break;
-    case LDR:
-      len += sprintf(str, "LDR");
-      break;
-  }
-
-  len += sprintf(str + len, ", ");
-  // Add all other properties of the instruction here.
-  len += sprintf(str + len, "sf=%d, rdest=%d, rsrc=%d, rsrc2=%d, rsrc3=%d, is_immediate=%d, imm=%d, imm2=%d, shift=%d, shift_amount=%d, memory_access=%d",
-                 instr.sf, instr.rdest, instr.rsrc, instr.rsrc2, instr.rsrc3, instr.is_immediate, instr.imm, instr.imm2, instr.shift, instr.shift_amount, instr.memory_access);
+  sprintf(str, "%s\t| sf=%01x | rdest=%02x | rsrc=%02x | rsrc2=%02x | rsrc3=%02x | is_immediate=%01x | imm=%08x | imm2=%04x | shift=%01x | shift_amount=%02x | memory_access=%01x",
+          mnem_to_string(instr.type), instr.sf, instr.rdest, instr.rsrc, instr.rsrc2, instr.rsrc3, instr.is_immediate, instr.imm, instr.imm2,
+          instr.shift, instr.shift_amount, instr.memory_access);
   return str;
 }
 
