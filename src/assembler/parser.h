@@ -3,11 +3,11 @@
 
 #include "symbol_table.h"
 
-#define SELECT 0x60
-#define M 0x10
-#define OPR 0x08
-#define OPCODE 0x06
-#define N 0x01
+#define SELECT(x) ((x & 0x60) >> 5)
+#define M(x) ((x & 0x10) >> 4)
+#define OPR(x) ((x & 0x08) >> 3)
+#define OPCODE(x) ((x & 0x06) >> 1)
+#define N(x) (x & 0x01)
 
 /*
  * How do the mnemonic values work??
@@ -145,6 +145,8 @@ typedef struct {
   condition_t cond;
 } instr_t;
 
-void parse(char *assembly, instr_t *instrs, int *instrs_count);
+void parse(char *assembly, instr_t **instrs, int *instrs_count);
+
+char *debug_instr(instr_t instr);
 
 #endif

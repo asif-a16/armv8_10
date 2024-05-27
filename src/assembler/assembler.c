@@ -1,16 +1,21 @@
-#include <assembler.h>
+#include "assembler.h"
+
+#include <stdio.h>
+
+#include "parser.h"
 
 void arith_logic(instr_t instr, int *bin, int pos) {
   int out = instr.sf << 31;
-  out |= (instr.type & OPCODE) << 29;
+  out |= OPCODE(instr.type) << 29;
 
   if (instr.is_immediate) {
     // Immediate
     out |= 0x1 << 28;
-    if (instr.type & M) {
+    if (M(instr.type)) {
       // Wide Move
       out |= 0x5 << 23;
       out |= (instr.imm2 & 0x3) << 21;
+      printf("IMM: %x\n", instr.imm);
       out |= (instr.imm & 0xFFFF) << 5;
     } else {
       // Arithmetic
@@ -22,14 +27,15 @@ void arith_logic(instr_t instr, int *bin, int pos) {
   } else {
     // Register
     out |= 0x5 << 25;
-    out |= (instr.type & OPR) << 24;
+    out |= OPR(instr.type) << 24;
     out |= instr.shift << 22;
-    out |= (instr.type & N) << 21;
+    out |= N(instr.type) << 21;
     out |= instr.rsrc2 << 16;
     out |= (instr.shift_amount & 0x3F) << 10;
     out |= instr.rsrc << 5;
   }
   out |= instr.rdest;
+  printf("Instruction: %s\n", debug_instr(instr));
   bin[pos] = out;
 }
 
@@ -37,7 +43,7 @@ void mult(instr_t instr, int *bin, int pos) {
   int out = instr.sf << 31;
   out |= 0x1B << 24;
   out |= instr.rsrc2 << 16;
-  out |= (instr.type & N) << 15;
+  out |= N(instr.type) << 15;
   out |= instr.rsrc3 << 10;
   out |= instr.rsrc << 5;
   out |= instr.rdest;
@@ -53,7 +59,7 @@ void mem_acc(instr_t instr, int *bin, int pos) {
   } else {
     // SDT
     out |= 0x17 << 27;
-    out |= (instr.type & M) << 22;
+    out |= M(instr.type) << 22;
     out |= instr.rsrc << 5;
     switch (instr.memory_access) {
       case UNS:
@@ -80,7 +86,7 @@ void mem_acc(instr_t instr, int *bin, int pos) {
 }
 
 void branch(instr_t instr, int *bin, int pos) {
-  char opcode = instr.type & OPCODE;
+  char opcode = OPCODE(instr.type);
   int out = opcode << 30;
   out |= 0x5 << 26;
   switch (opcode) {
@@ -103,15 +109,21 @@ void assemble(instr_t *instrs, int instrs_count, int *bin) {
   for (int i = 0; i < instrs_count; i++) {
     instr_t instr = instrs[i];
 
+    printf("Assembling instruction: %s\n", debug_instr(instr));
+
     switch (instr.type >> 5) {
       case 0:
         arith_logic(instr, bin, i);
+        break;
       case 1:
         mult(instr, bin, i);
+        break;
       case 2:
         mem_acc(instr, bin, i);
+        break;
       case 3:
         branch(instr, bin, i);
+        break;
     }
   }
 }

@@ -24,21 +24,26 @@ int main(int argc, char **argv) {
   input_str[input_size] = '\0';
   fclose(input);
 
-  instr_t *instrs = malloc(sizeof(instr_t));
-  if (instrs == NULL) {
-    fprintf(stderr, "Memory allocation failed\n");
-    return EXIT_FAILURE;
-  }
+  instr_t *instrs = NULL;
   int instr_count = 0;
-  parse(input_str, instrs, &instr_count);
+  parse(input_str, &instrs, &instr_count);
 
   int output[instr_count];
   assemble(instrs, instr_count, output);
+  free(instrs);
 
-  // Print binary 32 bit instr
+  // Print binary to stdout
   for (int i = 0; i < instr_count; i++) {
     printf("%08x\n", output[i]);
   }
+
+  FILE *output_file = fopen(argv[2], "wb");
+  if (output_file == NULL) {
+    fprintf(stderr, "Could not open file %s\n", argv[2]);
+    return EXIT_FAILURE;
+  }
+  fwrite(output, sizeof(int), instr_count, output_file);
+  fclose(output_file);
 
   return EXIT_SUCCESS;
 }
