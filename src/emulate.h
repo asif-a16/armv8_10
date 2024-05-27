@@ -8,8 +8,6 @@
 
 #define ZERO_REG 0x1F
 
-#define MEM_SIZE 2097152  // 2 MB
-
 typedef struct {
   long reg[31];
   long zero;

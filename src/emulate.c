@@ -8,12 +8,16 @@
 
 #include "emulator/execute.h"
 
-char *create_mem(char *filename) {
+static long MEM_SIZE = 2097152;
+
+char *create_mem(char *filename, int mem_extra) {
   FILE *file;
   if ((file = fopen(filename, "r")) == NULL) {
     fprintf(stderr, "File not found: %s\n", filename);
     return NULL;
   }
+
+  MEM_SIZE <<= mem_extra;
 
   char *mem = (char *)malloc(MEM_SIZE);
   if (mem == NULL) {
@@ -69,14 +73,19 @@ int main(int argc, char **argv) {
     return 1;
   }
 
+  int mem_extra = 0;
+  if (argc > 2 && strcmp(argv[2], "-l") == 0) {
+    mem_extra = 11;
+  }
+
   // Load instructions into memory
   char *mem;
-  if ((mem = (char *)create_mem(argv[1])) == NULL) {
+  if ((mem = (char *)create_mem(argv[1], mem_extra)) == NULL) {
     return 1;
   }
 
   FILE *output = stdout;
-  if (argc > 2 && (output = fopen(argv[2], "w")) == NULL) {
+  if (!mem_extra && argc > 2 && (output = fopen(argv[2], "w")) == NULL) {
     fprintf(stderr, "Output filename invalid.\n");
     return 1;
   }

@@ -23,8 +23,8 @@ char sdt(int instr, state_t *state, char *mem) {
     long loc;
     if (instr & 1 << 24) {
       // Unsigned Offset
-      printf("%x\n", select_bits(instr, 10, 21));
-      printf("%x\n", sf);
+      printf("A: %x\n", select_bits(instr, 10, 21));
+      printf("B: %x\n", sf);
       loc = xn + select_bits(instr, 10, 21) * (sf ? 8 : 4);
       printf("%lx\n", loc);
     } else {

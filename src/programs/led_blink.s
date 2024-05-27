@@ -1,6 +1,6 @@
-mov w0, #0x40
-mov w1, #0x4
-mov w2, #0x3f200000
-
-str w0, [w2]
-str w1, [w2, #0x7]
+movz w0, #0x40
+movz w1, #0x4
+movz x2, #0x3f20, lsl #16
+str w0, [x2]
+str w1, [x2, #28]
+and x0, x0, x0
