@@ -57,15 +57,18 @@ char mem_acc(instr_t instr, int *bin, int pos) {
     out |= instr.rsrc << 5;
     switch (instr.memory_access) {
       case UNS:
+        // Unsigned
         out |= 0x1 << 24;
         out |= (instr.imm & 0xFFF) << 10;
         break;
       case REG:
+        // Register
         out |= 0x1 << 21;
         out |= 0xD << 11;
         out |= instr.rsrc2 << 16;
         break;
       default:
+        // Pre/Post
         out |= (instr.imm & 0x1FF) << 12;
         out |= (instr.memory_access == PRE) << 11;
         out |= 0x1 << 10;

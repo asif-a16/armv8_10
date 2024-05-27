@@ -17,13 +17,13 @@
  *      - Picks between Arithmetic (0) & Mov instructions (1).      -> OPI
  *      - Picks between Arithmetic / Logic(0) & Multiplication (1)  -> M
  *      - Picks between Store (0) & Load (1) instructions           -> L
- * 
+ *
  * 3: OPR BIT
  *      Picks between Arithmetic (1) and Logic (0) instructions.
- * 
+ *
  * 2 - 1: OPCODE BITS
  *      Define the opcode of the instruction.
- * 
+ *
  * 0: N BIT
  *      - May negate the operator on a logical operation.   -> N
  *      - Switch between MADD (0) and MSUB (1)              -> X
@@ -31,25 +31,25 @@
 
 typedef enum {
   // Arithmetic / Logic
-  ADD = 0x08,    // 0001000
-  ADDS = 0x0A,   // 0001010
-  SUB = 0x0C,    // 0001100
-  SUBS = 0x0E,   // 0001110
-  AND = 0x00,    // 0000000
-  BIC = 0x01,    // 0000001
-  ORR = 0x02,    // 0000010
-  ORN = 0x03,    // 0000011
-  EOR = 0x04,    // 0000100
-  EON = 0x05,    // 0000101
-  ANDS = 0x06,   // 0000110
-  BICS = 0x07,   // 0000111
-  MOVN = 0x10,   // 0010000
-  MOVZ = 0x14,   // 0010100
-  MOVK = 0x16,   // 0010110
+  ADD = 0x08,   // 0001000
+  ADDS = 0x0A,  // 0001010
+  SUB = 0x0C,   // 0001100
+  SUBS = 0x0E,  // 0001110
+  AND = 0x00,   // 0000000
+  BIC = 0x01,   // 0000001
+  ORR = 0x02,   // 0000010
+  ORN = 0x03,   // 0000011
+  EOR = 0x04,   // 0000100
+  EON = 0x05,   // 0000101
+  ANDS = 0x06,  // 0000110
+  BICS = 0x07,  // 0000111
+  MOVN = 0x10,  // 0010000
+  MOVZ = 0x14,  // 0010100
+  MOVK = 0x16,  // 0010110
 
   // Multiplication
-  MADD = 0x30,   // 0110000
-  MSUB = 0x31,   // 0110001
+  MADD = 0x30,  // 0110000
+  MSUB = 0x31,  // 0110001
 
   // Branches
   B = 0x60,      // 1100000
@@ -57,8 +57,8 @@ typedef enum {
   BR = 0x66,     // 1100110
 
   // Memory Access
-  STR = 0x40,    // 1000000
-  LDR = 0x50,    // 1010000
+  STR = 0x40,  // 1000000
+  LDR = 0x50,  // 1010000
 
 } mnemonic_t;
 
@@ -93,11 +93,11 @@ typedef struct {
   char sf;
   char rdest, rsrc, rsrc2, rsrc3;
   char is_immediate;
-  memory_access_t memory_access;
-  condition_t cond;
   int imm, imm2;
   shift_t shift;
   int shift_amount;
+  memory_access_t memory_access;
+  condition_t cond;
 } instr_t;
 
 void parse(char *assembly, instr_t *instrs, int *instrs_count);
