@@ -62,11 +62,12 @@ typedef enum {
 
 } mnemonic_t;
 
+// NOTE: Order here is important!
 typedef enum {
-  LSL,
+  LSL = 0,
   LSR,
-  ROR,
-  ASR
+  ASR,
+  ROR
 } shift_t;
 
 typedef struct {
@@ -74,6 +75,7 @@ typedef struct {
   char sf;
   char rdest, rsrc, rsrc2, rsrc3;
   char is_immediate;
+  char is_memory;
   int imm, imm2;
   shift_t shift;
   int shift_amount;
