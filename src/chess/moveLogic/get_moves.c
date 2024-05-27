@@ -26,7 +26,7 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
     case RH:
     case ra:
     case rh:
-        return nmove(board, piece, pos);
+        return rmove(board, piece, pos);
 
     case B:
     case b:
