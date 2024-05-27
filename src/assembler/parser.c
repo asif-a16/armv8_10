@@ -8,71 +8,6 @@
 #include "symbol_table.h"
 #include "tokenizer.h"
 
-// TODO: Delete! This is just for debugging purposes.
-char *mnem_to_string(mnemonic_t type) {
-  switch (type) {
-    case ADD:
-      return "ADD";
-    case ADDS:
-      return "ADDS";
-    case SUB:
-      return "SUB";
-    case SUBS:
-      return "SUBS";
-    case AND:
-      return "AND";
-    case BIC:
-      return "BIC";
-    case ORR:
-      return "ORR";
-    case ORN:
-      return "ORN";
-    case EOR:
-      return "EOR";
-    case EON:
-      return "EON";
-    case ANDS:
-      return "ANDS";
-    case BICS:
-      return "BICS";
-    case MOVN:
-      return "MOVN";
-    case MOVZ:
-      return "MOVZ";
-    case MOVK:
-      return "MOVK";
-    case MADD:
-      return "MADD";
-    case MSUB:
-      return "MSUB";
-    case B:
-      return "B";
-    case BCOND:
-      return "BCOND";
-    case BR:
-      return "BR";
-    case STR:
-      return "STR";
-    case LDR:
-      return "LDR";
-    case INT:
-      return "INT";
-  }
-  return "SPECIAL";
-}
-
-char *debug_instr(instr_t instr) {
-  char *str = malloc(256);
-  if (str == NULL) {
-    fprintf(stderr, "Memory allocation failed\n");
-    exit(EXIT_FAILURE);
-  }
-
-  sprintf(str, "%s\t| sf=%01x | rdest=%02x | rsrc=%02x | rsrc2=%02x | rsrc3=%02x | is_immediate=%01x | imm=%08x |  | shift=%01x | shift_amount=%02x | memory_access=%01x",
-          mnem_to_string(instr.type), instr.sf, instr.rdest, instr.rsrc, instr.rsrc2, instr.rsrc3, instr.is_immediate, instr.imm,
-          instr.shift, instr.shift_amount, instr.memory_access);
-  return str;
-}
 
 void remove_trailing_space(char *str) {
   int length = strlen(str);
@@ -216,9 +151,7 @@ void mem(instr_t *builder, char **tokens, int num_tokens) {
   builder->rdest = get_register(tokens[1]);
   builder->sf = get_sf(tokens[1]);
   int rem = remove_bracket(tokens[2]);
-  printf("REM %d\n", rem);
   builder->rsrc = get_register(tokens[2] + 1);
-  printf("Parsing: %s\n", tokens[2] + 1);
   if (rem) {
     if (num_tokens == 4) {
       builder->imm = get_imm(tokens[3]);

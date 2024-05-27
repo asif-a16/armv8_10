@@ -34,12 +34,6 @@ int main(int argc, char **argv) {
   free(instrs);
   free(input_str); //i hope this doest destroy everything
 
-
-  // Print binary to stdout
-  for (int i = 0; i < instr_count; i++) {
-    printf("%08x\n", output[i]);
-  }
-
   FILE *output_file = fopen(argv[2], "wb");
   if (output_file == NULL) {
     fprintf(stderr, "Could not open file %s\n", argv[2]);

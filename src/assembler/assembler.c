@@ -63,7 +63,6 @@ void mem_acc(instr_t instr, int *bin, int pos) {
       case UNS:
         // Unsigned
         out |= 0x1 << 24;
-        printf("IMM: %d\n", instr.imm);
         out |= (instr.imm & 0xFFF) << 10;
         break;
       case REG:
@@ -108,7 +107,6 @@ void assemble(instr_t *instrs, int instrs_count, int *bin) {
   for (int i = 0; i < instrs_count; i++) {
     instr_t instr = instrs[i];
 
-    printf("Assembling instruction: %s\n", debug_instr(instr));
     if (instr.type == INT) {
       bin[i] = instr.special;
       continue;
