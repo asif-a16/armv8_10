@@ -7,6 +7,90 @@
 
 #include "symbol_table.h"
 
+char *debug_instr(instr_t instr) {
+  char *str = malloc(256);
+  if (str == NULL) {
+    fprintf(stderr, "Memory allocation failed\n");
+    exit(EXIT_FAILURE);
+  }
+  int len = 0;
+
+  switch (instr.type) {
+    case ADD:
+      len += sprintf(str, "ADD");
+      break;
+    case ADDS:
+      len += sprintf(str, "ADDS");
+      break;
+    case SUB:
+      len += sprintf(str, "SUB");
+      break;
+    case SUBS:
+      len += sprintf(str, "SUBS");
+      break;
+    case AND:
+      len += sprintf(str, "AND");
+      break;
+    case ANDS:
+      len += sprintf(str, "ANDS");
+      break;
+    case BIC:
+      len += sprintf(str, "BIC");
+      break;
+    case BICS:
+      len += sprintf(str, "BICS");
+      break;
+    case EOR:
+      len += sprintf(str, "EOR");
+      break;
+    case ORR:
+      len += sprintf(str, "ORR");
+      break;
+    case EON:
+      len += sprintf(str, "EON");
+      break;
+    case ORN:
+      len += sprintf(str, "ORN");
+      break;
+    case MOVK:
+      len += sprintf(str, "MOVK");
+      break;
+    case MOVN:
+      len += sprintf(str, "MOVN");
+      break;
+    case MOVZ:
+      len += sprintf(str, "MOVZ");
+      break;
+    case MADD:
+      len += sprintf(str, "MADD");
+      break;
+    case MSUB:
+      len += sprintf(str, "MSUB");
+      break;
+    case B:
+      len += sprintf(str, "B");
+      break;
+    case BCOND:
+      len += sprintf(str, "BCOND");
+      break;
+    case BR:
+      len += sprintf(str, "BR");
+      break;
+    case STR:
+      len += sprintf(str, "STR");
+      break;
+    case LDR:
+      len += sprintf(str, "LDR");
+      break;
+  }
+
+  len += sprintf(str + len, ", ");
+  // Add all other properties of the instruction here.
+  len += sprintf(str + len, "sf=%d, rdest=%d, rsrc=%d, rsrc2=%d, rsrc3=%d, is_immediate=%d, imm=%d, imm2=%d, shift=%d, shift_amount=%d, memory_access=%d",
+                 instr.sf, instr.rdest, instr.rsrc, instr.rsrc2, instr.rsrc3, instr.is_immediate, instr.imm, instr.imm2, instr.shift, instr.shift_amount, instr.memory_access);
+  return str;
+}
+
 char **split_to_tokens(const char *str, int *num_tokens, const char *delims, char split_dots) {
   int capacity = 1;
   int count = 0;
@@ -63,139 +147,141 @@ char is_label(char *str) {
   return str[strlen(str) - 1] == ':';
 }
 
-void parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
+instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
+  instr_t builder = {0};
+
   switch (HASH(tokens[0])) {
     case ADD_H:
-      printf("ADD\n");
-      // handle ADD
+      builder.type = ADD;
       break;
     case ADDS_H:
-      printf("ADDS\n");
-      // handle ADDS
+      builder.type = ADDS;
       break;
     case SUB_H:
-      printf("SUB\n");
+      builder.type = SUB;
       // handle SUB
       break;
     case SUBS_H:
-      printf("SUBS\n");
+      builder.type = SUBS;
       // handle SUBS
       break;
     case CMP_H:
-      printf("CMP\n");
+      builder.type = SUBS;
       // handle CMP
       break;
     case CMN_H:
-      printf("CMN\n");
+      builder.type = ADDS;
       // handle CMN
       break;
     case NEG_H:
-      printf("NEG\n");
+      builder.type = SUB;
       // handle NEG
       break;
     case NEGS_H:
-      printf("NEGS\n");
+      builder.type = SUBS;
       // handle NEGS
       break;
     case AND_H:
-      printf("AND\n");
+      builder.type = AND;
       // handle AND
       break;
     case ANDS_H:
-      printf("ANDS\n");
+      builder.type = ANDS;
       // handle ANDS
       break;
     case BIC_H:
-      printf("BIC\n");
+      builder.type = BIC;
       // handle BIC
       break;
     case BICS_H:
-      printf("BICS\n");
+      builder.type = BICS;
       // handle BICS
       break;
     case EOR_H:
-      printf("EOR\n");
+      builder.type = EOR;
       // handle EOR
       break;
     case ORR_H:
-      printf("ORR\n");
+      builder.type = ORR;
       // handle ORR
       break;
     case EON_H:
-      printf("EON\n");
+      builder.type = EON;
       // handle EON
       break;
     case ORN_H:
-      printf("ORN\n");
+      builder.type = ORN;
       // handle ORN
       break;
     case TST_H:
-      printf("TST\n");
+      builder.type = ANDS;
       // handle TST
       break;
     case MOVK_H:
-      printf("MOVK\n");
+      builder.type = MOVK;
       // handle MOVK
       break;
     case MOVN_H:
-      printf("MOVN\n");
+      builder.type = MOVN;
       // handle MOVN
       break;
     case MOVZ_H:
-      printf("MOVZ\n");
+      builder.type = MOVZ;
       // handle MOVZ
       break;
     case MOV_H:
-      printf("MOV\n");
+      builder.type = ORR;
       // handle MOV
       break;
     case MVN_H:
-      printf("MVN\n");
+      builder.type = ORN;
       // handle MVN
       break;
     case MADD_H:
-      printf("MADD\n");
+      builder.type = MADD;
       // handle MADD
       break;
     case MSUB_H:
-      printf("MSUB\n");
+      builder.type = MSUB;
       // handle MSUB
       break;
     case MUL_H:
-      printf("MUL\n");
+      builder.type = MADD;
       // handle MUL
       break;
     case MNEG_H:
-      printf("MNEG\n");
+      builder.type = MSUB;
       // handle MNEG
       break;
     case B_H:
-      printf("B\n");
+      builder.type = B;
       // handle B
       break;
     case BCOND_H:
-      printf("BCOND\n");
+      builder.type = BCOND;
       // handle BCOND
       break;
     case BR_H:
-      printf("BR\n");
+      builder.type = BR;
       // handle BR
       break;
     case STR_H:
-      printf("STR\n");
+      builder.type = STR;
       // handle STR
       break;
     case LDR_H:
-      printf("LDR\n");
+      builder.type = LDR;
       // handle LDR
       break;
     case SPECIAL_H:
-      printf(".%s\n", tokens[1]);
-      // handle SPECIAL
+      //  handle SPECIAL
       break;
     default:
       fprintf(stderr, "Invalid instruction: %s\n", tokens[0]);
+      exit(EXIT_FAILURE);
   }
+
+  return builder;
 }
 
 void parse(char *assembly, instr_t *instrs, int *instrs_count) {
@@ -217,9 +303,21 @@ void parse(char *assembly, instr_t *instrs, int *instrs_count) {
     if (!labels[i]) {
       int num_tokens;
       char **tokens = split_to_tokens(lines[i], &num_tokens, ", ", 1);
-      parse_line(tokens, num_tokens, curr_addr++, table);
+      instr_t instr = parse_line(tokens, num_tokens, curr_addr++, table);
+
+      instrs = realloc(instrs, (*instrs_count + 2) * sizeof(instr_t));
+      if (instrs == NULL) {
+        fprintf(stderr, "Memory reallocation failed\n");
+        exit(EXIT_FAILURE);
+      }
+      instrs[(*instrs_count)++] = instr;
+
       free_tokens(tokens, num_tokens);
     }
+  }
+
+  for (int i = 0; i < *instrs_count; i++) {
+    printf("%s\n", debug_instr(instrs[i]));
   }
 
   free_tokens(lines, num_lines);

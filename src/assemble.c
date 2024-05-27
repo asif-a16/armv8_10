@@ -25,8 +25,20 @@ int main(int argc, char **argv) {
   fclose(input);
 
   instr_t *instrs = malloc(sizeof(instr_t));
-  int *instr_count = malloc(sizeof(int));
-  parse(input_str, instrs, instr_count);
+  if (instrs == NULL) {
+    fprintf(stderr, "Memory allocation failed\n");
+    return EXIT_FAILURE;
+  }
+  int instr_count = 0;
+  parse(input_str, instrs, &instr_count);
+
+  int output[instr_count];
+  assemble(instrs, instr_count, output);
+
+  // Print binary 32 bit instr
+  for (int i = 0; i < instr_count; i++) {
+    printf("%08x\n", output[i]);
+  }
 
   return EXIT_SUCCESS;
 }
