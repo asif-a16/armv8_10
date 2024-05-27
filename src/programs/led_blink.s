@@ -1,0 +1,6 @@
+mov w0, #0x40
+mov w1, #0x4
+mov w2, #0x3f200000
+
+str w0, [w2]
+str w1, [w2, #0x7]
