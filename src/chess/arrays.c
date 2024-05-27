@@ -58,9 +58,9 @@ FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
     return mergedArray; // will return actual structure
 }
 
-FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArrayLarge *fa2) {
+FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2) {
     FixedArrayLarge result = { .size = 0 };
-    
+
     for (int i = 0; i < fa1->size; i++) {
         if (!isInLargeArray(&result, fa1->array[i])) {
             result.array[result.size++] = fa1->array[i];
