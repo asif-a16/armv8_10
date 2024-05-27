@@ -4,7 +4,19 @@
 #include <stdlib.h>
 #include <string.h>
 
-char **split_to_tokens(const char *str, int *num_tokens, const char *delims, char split_dots) {
+void preprocess(char *str) {
+    int len = strlen(str);
+    for (int i = 0; i < len; i++) {
+        if (str[i] == '!') {
+            memmove(&str[i + 1], &str[i], (len++) - i); 
+            str[i++] = ' ';
+        }
+    }
+}
+
+char **split_to_tokens(char *str, int *num_tokens, const char *delims, char split_dots) {
+  preprocess(str);
+  
   int capacity = 1;
   int count = 0;
   char **tokens = (char **)malloc(sizeof(char *));
@@ -18,7 +30,7 @@ char **split_to_tokens(const char *str, int *num_tokens, const char *delims, cha
   while (token != NULL) {
     if (split_dots) {
       char *dot_ptr = token;
-      while ((dot_ptr = strchr(dot_ptr, '.')) != NULL) {
+      while ((dot_ptr = strpbrk(dot_ptr, ".!")) != NULL) {
         char temp[256];
         strncpy(temp, token, dot_ptr - token + 1);
         temp[dot_ptr - token + 1] = '\0';

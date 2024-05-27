@@ -15,7 +15,6 @@ void arith_logic(instr_t instr, int *bin, int pos) {
       // Wide Move
       out |= 0x5 << 23;
       out |= (instr.imm2 & 0x3) << 21;
-      printf("IMM: %x\n", instr.imm);
       out |= (instr.imm & 0xFFFF) << 5;
     } else {
       // Arithmetic
@@ -35,7 +34,6 @@ void arith_logic(instr_t instr, int *bin, int pos) {
     out |= instr.rsrc << 5;
   }
   out |= instr.rdest;
-  printf("Instruction: %s\n", debug_instr(instr));
   bin[pos] = out;
 }
 
@@ -65,6 +63,7 @@ void mem_acc(instr_t instr, int *bin, int pos) {
       case UNS:
         // Unsigned
         out |= 0x1 << 24;
+        printf("IMM: %d\n", instr.imm);
         out |= (instr.imm & 0xFFF) << 10;
         break;
       case REG:
