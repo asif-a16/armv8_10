@@ -58,6 +58,24 @@ FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
     return mergedArray; // will return actual structure
 }
 
+FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArrayLarge *fa2) {
+    FixedArrayLarge result = { .size = 0 };
+    
+    for (int i = 0; i < fa1->size; i++) {
+        if (!isInLargeArray(&result, fa1->array[i])) {
+            result.array[result.size++] = fa1->array[i];
+        }
+    }
+
+    for (int i = 0; i < fa2->size; i++) {
+        if (!isInLargeArray(&result, fa2->array[i])) {
+            result.array[result.size++] = fa2->array[i];
+        }
+    }
+
+    return result;
+}
+
 int compare(const void *a, const void *b) {
     return (*(int*)a - *(int*)b);
 }
