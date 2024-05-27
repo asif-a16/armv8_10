@@ -132,6 +132,27 @@ shift_t get_shift(char *str) {
   }
 }
 
+condition_t get_condition(char *str) {
+  if (strcmp(str, "eq") == 0) {
+    return EQ;
+  } else if (strcmp(str, "ne") == 0) {
+    return NE;
+  } else if (strcmp(str, "ge") == 0) {
+    return GE;
+  } else if (strcmp(str, "lt") == 0) {
+    return LT;
+  } else if (strcmp(str, "gt") == 0) {
+    return GT;
+  } else if (strcmp(str, "le") == 0) {
+    return LE;
+  } else if (strcmp(str, "al") == 0) {
+    return AL;
+  } else {
+    fprintf(stderr, "Invalid condition: %s\n", str);
+    exit(EXIT_FAILURE);
+  }
+}
+
 // Arithmetic & Logic Instructions
 void al(instr_t *builder, char *rdest, char *rsrc, char *arg2, char do_shift, int shift, int shift_amount, char **tokens) {
   builder->rdest = get_register(rdest);
@@ -197,7 +218,12 @@ void mem(instr_t *builder, char **tokens, int num_tokens) {
   remove_bracket(tokens[3]);
   if (is_immediate(tokens[3])) {
     builder->imm = get_imm(tokens[3]);
-    builder->memory_access = num_tokens == 4 ? UNS : PRE;
+    if (num_tokens == 4) {
+      builder->memory_access = UNS;
+      builder->imm /= (builder->sf ? 8 : 4);
+      return;
+    }
+    builder->memory_access = PRE;
   } else {
     builder->rsrc2 = get_register(tokens[3]);
     builder->memory_access = REG;
@@ -314,12 +340,12 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
       break;
     case B_H:
       builder.type = B;
-      builder.imm = lookup_symbol(table, tokens[1])->address;
+      builder.imm = lookup_symbol(table, tokens[1])->address - curr_addr - 1;
       break;
     case BCOND_H:
       builder.type = BCOND;
-      builder.imm = lookup_symbol(table, tokens[2])->address;
-      builder.cond = atoi(tokens[1]);
+      builder.imm = lookup_symbol(table, tokens[2])->address - curr_addr - 1;
+      builder.cond = get_condition(tokens[1]);
       break;
     case BR_H:
       builder.type = BR;
@@ -336,10 +362,18 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
         break;
       }
       builder.rdest = get_register(tokens[1]);
-      builder.imm = lookup_symbol(table, tokens[2])->address;
+      printf("Parsing1: %x\n", lookup_symbol(table, tokens[2])->address);
+      printf("Parsing2: %x\n", curr_addr);
+      builder.imm = lookup_symbol(table, tokens[2])->address - curr_addr - 1;
+      builder.sf = get_sf(tokens[1]);
+      builder.memory_access = LIT;
       break;
     case SPECIAL_H:
       builder.type = INT;
+      if (tokens[2][1] == 'x') {
+        builder.special = (int)strtol(tokens[2] + 2, NULL, 16);
+        break;
+      }
       builder.special = atoi(tokens[2]);
       break;
     default:
@@ -357,9 +391,12 @@ void parse(char *assembly, instr_t **instrs, int *instrs_count) {
   // Pass 1 : Build symbol table.
   char labels[num_lines];
   SymbolTable_t *table = create_symbol_table();
+  int pos = 0;
   for (int i = 0; i < num_lines; i++) {
     if ((labels[i] = is_label(lines[i]))) {
-      add_symbol(table, lines[i], i + 1);
+      add_symbol(table, lines[i], pos + 1);
+    } else {
+      pos++;
     }
   }
 
