@@ -14,7 +14,7 @@ void arith_logic(instr_t instr, int *bin, int pos) {
     if (M(instr.type)) {
       // Wide Move
       out |= 0x5 << 23;
-      out |= (instr.imm2 & 0x3) << 21;
+      out |= (instr.shift_amount & 0x3) << 21;
       out |= (instr.imm & 0xFFFF) << 5;
     } else {
       // Arithmetic

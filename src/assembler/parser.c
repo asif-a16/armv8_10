@@ -55,6 +55,8 @@ char *mnem_to_string(mnemonic_t type) {
       return "STR";
     case LDR:
       return "LDR";
+    case INT:
+      return "INT";
   }
   return "SPECIAL";
 }
@@ -66,8 +68,8 @@ char *debug_instr(instr_t instr) {
     exit(EXIT_FAILURE);
   }
 
-  sprintf(str, "%s\t| sf=%01x | rdest=%02x | rsrc=%02x | rsrc2=%02x | rsrc3=%02x | is_immediate=%01x | imm=%08x | imm2=%04x | shift=%01x | shift_amount=%02x | memory_access=%01x",
-          mnem_to_string(instr.type), instr.sf, instr.rdest, instr.rsrc, instr.rsrc2, instr.rsrc3, instr.is_immediate, instr.imm, instr.imm2,
+  sprintf(str, "%s\t| sf=%01x | rdest=%02x | rsrc=%02x | rsrc2=%02x | rsrc3=%02x | is_immediate=%01x | imm=%08x |  | shift=%01x | shift_amount=%02x | memory_access=%01x",
+          mnem_to_string(instr.type), instr.sf, instr.rdest, instr.rsrc, instr.rsrc2, instr.rsrc3, instr.is_immediate, instr.imm,
           instr.shift, instr.shift_amount, instr.memory_access);
   return str;
 }
@@ -165,6 +167,7 @@ void neg(instr_t *builder, char **tokens, int num_tokens) {
 void mov(instr_t *builder, char **tokens, int num_tokens) {
   al(builder, tokens[1], "rzr", tokens[2], num_tokens == 5, 3, 4, tokens);
   builder->sf = get_sf(tokens[1]);
+  builder->shift_amount /= 16;
 }
 
 void mul(instr_t *builder, char **tokens, int num_tokens, char has_rsrc3) {
@@ -202,7 +205,7 @@ void mem(instr_t *builder, char **tokens, int num_tokens) {
 }
 
 instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
-  instr_t builder; // i removed = {0} may destroy some stuff
+  instr_t builder = {0};
 
   switch (HASH(tokens[0])) {
     case ADD_H:

@@ -141,7 +141,7 @@ typedef struct {
   char sf;
   char rdest, rsrc, rsrc2, rsrc3;
   char is_immediate;
-  int imm, imm2;
+  int imm;
   shift_t shift;
   int shift_amount;
   memory_access_t memory_access;
