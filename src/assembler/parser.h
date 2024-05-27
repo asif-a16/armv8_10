@@ -65,6 +65,9 @@ typedef enum {
   STR = 0x40,  // 1000000
   LDR = 0x50,  // 1010000
 
+  //.int case
+  INT = 0x80,
+
 } mnemonic_t;
 
 #define H1(s, i, x) (x * 65599u + (unsigned char)s[(i) < strlen(s) ? strlen(s) - 1 - (i) : strlen(s)])
@@ -143,6 +146,7 @@ typedef struct {
   int shift_amount;
   memory_access_t memory_access;
   condition_t cond;
+  int special;
 } instr_t;
 
 void parse(char *assembly, instr_t **instrs, int *instrs_count);

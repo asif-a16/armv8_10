@@ -202,7 +202,7 @@ void mem(instr_t *builder, char **tokens, int num_tokens) {
 }
 
 instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
-  instr_t builder = {0};
+  instr_t builder; // i removed = {0} may destroy some stuff
 
   switch (HASH(tokens[0])) {
     case ADD_H:
@@ -336,7 +336,8 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
       builder.imm = lookup_symbol(table, tokens[2])->address;
       break;
     case SPECIAL_H:
-      //  handle SPECIAL
+      builder.type = INT;
+      builder.special = atoi(tokens[2]);
       break;
     default:
       fprintf(stderr, "Invalid instruction: %s\n", tokens[0]);
