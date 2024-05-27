@@ -165,7 +165,7 @@ void mul(instr_t *builder, char **tokens, int num_tokens, char has_rsrc3) {
 }
 
 instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
-  instr_t builder = {0};
+  instr_t builder; // i removed = {0} may destroy some stuff
 
   printf("Parsing: %s\n", tokens[0]);
 
@@ -296,7 +296,8 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
       // handle LDR
       break;
     case SPECIAL_H:
-      //  handle SPECIAL
+      builder.type = INT;
+      builder.special = atoi(tokens[2]);
       break;
     default:
       fprintf(stderr, "Invalid instruction: %s\n", tokens[0]);

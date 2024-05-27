@@ -110,6 +110,10 @@ void assemble(instr_t *instrs, int instrs_count, int *bin) {
     instr_t instr = instrs[i];
 
     printf("Assembling instruction: %s\n", debug_instr(instr));
+    if (instr.type == INT) {
+      bin[i] = instr.special;
+      continue;
+    } 
 
     switch (instr.type >> 5) {
       case 0:
