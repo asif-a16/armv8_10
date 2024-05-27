@@ -85,6 +85,14 @@ char is_immediate(char *str) {
   return str[0] == '#';
 }
 
+char remove_bracket(char *str) {
+  if (str[strlen(str) - 1] == ']') {
+    str[strlen(str) - 1] = '\0';
+    return 1;
+  }
+  return 0;
+}
+
 char get_register(char *str) {
   if (str[1] == 'z') {
     return 31;
@@ -164,10 +172,33 @@ void mul(instr_t *builder, char **tokens, int num_tokens, char has_rsrc3) {
   builder->sf = get_sf(tokens[2]);
 }
 
+void mem(instr_t *builder, char **tokens, int num_tokens) {
+  builder->rdest = get_register(tokens[1]);
+  builder->sf = get_sf(tokens[1]);
+  int rem = remove_bracket(tokens[2]);
+  printf("REM %d\n", rem);
+  builder->rsrc = get_register(tokens[2] + 1);
+  printf("Parsing: %s\n", tokens[2] + 1);
+  if (rem) {
+    if (num_tokens == 4) {
+      builder->imm = get_imm(tokens[3]);
+      builder->memory_access = POST;
+    }
+    builder->memory_access = UNS;
+    return;
+  }
+  remove_bracket(tokens[3]);
+  if (is_immediate(tokens[3])) {
+    builder->imm = get_imm(tokens[3]);
+    builder->memory_access = num_tokens == 4 ? UNS : PRE;
+  } else {
+    builder->rsrc2 = get_register(tokens[3]);
+    builder->memory_access = REG;
+  }
+}
+
 instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
   instr_t builder = {0};
-
-  printf("Parsing: %s\n", tokens[0]);
 
   switch (HASH(tokens[0])) {
     case ADD_H:
@@ -276,11 +307,11 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
       break;
     case B_H:
       builder.type = B;
-      builder.imm = lookup_symbol(table, tokens[1])->address - curr_addr;
+      builder.imm = lookup_symbol(table, tokens[1])->address;
       break;
     case BCOND_H:
       builder.type = BCOND;
-      builder.imm = lookup_symbol(table, tokens[2])->address - curr_addr;
+      builder.imm = lookup_symbol(table, tokens[2])->address;
       builder.cond = atoi(tokens[1]);
       break;
     case BR_H:
@@ -289,11 +320,16 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
       break;
     case STR_H:
       builder.type = STR;
-      // handle STR
+      mem(&builder, tokens, num_tokens);
       break;
     case LDR_H:
       builder.type = LDR;
-      // handle LDR
+      if (tokens[2][0] == '[') {
+        mem(&builder, tokens, num_tokens);
+        break;
+      }
+      builder.rdest = get_register(tokens[1]);
+      builder.imm = lookup_symbol(table, tokens[2])->address;
       break;
     case SPECIAL_H:
       //  handle SPECIAL
@@ -333,6 +369,7 @@ void parse(char *assembly, instr_t **instrs, int *instrs_count) {
     if (!labels[i]) {
       int num_tokens;
       char **tokens = split_to_tokens(lines[i], &num_tokens, ", ", 1);
+
       instr_t instr = parse_line(tokens, num_tokens, curr_addr++, table);
 
       if (*instrs_count >= alloc_size) {
