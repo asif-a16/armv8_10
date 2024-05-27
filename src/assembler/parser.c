@@ -7,7 +7,7 @@
 
 #include "symbol_table.h"
 
-char **split_to_tokens(const char *str, int *num_tokens, const char *delims) {
+char **split_to_tokens(const char *str, int *num_tokens, const char *delims, char split_dots) {
   int capacity = 1;
   int count = 0;
   char **tokens = (char **)malloc(sizeof(char *));
@@ -19,8 +19,23 @@ char **split_to_tokens(const char *str, int *num_tokens, const char *delims) {
 
   char *token = strtok((char *)str, delims);
   while (token != NULL) {
-    tokens[count] = strdup(token);
-    count++;
+    if (split_dots) {
+      char *dot_ptr = token;
+      while ((dot_ptr = strchr(dot_ptr, '.')) != NULL) {
+        char temp[256];
+        strncpy(temp, token, dot_ptr - token + 1);
+        temp[dot_ptr - token + 1] = '\0';
+        tokens[count] = strdup(temp);
+        count++;
+        token = dot_ptr + 1;
+        dot_ptr++;
+      }
+    }
+
+    if (*token != '\0') {
+      tokens[count] = strdup(token);
+      count++;
+    }
 
     if (count >= capacity) {
       capacity *= 2;
@@ -48,7 +63,6 @@ char is_label(char *str) {
   return str[strlen(str) - 1] == ':';
 }
 
-// uh oh. printf("%x\n",doesnt work like this! gotta rethink :(
 void parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
   switch (HASH(tokens[0])) {
     case ADD_H:
@@ -175,6 +189,10 @@ void parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *tab
       printf("LDR\n");
       // handle LDR
       break;
+    case SPECIAL_H:
+      printf(".%s\n", tokens[1]);
+      // handle SPECIAL
+      break;
     default:
       fprintf(stderr, "Invalid instruction: %s\n", tokens[0]);
   }
@@ -182,7 +200,7 @@ void parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *tab
 
 void parse(char *assembly, instr_t *instrs, int *instrs_count) {
   int num_lines;
-  char **lines = split_to_tokens(assembly, &num_lines, "\n");
+  char **lines = split_to_tokens(assembly, &num_lines, "\n", 0);
 
   // Pass 1 : Build symbol table.
   char labels[num_lines];
@@ -193,12 +211,14 @@ void parse(char *assembly, instr_t *instrs, int *instrs_count) {
     }
   }
 
+  // Pass 2 : Parse instructions.
   int curr_addr;
   for (int i = 0; i < num_lines; i++) {
     if (!labels[i]) {
       int num_tokens;
-      char **tokens = split_to_tokens(lines[i], &num_tokens, ", ");
+      char **tokens = split_to_tokens(lines[i], &num_tokens, ", ", 1);
       parse_line(tokens, num_tokens, curr_addr++, table);
+      free_tokens(tokens, num_tokens);
     }
   }
 

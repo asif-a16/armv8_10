@@ -105,6 +105,7 @@ typedef enum {
 #define BR_H 0x6218f2
 #define STR_H 0x39152ae4
 #define LDR_H 0x359296e8
+#define SPECIAL_H 0x2e
 
 // NOTE: Order here is important!
 typedef enum {
