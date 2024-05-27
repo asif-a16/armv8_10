@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include "board.h"
-#include "moves.h"
 #define startPos {          \
      3, 2, 4, 1, 5, 4, 2, 3,\
      0, 0, 0, 0, 0, 0, 0, 0,\

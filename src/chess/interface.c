@@ -1,5 +1,4 @@
 #include "board.c"
-#include "moves.h"
 
 #define WHITE 0
 #define BLACK 1
