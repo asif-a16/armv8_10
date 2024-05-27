@@ -12,7 +12,20 @@ bool isInArray(FixedArray *fa, int value) {
     return false;
 }
 
+bool isInLargeArray(FixedArrayLarge *fa, int value) {
+    for (int i = 0; i < fa->size; i++) {
+        if (fa->array[i] == value) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void initFixedArray(FixedArray *fa) {
+    fa->size = 0;
+}
+
+void initFixedArrayLarge(FixedArrayLarge *fa) {
     fa->size = 0;
 }
 
