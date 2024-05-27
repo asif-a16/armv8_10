@@ -2,7 +2,7 @@
 #define ARRAYS_H
 
 #define MAX_SIZE 28
-#define MAX_SIZE_LARGE 64
+#define FULL_BOARD_SIZE 64
 #include <stdbool.h>
 
 typedef struct {
@@ -11,7 +11,7 @@ typedef struct {
 } FixedArray;
 
 typedef struct {
-    int array[MAX_SIZE_LARGE];
+    int array[FULL_BOARD_SIZE];
     int size;
 } FixedArrayLarge;
 

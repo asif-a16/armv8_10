@@ -1,5 +1,12 @@
 #include "board.c"
 #include <stdbool.h>
+#include "move_validation.c"
+#include "get_moves.c"
+
+typedef struct {
+    int strtPos;
+    int endPos;
+} Move;
 
 #define WHITE 0
 #define BLACK 1
@@ -50,17 +57,19 @@ int main(void) {
 
 
         int endPos = calculatePos(endRank, endFile);
-        int testPossibleMoves[] = {9};
+        int previousMove[] = { -1 };
 
-        /*switch (pieceToMove) {
-            case P: {
-                int *wpmoveArr = wpmove(board, pieceToMove, pieceToMoveIndex, testPossibleMoves);
-//                int size = sizeof(wpmoveArr) / sizeof(wpmoveArr[0]);
-                if (isInArray(wpmoveArr, 4, endPos)) {
-                    // movePieceToPosition(startPos, endPos);
-                }
-            }
-        }*/
+        if (validMove(board, pieceToMove, endPos)) {
+            FixedArray possibleMoves = 
+            getMoves(
+                board,
+                pieceToMove,
+                pieceToMoveIndex,
+                previousMove[0]
+            );
+
+
+        }
 
         printf("piece to move is %c\n", getPieceChar(pieceToMove));
         printf("going from: %c%d\n", startFile, startRank);
