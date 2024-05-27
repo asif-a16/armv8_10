@@ -9,8 +9,8 @@ typedef struct _Symbol_t {
 
 typedef struct {
     Symbol_t **table;
-    unsigned int size; 
-    unsigned int capacity;
+    unsigned int size; //size of the array
+    unsigned int capacity; //amountof memory allocated
 } SymbolTable_t;
 
 
@@ -21,5 +21,5 @@ SymbolTable_t* create_symbol_table();
 void add_symbol(SymbolTable_t *table, const char *label, int address);
 
 Symbol_t *lookup_symbol(SymbolTable_t *table, char *label);
-
+void free_SymbolTable(SymbolTable_t *table);
 #endif

@@ -33,12 +33,13 @@ SymbolTable_t *create_symbol_table() {
 
 void resize_table(SymbolTable_t *table) {
   unsigned int new_capacity = table->capacity * 2;
-  Symbol_t **new_table = (Symbol_t **)malloc(new_capacity * sizeof(Symbol_t *));
+  long new_size = new_capacity * sizeof(Symbol_t *) + 2 * sizeof(unsigned int);//unsigned int referrs to the space for capacity and size
+  Symbol_t **new_table = (Symbol_t **)malloc(new_size);
   if (!new_table) {
     // Handle memory allocation failure
     return;
   }
-  memset(new_table, 0, new_capacity * sizeof(Symbol_t *));
+  memset(new_table, 0, new_size);
 
   // Rehash existing symbols into the new table
   for (unsigned int i = 0; i < table->capacity; i++) {
@@ -96,3 +97,21 @@ Symbol_t *lookup_symbol(SymbolTable_t *table, char *label) {
     }
     return NULL; //this shouldnt happen
 }
+
+void free_symbol(Symbol_t *symbol) {
+  if (symbol->next != NULL) {
+    free_symbol(symbol->next); //frees collided symbols
+  }
+  free(symbol->label); //malloc used in strdup()
+  free(symbol);
+}
+
+void free_SymbolTable(SymbolTable_t *table) {
+  for (int i = 0; i<table->size; i++){
+    if (table->table[i] != NULL) {
+      free_symbol(table->table[i]);
+    }
+  }
+  free(table);
+}
+//in lecture it is said freeing the smae thing twice causes undefined effect (basically it is bad)
