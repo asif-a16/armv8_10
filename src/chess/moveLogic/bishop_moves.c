@@ -1,8 +1,7 @@
-#include "../arrays.h"
-#include "../board.h"
+#include "bishop_moves.h"
 #include <stdbool.h>
 
-FixedArray bmove(piece_t *board, piece_t bishop, int pos){
+FixedArray bmove(piece_t *board, piece_t bishop, int pos) {
     FixedArray validmoves;
     initFixedArray(&validmoves);
 

@@ -1,6 +1,6 @@
 #include "../arrays.h"
 #include "../board.h"
-#include "bishop_moves.c"
+#include "bishop_moves.h"
 #include "pawn_moves.c"
 #include "queen_moves.c"
 #include "knight_moves.c"

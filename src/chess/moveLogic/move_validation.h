@@ -1,0 +1,11 @@
+#ifndef ARMV8_10_MOVE_VALIDATION_H
+#define ARMV8_10_MOVE_VALIDATION_H
+#include "../board.h"
+
+int validMove(piece_t *board, piece_t piece, int endPos);
+int pawnPush(piece_t *board, piece_t pawn, int pos);
+int pawnTake(piece_t *board, piece_t pawn, int pos);
+int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
+int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
+
+#endif //ARMV8_10_MOVE_VALIDATION_H
