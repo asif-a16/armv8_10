@@ -1,5 +1,5 @@
-#include "arrays.h"
-#include "board.h"
+#include "../arrays.h"
+#include "../board.h"
 #include <stdbool.h>
 
 FixedArray rmove(piece_t *board, piece_t rook, int pos){

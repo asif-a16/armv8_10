@@ -1,5 +1,5 @@
-#include "arrays.h"
-#include "board.h"
+#include "../arrays.h"
+#include "../board.h"
 
 FixedArray kmove(piece_t *board, piece_t king, int pos) {
     FixedArray validmoves;

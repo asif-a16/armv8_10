@@ -59,7 +59,8 @@ FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
 }
 
 FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2) {
-    FixedArrayLarge result = { .size = 0 };
+    FixedArrayLarge result;
+    initFixedArrayLarge (&result);
 
     for (int i = 0; i < fa1->size; i++) {
         if (!isInLargeArray(&result, fa1->array[i])) {

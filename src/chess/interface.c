@@ -1,11 +1,12 @@
 #include "board.c"
 #include <stdbool.h>
-#include "move_validation.c"
-#include "get_moves.c"
+#include "moveLogic/move_validation.c"
+#include "moveLogic/get_moves.c"
 
 typedef struct {
     int strtPos;
     int endPos;
+    piece_t pieceToMove;
 } Move;
 
 #define WHITE 0
@@ -20,6 +21,37 @@ char* getPlayerMove() {
 
 int calculatePos(int rank, char file) {
     return (rank - 1) * 8 + file - 'a';
+}
+
+Move getValidMove(piece_t *board, int *currentPlayer) {
+    Move moveResult;
+    int pieceToMove, pieceToMoveColour;
+    char startFile, endFile;
+    int startRank, endRank;
+
+    while (true) {
+        char *move = getPlayerMove();
+        printf("\n");
+
+        startFile = move[0];
+        endFile = move[3];
+        startRank = move[1] - '0';
+        endRank = move[4] - '0';
+
+        moveResult.strtPos = calculatePos(startRank, startFile);
+        moveResult.endPos = calculatePos(endRank, endFile);
+
+        pieceToMove = board[moveResult.strtPos];
+        pieceToMoveColour = pieceToMove & 0b1000;
+
+        if (pieceToMoveColour == *currentPlayer && pieceToMove != x) {
+            moveResult.pieceToMove = pieceToMove;
+            break;
+        } else {
+            printf("Invalid move, please try again.\n");
+        }
+    }
+    return moveResult;
 }
 
 int main(void) {
@@ -59,17 +91,17 @@ int main(void) {
         int endPos = calculatePos(endRank, endFile);
         int previousMove[] = { -1 };
 
-        if (validMove(board, pieceToMove, endPos)) {
-            FixedArray possibleMoves = 
-            getMoves(
-                board,
-                pieceToMove,
-                pieceToMoveIndex,
-                previousMove[0]
-            );
-
-
-        }
+//        if (validMove(board, pieceToMove, endPos)) {
+//            FixedArray possibleMoves =
+//            getMoves(
+//                board,
+//                pieceToMove,
+//                pieceToMoveIndex,
+//                previousMove[0]
+//            );
+//
+//
+//        }
 
         printf("piece to move is %c\n", getPieceChar(pieceToMove));
         printf("going from: %c%d\n", startFile, startRank);

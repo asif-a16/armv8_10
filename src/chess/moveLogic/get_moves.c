@@ -1,5 +1,5 @@
-#include "arrays.h"
-#include "board.h"
+#include "../arrays.h"
+#include "../board.h"
 #include "bishop_moves.c"
 #include "pawn_moves.c"
 #include "queen_moves.c"

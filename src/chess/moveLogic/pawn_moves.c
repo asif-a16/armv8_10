@@ -1,5 +1,5 @@
-#include "arrays.h"
-#include "board.h"
+#include "../arrays.h"
+#include "../board.h"
 #include <stdbool.h>
 
 FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn

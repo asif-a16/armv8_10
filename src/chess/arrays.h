@@ -20,7 +20,7 @@ void initFixedArray(FixedArray *fa);
 
 void addElement(FixedArray *fa, int element);
 FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2);
-FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArrayLarge *fa2);
+FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2);
 void printArray(FixedArray *fa);
 bool isInArray(FixedArray *fa, int value);
 bool isInLargeArray(FixedArrayLarge *fa, int value);

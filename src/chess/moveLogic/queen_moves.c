@@ -1,5 +1,5 @@
-#include "arrays.h"
-#include "board.h"
+#include "../arrays.h"
+#include "../board.h"
 #include "rook_moves.c"
 
 FixedArray qmove(piece_t *board, piece_t queen, int pos) {

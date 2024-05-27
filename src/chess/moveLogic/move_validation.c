@@ -1,5 +1,4 @@
-#include "arrays.h"
-#include "board.h"
+#include "../board.h"
 
 int validMove(piece_t *board, piece_t piece, int endPos){ //Checks if the move goes to a square occupied by the same piece
     if (endPos >= 0 && endPos < 64) { //Checks if the move is in the boundaries

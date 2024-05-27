@@ -1,5 +1,5 @@
-#include "arrays.h"
-#include "board.h"
+#include "../arrays.h"
+#include "../board.h"
 #include <stdbool.h>
 
 FixedArray bmove(piece_t *board, piece_t bishop, int pos){
