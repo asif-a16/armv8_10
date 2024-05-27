@@ -1,53 +1,117 @@
 #include <assembler.h>
 
-char arith_logic(instr_t instr, int *bin, int pos) {
-  int out = 0;
-  out |= instr.sf << 31;
-  out |= instr.type & OPCODE << 29;
+void arith_logic(instr_t instr, int *bin, int pos) {
+  int out = instr.sf << 31;
+  out |= (instr.type & OPCODE) << 29;
+
+  if (instr.is_immediate) {
+    // Immediate
+    out |= 0x1 << 28;
+    if (instr.type & M) {
+      // Wide Move
+      out |= 0x5 << 23;
+      out |= (instr.imm2 & 0x3) << 21;
+      out |= (instr.imm & 0xFFFF) << 5;
+    } else {
+      // Arithmetic
+      out |= 0x2 << 23;
+      out |= (instr.shift_amount > 0) << 22;
+      out |= (instr.imm & 0xFFF) << 10;
+      out |= instr.rsrc << 5;
+    }
+  } else {
+    // Register
+    out |= 0x5 << 25;
+    out |= (instr.type & OPR) << 24;
+    out |= instr.shift << 22;
+    out |= (instr.type & N) << 21;
+    out |= instr.rsrc2 << 16;
+    out |= (instr.shift_amount & 0x3F) << 10;
+    out |= instr.rsrc << 5;
+  }
+  out |= instr.rdest;
   bin[pos] = out;
 }
 
-char mult(instr_t instr, int *bin, int pos) {
-  int out = 0;
-
+void mult(instr_t instr, int *bin, int pos) {
+  int out = instr.sf << 31;
+  out |= 0x1B << 24;
+  out |= instr.rsrc2 << 16;
+  out |= (instr.type & N) << 15;
+  out |= instr.rsrc3 << 10;
+  out |= instr.rsrc << 5;
+  out |= instr.rdest;
   bin[pos] = out;
 }
 
-char mem_acc(instr_t instr, int *bin, int pos) {
-  int out = 0;
+void mem_acc(instr_t instr, int *bin, int pos) {
+  int out = instr.sf << 30;
+  if (instr.memory_access == LIT) {
+    // Literal
+    out |= 0x3 << 27;
+    out |= (instr.imm & 0x7FFFF) << 5;
+  } else {
+    // SDT
+    out |= 0x17 << 27;
+    out |= (instr.type & M) << 22;
+    out |= instr.rsrc << 5;
+    switch (instr.memory_access) {
+      case UNS:
+        // Unsigned
+        out |= 0x1 << 24;
+        out |= (instr.imm & 0xFFF) << 10;
+        break;
+      case REG:
+        // Register
+        out |= 0x1 << 21;
+        out |= 0xD << 11;
+        out |= instr.rsrc2 << 16;
+        break;
+      default:
+        // Pre/Post
+        out |= (instr.imm & 0x1FF) << 12;
+        out |= (instr.memory_access == PRE) << 11;
+        out |= 0x1 << 10;
+    }
+  }
 
+  out |= instr.rdest;
   bin[pos] = out;
 }
 
-char branch(instr_t instr, int *bin, int pos) {
-  int out = 0;
-
+void branch(instr_t instr, int *bin, int pos) {
+  char opcode = instr.type & OPCODE;
+  int out = opcode << 30;
+  out |= 0x5 << 26;
+  switch (opcode) {
+    case B:
+      out |= (instr.imm & 0x3FFFFFF);
+      break;
+    case BCOND:
+      out |= (instr.imm & 0x7FFFF) << 5;
+      out |= instr.cond;
+      break;
+    case BR:
+      out |= 0x21F << 16;
+      out |= instr.rsrc << 5;
+      break;
+  }
   bin[pos] = out;
 }
 
-char assemble(instr_t *instrs, int instrs_count, int *bin) {
+void assemble(instr_t *instrs, int instrs_count, int *bin) {
   for (int i = 0; i < instrs_count; i++) {
     instr_t instr = instrs[i];
 
-    char res;
     switch (instr.type >> 5) {
       case 0:
-        res = arith_logic(instr, bin, i);
-        break;
+        arith_logic(instr, bin, i);
       case 1:
-        res = mult(instr, bin, i);
-        break;
+        mult(instr, bin, i);
       case 2:
-        res = mem_acc(instr, bin, i);
-        break;
+        mem_acc(instr, bin, i);
       case 3:
-        res = branch(instr, bin, i);
-        break;
-      default:
-        return 1;
+        branch(instr, bin, i);
     }
-
-    if (res) return 1;
   }
-  return 0;
 }
