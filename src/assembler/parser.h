@@ -1,3 +1,6 @@
+#ifndef PARSER_H
+#define PARSER_H
+
 #define SELECT 0x60
 #define M 0x10
 #define OPR 0x08
@@ -101,3 +104,5 @@ typedef struct {
 } instr_t;
 
 void parse(char *assembly, instr_t *instrs, int *instrs_count);
+
+#endif
