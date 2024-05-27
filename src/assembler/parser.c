@@ -48,39 +48,136 @@ char is_label(char *str) {
   return str[strlen(str) - 1] == ':';
 }
 
-// uh oh. case doesnt work like this! gotta rethink :(
+// uh oh. printf("%x\n",doesnt work like this! gotta rethink :(
 void parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
-  // switch (HASH(tokens[0], strlen(tokens[0]))) {
-    // case H1("a", 0, 0, 3):
-      // case HASH("sub"):
-      // case HASH("cmp"):
-      // case HASH("cmn"):
-      // case HASH("neg"):
-      // case HASH("negs"):
-      // case HASH("and"):  // hlt
-      // case HASH("ands"):
-      // case HASH("bic"):
-      // case HASH("bics"):
-      // case HASH("eor"):
-      // case HASH("eon"):
-      // case HASH("orn"):
-      // case HASH("tst"):
-      // case HASH("nvm"):
-      // case HASH("mov"):
-      // case HASH("movn"):
-      // case HASH("movk"):
-      // case HASH("movz"):
-      // case HASH("madd"):
-      // case HASH("msub"):
-      // case HASH("mul"):
-      // case HASH("mneg"):
-      // case HASH("b"):
-      // case HASH("br"):
-      // case HASH("b."):  // looks wrong
-      // case HASH("ldr"):
-      // case HASH("str"):
-      // handle .int elsewhere
-  // }
+  switch (HASH(tokens[0])) {
+    case ADD_H:
+      printf("ADD\n");
+      // handle ADD
+      break;
+    case ADDS_H:
+      printf("ADDS\n");
+      // handle ADDS
+      break;
+    case SUB_H:
+      printf("SUB\n");
+      // handle SUB
+      break;
+    case SUBS_H:
+      printf("SUBS\n");
+      // handle SUBS
+      break;
+    case CMP_H:
+      printf("CMP\n");
+      // handle CMP
+      break;
+    case CMN_H:
+      printf("CMN\n");
+      // handle CMN
+      break;
+    case NEG_H:
+      printf("NEG\n");
+      // handle NEG
+      break;
+    case NEGS_H:
+      printf("NEGS\n");
+      // handle NEGS
+      break;
+    case AND_H:
+      printf("AND\n");
+      // handle AND
+      break;
+    case ANDS_H:
+      printf("ANDS\n");
+      // handle ANDS
+      break;
+    case BIC_H:
+      printf("BIC\n");
+      // handle BIC
+      break;
+    case BICS_H:
+      printf("BICS\n");
+      // handle BICS
+      break;
+    case EOR_H:
+      printf("EOR\n");
+      // handle EOR
+      break;
+    case ORR_H:
+      printf("ORR\n");
+      // handle ORR
+      break;
+    case EON_H:
+      printf("EON\n");
+      // handle EON
+      break;
+    case ORN_H:
+      printf("ORN\n");
+      // handle ORN
+      break;
+    case TST_H:
+      printf("TST\n");
+      // handle TST
+      break;
+    case MOVK_H:
+      printf("MOVK\n");
+      // handle MOVK
+      break;
+    case MOVN_H:
+      printf("MOVN\n");
+      // handle MOVN
+      break;
+    case MOVZ_H:
+      printf("MOVZ\n");
+      // handle MOVZ
+      break;
+    case MOV_H:
+      printf("MOV\n");
+      // handle MOV
+      break;
+    case MVN_H:
+      printf("MVN\n");
+      // handle MVN
+      break;
+    case MADD_H:
+      printf("MADD\n");
+      // handle MADD
+      break;
+    case MSUB_H:
+      printf("MSUB\n");
+      // handle MSUB
+      break;
+    case MUL_H:
+      printf("MUL\n");
+      // handle MUL
+      break;
+    case MNEG_H:
+      printf("MNEG\n");
+      // handle MNEG
+      break;
+    case B_H:
+      printf("B\n");
+      // handle B
+      break;
+    case BCOND_H:
+      printf("BCOND\n");
+      // handle BCOND
+      break;
+    case BR_H:
+      printf("BR\n");
+      // handle BR
+      break;
+    case STR_H:
+      printf("STR\n");
+      // handle STR
+      break;
+    case LDR_H:
+      printf("LDR\n");
+      // handle LDR
+      break;
+    default:
+      fprintf(stderr, "Invalid instruction: %s\n", tokens[0]);
+  }
 }
 
 void parse(char *assembly, instr_t *instrs, int *instrs_count) {

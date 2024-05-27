@@ -67,6 +67,45 @@ typedef enum {
 
 } mnemonic_t;
 
+#define H1(s, i, x) (x * 65599u + (unsigned char)s[(i) < strlen(s) ? strlen(s) - 1 - (i) : strlen(s)])
+#define H4(s, i, x) H1(s, i, H1(s, i + 1, H1(s, i + 2, H1(s, i + 3, x))))
+#define H16(s, i, x) H4(s, i, H4(s, i + 4, H4(s, i + 8, H4(s, i + 12, x))))
+#define H64(s, i, x) H16(s, i, H16(s, i + 16, H16(s, i + 32, H16(s, i + 48, x))))
+#define H256(s, i, x) H64(s, i, H64(s, i + 64, H64(s, i + 128, H64(s, i + 192, x))))
+#define HASH(s) ((unsigned int)(H256(s, 0, 0) ^ (H256(s, 0, 0) >> 16)))
+
+#define ADD_H 0x3027c8c6
+#define ADDS_H 0xd2b7ed65
+#define SUB_H 0x39162d36
+#define SUBS_H 0x208ed4dd
+#define CMP_H 0x312d2b0b
+#define CMN_H 0x312d2b09
+#define NEG_H 0x368ff43f
+#define NEGS_H 0x3010d9d3
+#define AND_H 0x3031cb66
+#define ANDS_H 0xd7a30d7f
+#define BIC_H 0x30ab3937
+#define BICS_H 0x3b35e64
+#define EOR_H 0x322b0b83
+#define ORR_H 0x371ae275
+#define EON_H 0x322b0b8f
+#define ORN_H 0x371ae271
+#define TST_H 0x39921aa7
+#define MOVK_H 0x685b132
+#define MOVN_H 0x685b13f
+#define MOVZ_H 0x685b143
+#define MOV_H 0x361b83af
+#define MVN_H 0x36228147
+#define MADD_H 0xff8e25ba
+#define MSUB_H 0x87cfd0f
+#define MUL_H 0x36218105
+#define MNEG_H 0x5f6a1f5
+#define B_H 0x62
+#define BCOND_H 0x62182e
+#define BR_H 0x6218f2
+#define STR_H 0x39152ae4
+#define LDR_H 0x359296e8
+
 // NOTE: Order here is important!
 typedef enum {
   LSL = 0,
