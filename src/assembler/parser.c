@@ -1,6 +1,6 @@
 #include "parser.h"
 
-#include <limits.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -74,7 +74,20 @@ char *debug_instr(instr_t instr) {
   return str;
 }
 
+void remove_trailing_space(char *str) {
+  int length = strlen(str);
+  int i;
+  for (i = length - 1; i >= 0; i--) {
+    if (isspace(str[i])) {
+      str[i] = '\0';
+    } else {
+      break;
+    }
+  }
+}
+
 char is_label(char *str) {
+  remove_trailing_space(str);
   int len = strlen(str);
   if (str[len - 1] == ':') {
     str[len - 1] = '\0';
@@ -362,8 +375,6 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
         break;
       }
       builder.rdest = get_register(tokens[1]);
-      printf("Parsing1: %x\n", lookup_symbol(table, tokens[2])->address);
-      printf("Parsing2: %x\n", curr_addr);
       builder.imm = lookup_symbol(table, tokens[2])->address - curr_addr - 1;
       builder.sf = get_sf(tokens[1]);
       builder.memory_access = LIT;
