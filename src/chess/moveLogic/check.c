@@ -1,3 +1,5 @@
+#include "arrays.h"
+#include "board.h"
 
 int inCheck(piece_t *board, int currentPlayer){
     //int enemyMoves[] = allPossibleMoves(board,!currentPlayer);
@@ -14,6 +16,6 @@ int inCheck(piece_t *board, int currentPlayer){
     return 0; //TEMPORARY LINE PLEASE DELETE AFTER YOU'RE DONE
 }
 
-int isMate(piece_t *board, int currentPlayer){
+int isCheckated(piece_t *board, int currentPlayer){
     // return (0 == sizeof(allPossibleMoves(board,currentplayer)))
 }

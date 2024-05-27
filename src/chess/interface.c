@@ -1,9 +1,8 @@
 #include "board.c"
+#include <stdbool.h>
 
 #define WHITE 0
 #define BLACK 1
-#define FALSE 0
-#define TRUE  1
 
 char* getPlayerMove() {
     static char move[6];
@@ -18,9 +17,9 @@ int calculatePos(int rank, char file) {
 
 int main(void) {
     int currentPlayer = WHITE;
-    int isCheckmated = FALSE;
-    int whiteCanCastle = TRUE;
-    int blackCanCastle = TRUE;
+    int isCheckmated = false;
+    int whiteCanCastle = true;
+    int blackCanCastle = true;
 
     piece_t board[] = startPos;
     printBoard(board);
@@ -32,7 +31,7 @@ int main(void) {
         char startFile, endFile;
         int startRank, endRank;
 
-        while (TRUE) { // will keep prompting for move until valid move provided
+        while (true) { // will keep prompting for move until valid move provided
             // move should be in example format a4xh8
             // which would move piece at a4 to h8
             char *move = getPlayerMove();
@@ -67,7 +66,7 @@ int main(void) {
         printf("going from: %c%d\n", startFile, startRank);
         printf("to: %c%d\n", endFile, endRank);
         printf("start position is: %d\n", pieceToMoveIndex);
-        isCheckmated = TRUE; // temp to prevent infinite loop
+        isCheckmated = true; // temp to prevent infinite loop
     }
 
 

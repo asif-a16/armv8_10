@@ -1,14 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "arrays.h"
+#include <stdbool.h>
 
-int isInArray(FixedArray *fa, int value) {
+bool isInArray(FixedArray *fa, int value) {
     for (int i = 0; i < fa->size; i++) {
         if (fa->array[i] == value) {
-            return 1;
+            return true;
         }
     }
-    return 0;
+    return false;
 }
 
 void initFixedArray(FixedArray *fa) {
