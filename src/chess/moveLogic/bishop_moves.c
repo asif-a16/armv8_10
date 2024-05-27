@@ -1,5 +1,6 @@
 #include "arrays.h"
 #include "board.h"
+#include <stdbool.h>
 
 FixedArray bmove(piece_t *board, piece_t bishop, int pos){
     FixedArray validmoves;
@@ -9,7 +10,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
     int SEPossibleMoves[] = {pos-7,pos-14,pos-21,pos-28,pos-35,pos-42,pos-49};
     int SWPossibleMoves[] = {pos-9,pos-18,pos-27,pos-36,pos-45,pos-54,pos-63};
     int NWPossibleMoves[] = {pos+7,pos+14,pos+21,pos+28,pos+35,pos+42,pos+49};
-    int isBlocked = 0;
+    int isBlocked = false;
     int i = 0;
     int temp = 0;
     while (!isBlocked && i < 7){
@@ -17,7 +18,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
         switch (temp) {
             case 0: isBlocked = 1;
             case 1: addElement(&validmoves,NEPossibleMoves[i]);
-            case 2: addElement(&validmoves,NEPossibleMoves[i]); isBlocked = 1;
+            case 2: addElement(&validmoves,NEPossibleMoves[i]); isBlocked = true;
         }
     }
     while (!isBlocked && i < 7){
@@ -25,7 +26,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
         switch (temp) {
             case 0: isBlocked = 1;
             case 1: addElement(&validmoves,SEPossibleMoves[i]);
-            case 2: addElement(&validmoves,SEPossibleMoves[i]); isBlocked = 1;
+            case 2: addElement(&validmoves,SEPossibleMoves[i]); isBlocked = true;
         }
     }
     while (!isBlocked && i < 7){
@@ -33,7 +34,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
         switch (temp) {
             case 0: isBlocked = 1;
             case 1: addElement(&validmoves,SWPossibleMoves[i]);
-            case 2: addElement(&validmoves,SWPossibleMoves[i]); isBlocked = 1;
+            case 2: addElement(&validmoves,SWPossibleMoves[i]); isBlocked = true;
         }
     }
     while (!isBlocked && i < 7){
@@ -41,7 +42,7 @@ FixedArray bmove(piece_t *board, piece_t bishop, int pos){
         switch (temp) {
             case 0: isBlocked = 1;
             case 1: addElement(&validmoves,NWPossibleMoves[i]);
-            case 2: addElement(&validmoves,NWPossibleMoves[i]); isBlocked = 1;
+            case 2: addElement(&validmoves,NWPossibleMoves[i]); isBlocked = true;
         }
     }
     return validmoves;
