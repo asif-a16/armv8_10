@@ -1,6 +1,7 @@
 #include "arrays.h"
 #include "board.h"
 #include "get_moves.c"
+#include <stdbool.h>
 
 int inCheck(piece_t *board, int currentPlayer){
     //int enemyMoves[] = allPossibleMoves(board,!currentPlayer);
@@ -17,8 +18,8 @@ int inCheck(piece_t *board, int currentPlayer){
     return 0; //TEMPORARY LINE PLEASE DELETE AFTER YOU'RE DONE
 }
 
-int isCheckated(piece_t *board, int currentPlayer){
-    // return (0 == sizeof(allPossibleMoves(board,currentplayer)))
+bool hasLegalMoves(piece_t *board, int currentPlayer, int prev){
+    return (0 == allPossibleMoves(board, currentPlayer, prev).size);
 }
 
 FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
