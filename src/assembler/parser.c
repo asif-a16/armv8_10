@@ -1,95 +1,109 @@
 #include "parser.h"
-#include "symbol_table.h"
+
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#define MAX_LINE_LENGTH 35 //please let this be the max :'(
 
+#include "symbol_table.h"
 
-void parse(char *assembly, SymbolTable_t table, instr_t *instrs, int *instrs_count, int *labels) {
-    //loop 1
-    const char outer_delimiters[] = "\n";
-    const char inner_delimiters[] = ":";
- 
-    char* token;
-    char* outer_saveptr = NULL;
-    char* inner_saveptr = NULL;
-    
-    token = strtok_r(assembly, outer_delimiters, &outer_saveptr);
+char **split_to_tokens(const char *str, int *num_tokens, const char *delims) {
+  int capacity = 1;
+  int count = 0;
+  char **tokens = (char **)malloc(sizeof(char *));
 
-    int location = -1;
+  if (tokens == NULL) {
+    fprintf(stderr, "Memory allocation failed\n");
+    exit(EXIT_FAILURE);
+  }
 
-    while (token = strtok_r(assembly, outer_delimiters, &outer_delimiters)) {
-        location++;
-        
-        while (token != NULL) {
-            char *inner_token = strtok_r(
-                token, inner_delimiters, &inner_token);
-            char *label_name = (char *) malloc(sizeof(char) * strlen(inner_token));
-            strcpy(label_name,inner_token); //may cause size problem??
-            add_symbol(&table,label_name,location*sizeof(int));
-        }
+  char *token = strtok((char *)str, delims);
+  while (token != NULL) {
+    tokens[count] = strdup(token);
+    count++;
+
+    if (count >= capacity) {
+      capacity *= 2;
+      tokens = realloc(tokens, capacity * sizeof(char *));
+      if (tokens == NULL) {
+        fprintf(stderr, "Memory reallocation failed\n");
+        exit(EXIT_FAILURE);
+      }
     }
+    token = strtok(NULL, delims);
+  }
 
-    //loop 2
-    const char outer_delimiters[] = "\n";
-    const char inner_delimiters[] = " ,";
+  *num_tokens = count;
+  return tokens;
+}
 
-    int instrucion_counter = 0;
- 
-    char* token;
-    char* outer_saveptr = NULL;
-    char* inner_saveptr = NULL;
-    
-    token = strtok_r(assembly, outer_delimiters, &outer_saveptr);
+void free_tokens(char **tokens, int num_tokens) {
+  for (int i = 0; i < num_tokens; i++) {
+    free(tokens[i]);
+  }
+  free(tokens);
+}
 
-    int location = -1;
+char is_label(char *str) {
+  return str[strlen(str) - 1] == ':';
+}
 
-    while (token = strtok_r(assembly, outer_delimiters, &outer_delimiters)) {
-        location++;
-        if (token != NULL) {
-            instrs_count++;
-        }
-        char **instruction_words[5];
-        int pos = -1;
-        while (token != NULL) {
-            pos++;
-            char *inner_token = strtok_r(
-                token, inner_delimiters, &inner_token);
-            instruction_words[pos] = inner_token;
-        }
+// uh oh. case doesnt work like this! gotta rethink :(
+void parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *table) {
+  // switch (HASH(tokens[0], strlen(tokens[0]))) {
+    // case H1("a", 0, 0, 3):
+      // case HASH("sub"):
+      // case HASH("cmp"):
+      // case HASH("cmn"):
+      // case HASH("neg"):
+      // case HASH("negs"):
+      // case HASH("and"):  // hlt
+      // case HASH("ands"):
+      // case HASH("bic"):
+      // case HASH("bics"):
+      // case HASH("eor"):
+      // case HASH("eon"):
+      // case HASH("orn"):
+      // case HASH("tst"):
+      // case HASH("nvm"):
+      // case HASH("mov"):
+      // case HASH("movn"):
+      // case HASH("movk"):
+      // case HASH("movz"):
+      // case HASH("madd"):
+      // case HASH("msub"):
+      // case HASH("mul"):
+      // case HASH("mneg"):
+      // case HASH("b"):
+      // case HASH("br"):
+      // case HASH("b."):  // looks wrong
+      // case HASH("ldr"):
+      // case HASH("str"):
+      // handle .int elsewhere
+  // }
+}
 
-        switch (hash(instruction_words[0])) {
-            // case hash("add"):
-            // case hash("sub"):
-            // case hash("cmp"):
-            // case hash("cmn"):
-            // case hash("neg"):
-            // case hash("negs"):
-            // case hash("and")://hlt
-            // case hash("ands"):
-            // case hash("bic"):
-            // case hash("bics"):
-            // case hash("eor"):
-            // case hash("eon"):
-            // case hash("orn"):
-            // case hash("tst"):
-            // case hash("nvm"):
-            // case hash("mov"):
-            // case hash("movn"):
-            // case hash("movk"):
-            // case hash("movz"):
-            // case hash("madd"):
-            // case hash("msub"):
-            // case hash("mul"):
-            // case hash("mneg"):
-            // case hash("b"):
-            // case hash("br"):
-            // case hash("b.")://looks wrong
-            // case hash("ldr"):
-            // case hash("str"):
-            // //handle .int elsewhere
-        }
+void parse(char *assembly, instr_t *instrs, int *instrs_count) {
+  int num_lines;
+  char **lines = split_to_tokens(assembly, &num_lines, "\n");
 
-
-        }
+  // Pass 1 : Build symbol table.
+  char labels[num_lines];
+  SymbolTable_t *table = create_symbol_table();
+  for (int i = 0; i < num_lines; i++) {
+    if ((labels[i] = is_label(lines[i]))) {
+      add_symbol(table, lines[i], i + 1);
     }
-//free the label_names afterwards to save space?
+  }
+
+  int curr_addr;
+  for (int i = 0; i < num_lines; i++) {
+    if (!labels[i]) {
+      int num_tokens;
+      char **tokens = split_to_tokens(lines[i], &num_tokens, ", ");
+      parse_line(tokens, num_tokens, curr_addr++, table);
+    }
+  }
+
+  free_tokens(lines, num_lines);
+}

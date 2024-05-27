@@ -1,6 +1,8 @@
 #ifndef PARSER_H
 #define PARSER_H
 
+#include "symbol_table.h"
+
 #define SELECT 0x60
 #define M 0x10
 #define OPR 0x08
@@ -103,4 +105,6 @@ typedef struct {
   condition_t cond;
 } instr_t;
 
-void parse(char *assembly, SymbolTable_t table, instr_t *instrs, int *instrs_count, int *labels);
+void parse(char *assembly, instr_t *instrs, int *instrs_count);
+
+#endif

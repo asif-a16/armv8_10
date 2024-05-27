@@ -1,22 +1,25 @@
+#ifndef SYMBOL_TABLE_H
+#define SYMBOL_TABLE_H
 
-#define TABLE_SIZE 200
-
-typedef struct {
+typedef struct _Symbol_t {
     char *label;
     int address;
-    struct Symbol_t *next;
+    struct _Symbol_t *next;
 } Symbol_t;
 
 typedef struct {
-    Symbol_t *table[TABLE_SIZE];
+    Symbol_t **table;
+    unsigned int size; 
+    unsigned int capacity;
 } SymbolTable_t;
 
 
-unsigned int hash(char *label);
+const unsigned int hash(const char *label, unsigned int capacity);
 
-SymbolTable_t* createSymbolTable();
+SymbolTable_t* create_symbol_table();
 
-void add_symbol(SymbolTable_t *table, char *label, int address);
+void add_symbol(SymbolTable_t *table, const char *label, int address);
 
 Symbol_t *lookup_symbol(SymbolTable_t *table, char *label);
 
+#endif
