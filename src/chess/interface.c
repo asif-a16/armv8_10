@@ -2,7 +2,6 @@
 #include "board.c"
 #include <stdbool.h>
 
-
 typedef struct {
     int strtPos;
     int endPos;
@@ -18,15 +17,19 @@ char* getPlayerMove() {
     return move;
 }
 
+void switchPlayer(int *currentPlayer) {
+    *currentPlayer = !(*currentPlayer);
+}
+
 int calculatePos(int rank, char file) {
     return (rank - 1) * 8 + file - 'a';
 }
 
-bool fileInBoard(char file) {
+bool isFileInBoard(char file) {
     return file >= 'a' && file <= 'h';
 }
 
-bool rankInBoard(int rank) {
+bool isRankInBoard(int rank) {
     return rank >= 1 && rank <= 8;
 }
 
@@ -45,8 +48,8 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
         startRank = move[1] - '0';
         endRank = move[4] - '0';
 
-        if (!fileInBoard(startFile) || !fileInBoard(endFile)
-        || !rankInBoard(startRank) || !rankInBoard(endRank)) {
+        if (!isFileInBoard(startFile) || !isFileInBoard(endFile)
+         || !isRankInBoard(startRank) || !isRankInBoard(endRank)) {
             continue;
         }
         
@@ -55,10 +58,15 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
         moveResult.endPos = calculatePos(endRank, endFile);
 
         pieceToMove = board[moveResult.strtPos];
+
+        if (pieceToMove & 0b10000) { // piece to move is empty
+            continue;
+        }
+
         bool isBlack = (pieceToMove & 0b1000) != 0;
         bool isSameColour = isBlack == *currentPlayer;
 
-        if (isSameColour && pieceToMove != x) {
+        if (isSameColour) {
             moveResult.pieceToMove = pieceToMove;
             moveResult.startFile = startFile;
             moveResult.endFile = endFile;
@@ -66,7 +74,7 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
             moveResult.endRank = endRank;
             break;
         } else {
-            printf("Invalid move\n");
+            printf("Must select your own piece\n\n");
         }
     }
     return moveResult;
