@@ -1,5 +1,4 @@
-#include "../arrays.h"
-#include "../board.h"
+#include "pawn_moves.h"
 #include <stdbool.h>
 
 FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
@@ -42,7 +41,7 @@ FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
     return validmoves;
 }
 
-FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev){ //Return a list of possible moves for that singular pawn
+FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validmoves;
     initFixedArray(&validmoves);
 
