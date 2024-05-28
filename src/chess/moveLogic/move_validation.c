@@ -74,18 +74,18 @@ bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direc
     };
     if (!isInArray(directionPositions,endpos)) { return false; }
     switch (direction){
-        case NE:
-        case E:
-        case SE:
+        case NorthEast:
+        case East:
+        case SouthEast:
         {
             if (startpos % 8 == 7) { return false; }
             for (int i = 0; i < 7; i++){
                 if (directionPositions[i] % 8 == 0) { directionPositions[i] = -1; break; }
             }
         }
-        case NW:
-        case W:
-        case SW:
+        case NorthWest:
+        case West:
+        case SouthWest:
         {
             if (startpos % 8 == 0) { return false; }
             for (int i = 0; i < 7; i++){
