@@ -29,6 +29,13 @@ void initFixedArrayLarge(FixedArrayLarge *fa) {
     fa->size = 0;
 }
 
+void initFixedArrayMassive(FixedArrayMassive *fam) {
+    for (int i = 0; i < FULL_BOARD_SIZE; i++) {
+        fam->array[i].size = 0;
+    }
+    fam->size = 0;
+}
+
 void addElement(FixedArray *fa, int element) {
     if (fa->size < MAX_SIZE) {
         fa->array[fa->size] = element;

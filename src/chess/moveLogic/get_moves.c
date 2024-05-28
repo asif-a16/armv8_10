@@ -65,6 +65,37 @@ FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
     return allMovesPossible;
 }
 
+void copyFixedArray(FixedArray *dest, FixedArray *src) {
+    if (src->size <= MAX_SIZE) {
+        memcpy(dest->array, src->array, src->size * sizeof(int));
+        dest->size = src->size;
+    }
+}
+
+FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev) {
+    FixedArrayMassive allMoves = { .size = 0 };
+
+    for (int i = 0; i < FULL_BOARD_SIZE; i++) {
+        int currentPiece = board[i];
+        bool isEmpty = currentPiece & 0b10000;
+        if (isEmpty) {
+            continue;
+        }
+        
+        bool isBlack = (currentPiece & 0b1000) != 0;
+        bool isSameColour = isBlack == *currentPlayer;
+        
+        if (isSameColour) {
+            FixedArray movesPossibleForCurrentPiece =
+             getMoves(board, currentPiece, i, prev);
+
+             copyFixedArray(&allMoves.array, &movesPossibleForCurrentPiece);
+        }
+        
+    }
+    return allMoves;
+}
+
 FixedArrayLarge allMoves(piece_t *board, int *currentPlayer, int prev) {
     FixedArrayLarge allM;
     initFixedArrayLarge(&allM);
