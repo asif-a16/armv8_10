@@ -11,8 +11,8 @@ all: assemble emulate chess
 
 assemble: assembler/tokenizer.o assembler/symbol_table.o assembler/parser.o assembler/assembler.o assemble.o
 emulate: emulator/utils.o emulator/branch.o emulator/imm_arithmetic.o emulator/reg_arithmetic.o emulator/sdt.o emulator/execute.o emulate.o
-chess: chess/interface.o chess/arrays.o chess/board.o chess/piece_t.o chess/moveLogic/move_validation.o chess/moveLogic/get_moves.o chess/moveLogic/check.o chess/moveLogic/bishop_moves.o chess/moveLogic/pawn_moves.o chess/moveLogic/rook_moves.o chess/moveLogic/queen_moves.o chess/moveLogic/knight_moves.o chess/moveLogic/king_moves.o
-	$(CC) $^ $(LDFLAGS) -o $chessEXE
+chess: chess/interface.o chess/arrays.o chess/board.o chess/piece_t.o chess/moveLogic/get_moves.o chess/moveLogic/move_validation.o chess/moveLogic/check.o chess/moveLogic/bishop_moves.o chess/moveLogic/pawn_moves.o chess/moveLogic/rook_moves.o chess/moveLogic/queen_moves.o chess/moveLogic/knight_moves.o chess/moveLogic/king_moves.o
+	$(CC) $^ $(LDFLAGS) -o $cchessEXE
 
 chess/interface.o: chess/interface.c chess/board.h chess/moveLogic/get_moves.h
 	$(CC) $(CFLAGS) -c $< -o $@

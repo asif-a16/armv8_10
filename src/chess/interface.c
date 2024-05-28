@@ -6,7 +6,7 @@
 char* getPlayerMove() {
     static char move[6];
     printf("Enter your move: ");
-    scanf("%5c", move);
+    scanf("%5s", move);
 
     int c;
     while ((c = getchar()) != '\n' && c != EOF) { }
@@ -44,10 +44,10 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
         startRank = move[1] - '0';
         endRank = move[4] - '0';
 
-        // printf("start file: %c\n",startFile);
-        // printf("end file  : %c\n",endFile);
-        // printf("start rank: %c\n",startRank);
-        // printf("end rank  : %c\n",endRank);
+         printf("start file: %c\n",startFile);
+         printf("end file  : %c\n",endFile);
+         printf("start rank: %d\n",startRank);
+         printf("end rank  : %d\n",endRank);
 
         if (!(isFileInBoard(startFile) && isFileInBoard(endFile)
          && isRankInBoard(startRank) && isRankInBoard(endRank))) {
@@ -75,13 +75,12 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
             moveResult.endFile = endFile;
             moveResult.startRank = startRank;
             moveResult.endRank = endRank;
-            break;
+            return moveResult;
         } else {
             printf("Must select your own piece\n\n");
             continue;//optional, but resistant to future changes
         }
     }
-    return moveResult;
 }
 
 void movePiece(piece_t *board, Move move) {
@@ -101,22 +100,18 @@ int main(void) {
     printf("\n");
 
     while (!isCheckmated) {
-
         Move pMove = getValidMove(board, currentPlayerPtr);
+
         int previousMove[] = { -1 };
+        bool isMoveValid = validMove(board, pMove.pieceToMove, pMove.endPos);
 
-       if (validMove(board, pMove.pieceToMove, pMove.endPos)) {
-           FixedArray possibleMoves =
-           getMoves(
-               board,
-               pMove.pieceToMove,
-               pMove.strtPos,
-               previousMove[0]
-           );
+       if (isMoveValid) {
+           printf("%d LEEEEEEEEE", pMove.endPos);
+           FixedArray possibleMoves = getMoves(board, pMove.pieceToMove, pMove.strtPos, -1);
 
-           printArray(&possibleMoves);
+           printArray(&possibleMoves); // testing
 
-           if (isInArray(&possibleMoves, pMove.endPos)) {
+           if (isInArray(&possibleMoves, pMove.endPos)) { // this is only for test purposes to see board updating, remove or change later
             movePiece(board, pMove);
             printBoard(board);
            }

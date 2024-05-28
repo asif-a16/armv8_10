@@ -25,12 +25,8 @@ int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the
 }
 
 int pawnPush(const piece_t *board, piece_t pawn, int pos) {
-    if (pos >= 0 && pos < 64) {
-        if(board[pos] & 0b10000){
-            return 1;
-        } else {
-            return 0;
-        }
+    if(board[pos] & 0b10000){
+        return 1;
     } else {
         return 0;
     }
