@@ -2,9 +2,9 @@
 #include "bishop_moves.h"
 #include "pawn_moves.h"
 #include "rook_moves.h"
-#include "queen_moves.c"
-#include "knight_moves.c"
-#include "king_moves.c"
+#include "queen_moves.h"
+#include "knight_moves.h"
+#include "king_moves.h"
 
 FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
     switch (piece) {

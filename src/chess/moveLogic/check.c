@@ -1,6 +1,5 @@
-#include "../arrays.h"
-#include "../board.h"
-#include "get_moves.c"
+#include "check.h"
+#include "get_moves.h"
 #include <stdbool.h>
 
 bool isInCheck(piece_t *board, int *currentPlayer, int prev) {
