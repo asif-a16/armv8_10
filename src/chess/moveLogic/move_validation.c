@@ -112,12 +112,12 @@ bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direc
     i = 0;
     while (!found && i < 7) {
         if (directionPositions[i] == -1) { return false; }
-        if (!(board[directionPositions[i]]&0b10000)){
-            if (endpos == directionPositions[i]) {
+        if (endpos == directionPositions[i]){
+            if (!(board[directionPositions[i]]&0b10000)) {
                 if (turn == 0) {if (board[directionPositions[i]]&0b1000) {found = true;}}
                 else {if (!(board[directionPositions[i]]&0b11000)) {found = true;}}
-            }
-        }
+            } else { found = true; }
+        } else { if (!board[directionPositions[i]]&0b10000) {return false;}}
         i++;
     }
     return found;

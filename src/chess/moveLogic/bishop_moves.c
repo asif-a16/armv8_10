@@ -1,6 +1,6 @@
 #include "bishop_moves.h"
-#include <stdbool.h>
 #include "move_validation.h"
+#include <stdlib.h>
 
 FixedArray bmove(piece_t *board, int startpos, int turn) {
     FixedArray validmoves;
