@@ -31,7 +31,7 @@ void initFixedArrayLarge(FixedArrayLarge *fa) {
 
 void initFixedArrayMassive(FixedArrayMassive *fam) {
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
-        fam->array[i].size = 0;
+        initFixedArray(&(fam->array[i]));
     }
     fam->size = 0;
 }
@@ -62,6 +62,7 @@ FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
     for (int i = 0; i < fa2->size; i++) {
         addElement(&mergedArray, fa2->array[i]);
     }
+    mergedArray.size = fa1->size + fa2->size;
     return mergedArray; // will return actual structure
 }
 

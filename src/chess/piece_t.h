@@ -2,19 +2,19 @@
 #define ARMV8_10_PIECE_T_H
 
 typedef enum {
-    x = 16,
-    P = 0,
-    Q = 1,
-    N = 2,
-    R = 3,
-    B = 4,
-    K = 5,
+    P,
+    Q,
+    N,
+    R,
+    B,
+    K,
     p = 8,
-    q = 9,
-    n = 10,
-    r = 11,
-    b = 12,
-    k = 13
+    q,
+    n,
+    r,
+    b,
+    k,
+    x = 16
 } piece_t;
 
 char getPieceChar(piece_t piece);
