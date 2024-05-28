@@ -1,5 +1,5 @@
-#include "../arrays.h"
-#include "../board.h"
+#include "knight_moves.h"
+#include "move_validation.h"
 
 FixedArray nmove(piece_t *board, piece_t knight, int pos) {
     FixedArray validmoves;
