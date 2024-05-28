@@ -10,32 +10,34 @@
 FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
     FixedArray fa = { .size = 0 };
     switch (piece) {
-        case P:
-        case p:
-            return pmove(board, piece, pos, prevMove, piece==P);
+    case P:
+        return wpmove(board, piece, pos, prevMove);
 
-        case Q:
-        case q:
-            return qmove(board, piece, pos);
+    case p:
+        return bpmove(board, piece, pos, prevMove);
 
-        case N:
-        case n:
-            return nmove(board, piece, pos);
+    case Q:
+    case q:
+        return qmove(board, piece, pos);
 
-        case R:
-        case r:
-            return rmove(board, piece, pos);
+    case N:
+    case n:
+        return nmove(board, piece, pos);
 
-        case B:
-        case b:
-            return bmove(board, piece, pos);
+    case R:
+    case r:
+        return rmove(board, piece, pos);
 
-        case K:
-        case k:
-            return kmove(board, piece, pos);
-        
-        default:
-            return fa;
+    case B:
+    case b:
+        return bmove(board, piece, pos);
+
+    case K:
+    case k:
+        return kmove(board, piece, pos);
+
+    default:
+        return fa;
     }
 }
 
