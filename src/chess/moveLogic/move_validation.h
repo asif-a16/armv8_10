@@ -4,7 +4,7 @@
 #include <stdbool.h>
 
 int validMove(const piece_t *board, piece_t piece, int endPos);
-bool isPawnBlocked(const piece_t *board, int pos);
+bool isPawnNotBlocked(const piece_t *board, int pos);
 int pawnTake(const piece_t *board, piece_t pawn, int pos);
 int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
 int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev);

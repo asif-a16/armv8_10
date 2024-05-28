@@ -21,7 +21,7 @@ int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the
     }
 }
 
-bool isPawnBlocked(const piece_t *board, int pos) {
+bool isPawnNotBlocked(const piece_t *board, int pos) {
     return board[pos] & 0b10000;
 }
 

@@ -15,19 +15,18 @@ FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
     if (pawnHasNotBeenMoved) {
         addElement(&possiblePushes, pos+16);
         bool isBlocked = false;
-        int i = 0;
-        while (i < 2 && !isBlocked){
-            if(isPawnBlocked(board,possiblePushes.array[i])) {
-                addElement(&validmoves, possiblePushes.array[i]);
-                i++;
+        int squareAheadOfPawn = 0;
+        while (squareAheadOfPawn < 2 && !isBlocked){
+            if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
+                addElement(&validmoves, possiblePushes.array[squareAheadOfPawn]);
+                squareAheadOfPawn++;
             } else {
                 isBlocked = true;
-                i++;
             }
         }
     }
     for (int i = 0; i < possiblePushes.size; i++){
-        if(isPawnBlocked(board,possiblePushes.array[i])) {
+        if(isPawnNotBlocked(board, possiblePushes.array[i])) {
             addElement(&validmoves,possiblePushes.array[i]);
         }
     }
@@ -58,7 +57,7 @@ FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
         bool isBlocked = false;
         int i = 0;
         while (i < 2 && !isBlocked){
-            if(isPawnBlocked(board,pawn,possiblePushes.array[i])) {
+            if(isPawnNotBlocked(board, pawn, possiblePushes.array[i])) {
                 addElement(&validmoves,possiblePushes.array[i]);
             } else {
                 isBlocked = true;
@@ -66,7 +65,7 @@ FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
         }
     }
     for (int i = 0; i < sizeof(possiblePushes)/sizeof(int); i++){
-        if(isPawnBlocked(board,pawn,possiblePushes.array[i])) {
+        if(isPawnNotBlocked(board, pawn, possiblePushes.array[i])) {
             addElement(&validmoves,possiblePushes.array[i]);
         }
     }
