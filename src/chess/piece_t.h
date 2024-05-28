@@ -8,7 +8,7 @@ typedef enum {
     R,
     B,
     K,
-    p,
+    p = 8,
     q,
     n,
     r,
