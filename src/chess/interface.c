@@ -1,7 +1,7 @@
 #include "board.c"
 #include <stdbool.h>
 #include "moveLogic/move_validation.c"
-#include "moveLogic/get_moves.c"
+#include "moveLogic/get_moves.h"
 
 //typedef struct {
 //    int strtPos;

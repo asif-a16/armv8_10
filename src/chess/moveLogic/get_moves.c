@@ -1,7 +1,7 @@
-#include "../arrays.h"
-#include "../board.h"
+#include "get_moves.h"
 #include "bishop_moves.h"
 #include "pawn_moves.h"
+#include "rook_moves.h"
 #include "queen_moves.c"
 #include "knight_moves.c"
 #include "king_moves.c"
@@ -65,7 +65,7 @@ FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
     return allMovesPossible;
 }
 
-FixedArrayLarge allMoves(piece_t *board, int *currentPlayer, int prev){
+FixedArrayLarge allMoves(piece_t *board, int *currentPlayer, int prev) {
     FixedArrayLarge allM;
     initFixedArrayLarge(&allM);
 }
