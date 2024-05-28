@@ -1,5 +1,5 @@
-#include "piece_t.c"
-#include "board.c"
+#include "piece_t.h"
+#include "board.h"
 #include <stdbool.h>
 
 typedef struct {
