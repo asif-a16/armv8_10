@@ -7,14 +7,14 @@ repeat:
 
 str w1, [x2, #28]
 
-movz x30, 0xFFFF, lsl, #256
+movz x30, #0x40, lsl, #0x10
 delay_loop_one:
 subs x30, x30, #1
 b.ne delay_loop_one
 
 str w1, [x2, #40]
 
-movz x30, 0xFFFF, lsl, #256
+movz x30, #0x40, lsl, #0x10
 delay_loop_two:
 subs x30, x30, #1
 b.ne delay_loop_two
