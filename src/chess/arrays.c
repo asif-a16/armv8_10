@@ -46,7 +46,8 @@ void addElement(FixedArray *fa, int element) {
 void printArray(FixedArray *fa) {
     printf("Array: ");
     for (int i = 0; i < fa->size; i++) {
-        printf("%d ", fa->array[i]);
+        printf("%c", (fa->array[i]%8) + 'a');
+        printf("%d ", fa->array[i]/8 + 1);
     }
     printf("\n");
 }
@@ -115,4 +116,17 @@ void intersect(int *arr1, int size1, int *arr2, int size2, int *result, int *ret
     for (i = 0; i < *returnSize; i++) {
         result[i] = temp[i];
     }
+}
+
+FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2) {
+    FixedArray result;
+    initFixedArray(&result);
+
+    for (int i = 0; i < fa1->size; i++) {
+        if (!isInArray(fa2, fa1->array[i])) {
+            addElement(&result, fa1->array[i]);
+        }
+    }
+
+    return result;
 }

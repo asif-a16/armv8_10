@@ -1,19 +1,22 @@
 #include "move_validation.h"
 #include <stdbool.h>
+#define blackMask 0b1000
+#include "move_validation.h"
+
 
 int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
-    if (piece & 0b1000) { //Checks if the piece is black
-        if (board[endPos] & 0b10000){
-            return 1;
-        } else if (board[endPos] & 0b1000){
+    if (board[endPos] == x) {
+        return 1;
+    }
+
+    if (piece & blackMask) { //Checks if the piece is black
+        if (board[endPos] & blackMask){
             return 0;
         } else {
             return 2;
         }
     } else {
-        if (board[endPos] & 0b10000) {
-            return 1;
-        } else if (board[endPos] & 0b1000){
+        if (board[endPos] & blackMask){
             return 2;
         } else {
             return 0;
@@ -27,27 +30,24 @@ bool isPawnNotBlocked(const piece_t *board, int pos) {
 
 int pawnTake(const piece_t *board, piece_t pawn, int pos) {
     if (pos >= 0 && pos < 64) {
-        if (pawn & 0b1000) { //Checks if the piece is black
+        if (pawn & blackMask) { //Checks if the piece is black
             return !((board[pos]) & 0b11000);
         } else {
-            return ((board[pos]) & 0b1000);
+            return ((board[pos]) & blackMask);
         }
-    } else {
-        return 0;
     }
+    return 0;
 }
 
 int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the last double pawn push position
     if (pos >= 40 && pos < 48) {
         return (pos - 8 == prev);
-    } else {
-        return 0;
     }
+    return 0;
 }
 
 int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the last double pawn push position
-    int isInFourthRank = pos >= 16 && pos < 24;
-    if (isInFourthRank) {
+    if (pos >= 16 && pos < 24) {
         return (pos + 8 == prev);
     } else {
         return 0;
@@ -60,4 +60,86 @@ void removePiece(piece_t *board, int pos) {
 
 void addPiece(piece_t *board, int piece, int pos) {
     board[pos] = piece;
+}
+
+bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direction, int turn){
+    int directionPositions[] = {
+        startpos+direction,
+        startpos+(2*direction),
+        startpos+(3*direction),
+        startpos+(4*direction),
+        startpos+(5*direction),
+        startpos+(6*direction),
+        startpos+(7*direction)
+    };
+    bool found = false;
+    for (int i = 0; i < 7; i++) {
+        if (directionPositions[i]==endpos) {
+            found = true;
+        }
+    }
+    if (!found) { return found; }
+    switch (direction){
+        case North:
+            if (startpos >= 56 && startpos < 64) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] > 63) { directionPositions[i] = -1; break; }
+            } break;
+        case NorthEast:
+            if ((startpos >= 56 && startpos < 64) || (startpos % 8 == 7)) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] > 63 || directionPositions[i] % 8 == 0) { directionPositions[i] = -1; break; }
+            } break;
+        case East:
+            if (startpos % 8 == 7) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 0) { directionPositions[i] = -1; break; }
+            } break;
+        case SouthEast:
+            if (startpos % 8 == 7 || (startpos >= 0 && startpos < 8)) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 0 || directionPositions[i] < 0) { directionPositions[i] = -1; break; }
+            } break;
+        case South:
+            if (startpos >= 0 && startpos < 8) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] < 0) { directionPositions[i] = -1; break; }
+            } break;
+        case SouthWest:
+            if (startpos % 8 == 0 || (startpos >= 0 && startpos < 8)) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 7 || directionPositions[i] < 0) { directionPositions[i] = -1; break; }
+            } break;
+        case West:
+            if (startpos % 8 == 0) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 7) { directionPositions[i] = -1; break; }
+            } break;
+        case NorthWest:
+            if (startpos % 8 == 0 || (startpos >= 56 && startpos < 64)) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 7 || directionPositions[i] > 63) { directionPositions[i] = -1; break; }
+            } break;
+        default: break;
+    }
+    bool valid = true;
+    int i = 0;
+    while (valid && i < 7){
+        if (directionPositions[i] == -1) { valid = false; break;}
+        if (directionPositions[i] > 63 || directionPositions[i] < 0) { directionPositions[i] = -1; break; }
+        i++;
+    }
+    found = false;
+    i = 0;
+    while (!found && i < 7) {
+        if (directionPositions[i] == -1) { return false; }
+        if (endpos == directionPositions[i]){
+            if (!(board[directionPositions[i]]&0b10000)) {
+                if (turn == 0) {if (board[directionPositions[i]]&0b1000) {found = true;}}
+                else {if (!(board[directionPositions[i]]&0b11000)) {found = true;}}
+            } else { found = true; }
+        } else {if (!(board[directionPositions[i]]&0b10000)) { return false; }}
+        i++;
+    }
+    return found;
 }

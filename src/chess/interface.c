@@ -44,10 +44,10 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
         startRank = move[1] - '0';
         endRank = move[4] - '0';
 
-         printf("start file: %c\n",startFile);
-         printf("end file  : %c\n",endFile);
-         printf("start rank: %d\n",startRank);
-         printf("end rank  : %d\n",endRank);
+        //  printf("start file: %c\n",startFile);
+        //  printf("end file  : %c\n",endFile);
+        //  printf("start rank: %d\n",startRank);
+        //  printf("end rank  : %d\n",endRank);
 
         if (!(isFileInBoard(startFile) && isFileInBoard(endFile)
          && isRankInBoard(startRank) && isRankInBoard(endRank))) {
@@ -75,11 +75,9 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
             moveResult.endFile = endFile;
             moveResult.startRank = startRank;
             moveResult.endRank = endRank;
-            return moveResult;
-        } else {
-            printf("Must select your own piece\n\n");
-            continue;//optional, but resistant to future changes
+            return moveResult;//problemmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
         }
+        printf("Must select your own piece\n\n");
     }
 }
 
@@ -90,33 +88,40 @@ void movePiece(piece_t *board, Move move) {
 
 int main(void) {
     int currentPlayer = WHITE;
+    int previousMove = -1;
+    int *prevMovPtr = &previousMove;
     int *currentPlayerPtr = &currentPlayer;
     int isCheckmated = false;
     bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved = false;
     // ^^^ Make sure to update these iff the player moves the according piece. If anything moves to/from a1, wARookHasMoved will be true, etc. for all starting squares of those pieces
 
-    piece_t board[] = startPos;
+    piece_t board[] = newBoard;
     printBoard(board);
     printf("\n");
 
     while (!isCheckmated) {
         Move pMove = getValidMove(board, currentPlayerPtr);
 
-        int previousMove[] = { -1 };
+
         bool isMoveValid = validMove(board, pMove.pieceToMove, pMove.endPos);
 
        if (isMoveValid) {
-           printf("%d LEEEEEEEEE", pMove.endPos);
-           FixedArray possibleMoves = getMoves(board, pMove.pieceToMove, pMove.strtPos, -1);
+           FixedArray possibleMoves = getMoves(board, pMove.pieceToMove, pMove.strtPos, *prevMovPtr);
 
+           printf("Possible Moves ");
            printArray(&possibleMoves); // testing
 
            if (isInArray(&possibleMoves, pMove.endPos)) { // this is only for test purposes to see board updating, remove or change later
-            movePiece(board, pMove);
-            printBoard(board);
+               movePiece(board, pMove);
+               bool pieceMovedIsPawn = pMove.pieceToMove == P || pMove.pieceToMove == p;
+               if (pieceMovedIsPawn) {
+                   *prevMovPtr = pMove.endPos;
+               }
+               printBoard(board);
+               switchPlayer(currentPlayerPtr);
            }
            continue;
-       }
+       } else continue;
 
         printf("piece to move is %c\n", getPieceChar(pMove.pieceToMove));
         printf("going from: %c%d\n", pMove.startFile, pMove.startRank);

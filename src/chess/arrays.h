@@ -20,6 +20,7 @@ typedef struct {
     int size;
 } FixedArrayMassive;
 
+
 void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
 void initFixedArrayMassive(FixedArrayMassive *fam);
@@ -30,5 +31,6 @@ FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2);
 void printArray(FixedArray *fa);
 bool isInArray(FixedArray *fa, int value);
 bool isInLargeArray(FixedArrayLarge *fa, int value);
+FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2);
 
 #endif

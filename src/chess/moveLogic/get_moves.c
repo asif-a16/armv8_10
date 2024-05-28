@@ -18,7 +18,7 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
 
     case Q:
     case q:
-        return qmove(board, piece, pos);
+        return qmove(board, pos, piece&0b1000);
 
     case N:
     case n:
@@ -26,16 +26,16 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
 
     case R:
     case r:
-        return rmove(board, piece, pos);
+        return rmove(board, pos, piece&0b1000);
 
     case B:
     case b:
-        return bmove(board, piece, pos);
+        return bmove(board, pos, piece&0b1000);
 
     case K:
     case k:
-        return kmove(board, piece, pos);
-    
+        return kmove(board, pos, piece&0b1000);
+
     default:
         return fa;
     }
