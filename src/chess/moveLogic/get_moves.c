@@ -5,8 +5,10 @@
 #include "queen_moves.h"
 #include "knight_moves.h"
 #include "king_moves.h"
+#include <string.h>
 
 FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
+    FixedArray fa = { .size = 0 };
     switch (piece) {
     case P:
         return wpmove(board, piece, pos, prevMove);
@@ -35,12 +37,11 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
         return kmove(board, piece, pos);
     
     default:
-        FixedArray fa = { .size = 0 };
         return fa;
     }
 }
 
-FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
+FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int prev) {
     FixedArrayLarge allMovesPossible;
     initFixedArrayLarge(&allMovesPossible);
 
@@ -89,14 +90,9 @@ FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev) 
             FixedArray movesPossibleForCurrentPiece =
              getMoves(board, currentPiece, i, prev);
 
-             copyFixedArray(&allMoves.array, &movesPossibleForCurrentPiece);
+             copyFixedArray(&allMoves.array[i], &movesPossibleForCurrentPiece);
         }
         
     }
     return allMoves;
-}
-
-FixedArrayLarge allMoves(piece_t *board, int *currentPlayer, int prev) {
-    FixedArrayLarge allM;
-    initFixedArrayLarge(&allM);
 }

@@ -1,5 +1,6 @@
 #include "rook_moves.h"
 #include <stdbool.h>
+#include "move_validation.h"
 
 FixedArray rmove(piece_t *board, piece_t rook, int pos) {
     FixedArray validmoves;

@@ -1,5 +1,6 @@
 #include "pawn_moves.h"
 #include <stdbool.h>
+#include "move_validation.h"
 
 FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validmoves;
