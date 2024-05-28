@@ -1,14 +1,9 @@
-#include "piece_t.c"
-#include "board.c"
+#include "interface.h"
+#include "piece_t.h"
+#include "board.h"
 #include <stdbool.h>
 
-typedef struct {
-    int strtPos;
-    int endPos;
-    piece_t pieceToMove;
-    char startFile, endFile;
-    int startRank, endRank;
-} Move;
+
 
 char* getPlayerMove() {
     static char move[6];
