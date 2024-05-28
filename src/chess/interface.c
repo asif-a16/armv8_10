@@ -3,8 +3,6 @@
 #include "board.h"
 #include <stdbool.h>
 
-
-
 char* getPlayerMove() {
     static char move[6];
     printf("Enter your move: ");
@@ -92,10 +90,10 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
 //}
 
 int main(void) {
-    int currentPlayer = 0;
+    int currentPlayer = WHITE;
     int *currentPlayerPtr = &currentPlayer;
     int isCheckmated = false;
-    int wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved = false;
+    bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved = false;
     // ^^^ Make sure to update these iff the player moves the according piece. If anything moves to/from a1, wARookHasMoved will be true, etc. for all starting squares of those pieces
 
     piece_t board[] = startPos;
