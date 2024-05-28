@@ -14,6 +14,9 @@ char* getPlayerMove() {
     static char move[6];
     printf("Enter your move: ");
     scanf("%5s", move);
+
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) { }
     return move;
 }
 
@@ -81,7 +84,8 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
 }
 
 int main(void) {
-    int currentPlayer = WHITE;
+    int currentPlayer = 0;
+    int *currentPlayerPtr = &currentPlayer;
     int isCheckmated = false;
     int wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved = false;
     // ^^^ Make sure to update these iff the player moves the according piece. If anything moves to/from a1, wARookHasMoved will be true, etc. for all starting squares of those pieces
@@ -92,9 +96,7 @@ int main(void) {
 
     while (!isCheckmated) {
 
-        Move pMove = getValidMove(board, &currentPlayer);
-
-
+        Move pMove = getValidMove(board, currentPlayerPtr);
         int endPos = pMove.endPos;
         int previousMove[] = { -1 };
 
