@@ -61,3 +61,55 @@ void removePiece(piece_t *board, int pos) {
 void addPiece(piece_t *board, int piece, int pos) {
     board[pos] = piece;
 }
+
+bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direction, int turn){
+    int directionPositions[] = {
+        startpos+direction,
+        startpos+(2*direction),
+        startpos+(3*direction),
+        startpos+(4*direction),
+        startpos+(5*direction),
+        startpos+(6*direction),
+        startpos+(7*direction)
+    };
+    if (!isInArray(directionPositions,endpos)) { return false; }
+    switch (direction){
+        case NE:
+        case E:
+        case SE:
+        {
+            if (startpos % 8 == 7) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 0) { directionPositions[i] = -1; break; }
+            }
+        }
+        case NW:
+        case W:
+        case SW:
+        {
+            if (startpos % 8 == 0) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 7) { directionPositions[i] = -1; break; }
+            }
+        }
+        default: break;
+    }
+    bool valid = true;
+    int i = 0;
+    while (valid && i < 7){
+        if (directionPositions[i] = -1) { valid = false; break;}
+        if (directionPositions[i] > 63 || directionPositions[i] < 0) { directionPositions[i] = -1; break; }
+        i++;
+    }
+    bool found = false;
+    i = 0;
+    while (!found && i < 7) {
+        if (directionPositions[i] == -1) { return false; }
+        if (!board[directionPositions[i]]&1<<4){
+            if(turn == 0) {if (board[directionPositions[i]]&1<<3) { found = true; }}
+            else { if (!board[directionPositions[i]]&3<<3) { found = true; }}
+        }
+        i++;
+    }
+    return found;
+}
