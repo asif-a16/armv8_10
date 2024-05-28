@@ -12,14 +12,14 @@ void removePiece(piece_t *board, int pos);
 void addPiece(piece_t *board, int piece, int pos);
 
 typedef enum {
-    N  = 8,
-    NE = 9,
-    E  = 1,
-    SE = -7,
-    S  = -8,
-    SW = -9,
-    W  = -1,
-    NW = 7
+    North     = 8,
+    NorthEast = 9,
+    East      = 1,
+    SouthEast = -7,
+    South     = -8,
+    SouthWest = -9,
+    West      = -1,
+    NorthWest = 7
 } dir_t;
 
 #endif //ARMV8_10_MOVE_VALIDATION_H
