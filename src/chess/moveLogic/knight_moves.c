@@ -9,7 +9,9 @@ FixedArray nmove(piece_t *board, piece_t knight, int pos) {
 
     for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
         if(validMove(board,knight,possiblemoves[i])) {
-            addElement(&validmoves,possiblemoves[i]);
+            if(((possiblemoves[i]%8) == ((pos%8)+1)) || ((possiblemoves[i]%8) == ((pos%8)+2)) || ((possiblemoves[i]%8) == ((pos%8)-1)) || ((possiblemoves[i]%8) == ((pos%8)-2))) {
+                addElement(&validmoves, possiblemoves[i]);
+            }
         }
     }
     return validmoves;
