@@ -1,7 +1,7 @@
 #include "../arrays.h"
 #include "../board.h"
 #include "bishop_moves.h"
-#include "pawn_moves.c"
+#include "pawn_moves.h"
 #include "queen_moves.c"
 #include "knight_moves.c"
 #include "king_moves.c"
