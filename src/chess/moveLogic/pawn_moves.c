@@ -14,20 +14,15 @@ FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
     bool pawnHasNotBeenMoved = pos >= 8 && pos < 16;
     if (pawnHasNotBeenMoved) {
         addElement(&possiblePushes, pos+16);
-        bool isBlocked = false;
-        int squareAheadOfPawn = 0;
-        while (squareAheadOfPawn < 2 && !isBlocked){
-            if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
-                addElement(&validmoves, possiblePushes.array[squareAheadOfPawn]);
-                squareAheadOfPawn++;
-            } else {
-                isBlocked = true;
-            }
-        }
     }
-    for (int i = 0; i < possiblePushes.size; i++){
-        if(isPawnNotBlocked(board, possiblePushes.array[i])) {
-            addElement(&validmoves,possiblePushes.array[i]);
+    bool isBlocked = false;
+    int squareAheadOfPawn = 0;
+    while (squareAheadOfPawn < possiblePushes.size && !isBlocked){
+        if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
+            addElement(&validmoves, possiblePushes.array[squareAheadOfPawn]);
+            squareAheadOfPawn++;
+        } else {
+            isBlocked = true;
         }
     }
     for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
@@ -54,25 +49,19 @@ FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
     int pawnHasNotBeenMoved = pos >= 48 && pos < 56;
     if (pawnHasNotBeenMoved){
         addElement(&possiblePushes,pos-16);
-        bool isBlocked = false;
-        int squareAheadOfPawn = 0;
-        while (squareAheadOfPawn < 2 && !isBlocked){
-            if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
-                addElement(&validmoves,possiblePushes.array[squareAheadOfPawn]);
-                squareAheadOfPawn++;
-            } else {
-                isBlocked = true;
-            }
-        }
     }
-     //safe
+    //  safe
     //  printf("size of the array: %d\n",possiblePushes.size);
     //  printf("real: %ld\n",sizeof(possiblePushes)/sizeof(int)-sizeof(int));
-    for (int i = 0; i < possiblePushes.size; i++){
-        if(isPawnNotBlocked(board, possiblePushes.array[i])) {
-            addElement(&validmoves,possiblePushes.array[i]);
+    bool isBlocked = false;
+    int squareAheadOfPawn = 0;
+    while (squareAheadOfPawn < possiblePushes.size && !isBlocked){
+        if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
+            addElement(&validmoves, possiblePushes.array[squareAheadOfPawn]);
+            squareAheadOfPawn++;
+        } else {
+            isBlocked = true;
         }
-        
     }
     //unsafe
     for (int i = 0; i < possiblePushes.size; i++){

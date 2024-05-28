@@ -81,22 +81,60 @@ bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direc
     }
     if (!found) { return found; }
     switch (direction){
+        case North:
+        {
+            if (startpos >= 56 && startpos < 64) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] > 63) { directionPositions[i] = -1; break; }
+            }
+        }
         case NorthEast:
+        {
+            if ((startpos >= 56 && startpos < 64) || (startpos % 8 == 7)) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] > 63 || directionPositions[i] % 8 == 0) { directionPositions[i] = -1; break; }
+            }
+        }
         case East:
-        case SouthEast:
         {
             if (startpos % 8 == 7) { return false; }
             for (int i = 0; i < 7; i++){
                 if (directionPositions[i] % 8 == 0) { directionPositions[i] = -1; break; }
             }
         }
-        case NorthWest:
-        case West:
+        case SouthEast:
+        {
+            if (startpos % 8 == 7 || (startpos >= 0 && startpos < 8)) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 0 || directionPositions[i] < 0) { directionPositions[i] = -1; break; }
+            }
+        }
+        case South:
+        {
+            if (startpos >= 0 && startpos < 8) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] < 0) { directionPositions[i] = -1; break; }
+            }
+        }
         case SouthWest:
+        {
+            if (startpos % 8 == 0 || (startpos >= 0 && startpos < 8)) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 7 || directionPositions[i] < 0) { directionPositions[i] = -1; break; }
+            }
+        }
+        case West:
         {
             if (startpos % 8 == 0) { return false; }
             for (int i = 0; i < 7; i++){
                 if (directionPositions[i] % 8 == 7) { directionPositions[i] = -1; break; }
+            }
+        }
+        case NorthWest:
+        {
+            if (startpos % 8 == 0 || (startpos >= 56 && startpos < 64)) { return false; }
+            for (int i = 0; i < 7; i++){
+                if (directionPositions[i] % 8 == 7 || directionPositions[i] > 63) { directionPositions[i] = -1; break; }
             }
         }
         default: break;
@@ -117,7 +155,7 @@ bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direc
                 if (turn == 0) {if (board[directionPositions[i]]&0b1000) {found = true;}}
                 else {if (!(board[directionPositions[i]]&0b11000)) {found = true;}}
             } else { found = true; }
-        } else { if (!board[directionPositions[i]]&0b10000) {return false;}}
+        } else {if (!(board[directionPositions[i]]&0b10000)) { return false; }}
         i++;
     }
     return found;
