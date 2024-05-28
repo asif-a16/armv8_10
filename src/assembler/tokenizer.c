@@ -5,17 +5,18 @@
 #include <string.h>
 
 void preprocess(char *str) {
-    int len = strlen(str);
-    for (int i = 0; i < len; i++) {
-        if (str[i] == '!') {
-            memmove(&str[i + 1], &str[i], (len++) - i); 
-            str[i++] = ' ';
-        }
+  int len = strlen(str);
+  for (int i = 0; i < len; i++) {
+    if (str[i] == '!') {
+      memmove(&str[i + 1], &str[i], (len++) - i);
+      str[i++] = ' ';
     }
+  }
 }
 
 char **split_to_tokens(char *str, int *num_tokens, const char *delims, char split_dots) {
   preprocess(str);
+  printf("CALL split_to_tokens()\n");
 
   int capacity = 1;
   int count = 0;
@@ -48,6 +49,7 @@ char **split_to_tokens(char *str, int *num_tokens, const char *delims, char spli
 
     if (count >= capacity) {
       capacity *= 2;
+      printf(" capacity: %d\n", capacity);
       tokens = realloc(tokens, capacity * sizeof(char *));
       if (tokens == NULL) {
         fprintf(stderr, "Memory reallocation failed\n");

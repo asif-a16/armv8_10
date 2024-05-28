@@ -11,7 +11,7 @@ N is used for knights and K for kings (just like in normal chess notation)
 #include <stdio.h>
 #include "piece_t.h"
 
-#define startPos {          \
+#define newBoard {          \
      3, 2, 4, 1, 5, 4, 2, 3,\
      0, 0, 0, 0, 0, 0, 0, 0,\
     16,16,16,16,16,16,16,16,\

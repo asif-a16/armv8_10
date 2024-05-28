@@ -8,7 +8,6 @@
 #include "symbol_table.h"
 #include "tokenizer.h"
 
-
 void remove_trailing_space(char *str) {
   int length = strlen(str);
   int i;
@@ -44,6 +43,10 @@ char remove_bracket(char *str) {
 }
 
 char get_register(char *str) {
+  // Check stack pointers xsp and sp
+  if (strcmp(str, "xsp") == 0 || strcmp(str, "xp") == 0) {
+    return 31;
+  }
   if (str[1] == 'z') {
     return 31;
   }
@@ -314,6 +317,9 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
       break;
     case SPECIAL_H:
       builder.type = INT;
+      if (strcmp(tokens[1], "int") != 0) {
+        break;
+      }
       if (tokens[2][1] == 'x') {
         builder.special = (int)strtol(tokens[2] + 2, NULL, 16);
         break;
@@ -357,7 +363,8 @@ void parse(char *assembly, instr_t **instrs, int *instrs_count) {
   for (int i = 0; i < num_lines; i++) {
     if (!labels[i]) {
       int num_tokens;
-      char **tokens = split_to_tokens(lines[i], &num_tokens, ", ", 1);
+      printf("%s\n", lines[i]);
+      char **tokens = split_to_tokens(lines[i], &num_tokens, ", \t", 1);
 
       instr_t instr = parse_line(tokens, num_tokens, curr_addr++, table);
 
