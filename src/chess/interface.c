@@ -88,6 +88,8 @@ void movePiece(piece_t *board, Move move) {
 
 int main(void) {
     int currentPlayer = WHITE;
+    int previousMove = -1;
+    int *prevMovPtr = &previousMove;
     int *currentPlayerPtr = &currentPlayer;
     int isCheckmated = false;
     bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved = false;
@@ -100,21 +102,23 @@ int main(void) {
     while (!isCheckmated) {
         Move pMove = getValidMove(board, currentPlayerPtr);
 
-        int previousMove[] = { -1 };
+
         bool isMoveValid = validMove(board, pMove.pieceToMove, pMove.endPos);
 
        if (isMoveValid) {
-           FixedArray possibleMoves = getMoves(board, pMove.pieceToMove, pMove.strtPos, -1);
+           FixedArray possibleMoves = getMoves(board, pMove.pieceToMove, pMove.strtPos, *prevMovPtr);
 
            printf("Possible Moves ");
            printArray(&possibleMoves); // testing
 
            if (isInArray(&possibleMoves, pMove.endPos)) { // this is only for test purposes to see board updating, remove or change later
-            movePiece(board, pMove);
-            printBoard(board);
-            printf("current player is %d\n", currentPlayer);
-            switchPlayer(currentPlayerPtr);
-               printf("current player is %d\n", currentPlayer);
+               movePiece(board, pMove);
+               bool pieceMovedIsPawn = pMove.pieceToMove == P || pMove.pieceToMove == p;
+               if (pieceMovedIsPawn) {
+                   *prevMovPtr = pMove.endPos;
+               }
+               printBoard(board);
+               switchPlayer(currentPlayerPtr);
            }
            continue;
        }
