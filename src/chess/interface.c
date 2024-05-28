@@ -1,4 +1,4 @@
-#include "interface.h"
+#include "piece_t.c"
 #include "board.c"
 #include <stdbool.h>
 
