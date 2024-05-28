@@ -8,7 +8,7 @@
 char* getPlayerMove() {
     static char move[6];
     printf("Enter your move: ");
-    scanf("%5s", move);
+    scanf("%5c", move);
 
     int c;
     while ((c = getchar()) != '\n' && c != EOF) { }
@@ -46,8 +46,14 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
         startRank = move[1] - '0';
         endRank = move[4] - '0';
 
-        if (!isFileInBoard(startFile) || !isFileInBoard(endFile)
-         || !isRankInBoard(startRank) || !isRankInBoard(endRank)) {
+        // printf("start file: %c\n",startFile);
+        // printf("end file  : %c\n",endFile);
+        // printf("start rank: %c\n",startRank);
+        // printf("end rank  : %c\n",endRank);
+
+        if (!(isFileInBoard(startFile) && isFileInBoard(endFile)
+         && isRankInBoard(startRank) && isRankInBoard(endRank))) {
+            printf("bruh please give valid range\n\n");
             continue;
         }
         
@@ -58,6 +64,7 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
         pieceToMove = board[moveResult.strtPos];
 
         if (pieceToMove & 0b10000) { // piece to move is empty
+            printf("bro theres nothing there to move\n\n");
             continue;
         }
 
@@ -73,6 +80,7 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
             break;
         } else {
             printf("Must select your own piece\n\n");
+            continue;//optional, but resistant to future changes
         }
     }
     return moveResult;
