@@ -76,10 +76,8 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
             moveResult.startRank = startRank;
             moveResult.endRank = endRank;
             return moveResult;
-        } else {
-            printf("Must select your own piece\n\n");
-            continue;//optional, but resistant to future changes
         }
+        printf("Must select your own piece\n\n");
     }
 }
 
@@ -95,7 +93,7 @@ int main(void) {
     bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved = false;
     // ^^^ Make sure to update these iff the player moves the according piece. If anything moves to/from a1, wARookHasMoved will be true, etc. for all starting squares of those pieces
 
-    piece_t board[] = startPos;
+    piece_t board[] = newBoard;
     printBoard(board);
     printf("\n");
 
@@ -106,14 +104,17 @@ int main(void) {
         bool isMoveValid = validMove(board, pMove.pieceToMove, pMove.endPos);
 
        if (isMoveValid) {
-           printf("%d LEEEEEEEEE", pMove.endPos);
            FixedArray possibleMoves = getMoves(board, pMove.pieceToMove, pMove.strtPos, -1);
 
+           printf("Possible Moves ");
            printArray(&possibleMoves); // testing
 
            if (isInArray(&possibleMoves, pMove.endPos)) { // this is only for test purposes to see board updating, remove or change later
             movePiece(board, pMove);
             printBoard(board);
+            printf("current player is %d\n", currentPlayer);
+            switchPlayer(currentPlayerPtr);
+               printf("current player is %d\n", currentPlayer);
            }
            continue;
        }
