@@ -46,7 +46,8 @@ void addElement(FixedArray *fa, int element) {
 void printArray(FixedArray *fa) {
     printf("Array: ");
     for (int i = 0; i < fa->size; i++) {
-        printf("%d ", fa->array[i]);
+        printf("%c", (fa->array[i]%8) + 'a');
+        printf("%d ", fa->array[i]/8 + 1);
     }
     printf("\n");
 }
