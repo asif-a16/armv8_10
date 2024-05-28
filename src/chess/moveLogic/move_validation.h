@@ -7,5 +7,7 @@ int pawnPush(piece_t *board, piece_t pawn, int pos);
 int pawnTake(piece_t *board, piece_t pawn, int pos);
 int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
 int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
+void removePiece(piece_t *board, int pos);
+void addPiece(piece_t *board, int piece, int pos);
 
 #endif //ARMV8_10_MOVE_VALIDATION_H

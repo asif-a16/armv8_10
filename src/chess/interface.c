@@ -83,6 +83,11 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
     return moveResult;
 }
 
+//void movePiece(piece_t *board, Move move) {
+//    addPiece(board, move.pieceToMove, move.endPos);
+//    removePiece(board, move.strtPos);
+//}
+
 int main(void) {
     int currentPlayer = 0;
     int *currentPlayerPtr = &currentPlayer;
@@ -100,17 +105,21 @@ int main(void) {
         int endPos = pMove.endPos;
         int previousMove[] = { -1 };
 
-//        if (validMove(board, pieceToMove, endPos)) {
-//            FixedArray possibleMoves =
-//            getMoves(
-//                board,
-//                pieceToMove,
-//                pieceToMoveIndex,
-//                previousMove[0]
-//            );
+//       if (validMove(board, pMove.pieceToMove, endPos)) {
+//           FixedArray possibleMoves =
+//           getMoves(
+//               board,
+//               pMove.pieceToMove,
+//               pMove.strtPos,
+//               previousMove[0]
+//           );
 //
-//
-//        }
+//           if (isInArray(&possibleMoves, pMove.endPos)) {
+//            movePiece(board, pMove);
+//            printBoard(board);
+//           }
+//           continue;
+//       }
 
         printf("piece to move is %c\n", getPieceChar(pMove.pieceToMove));
         printf("going from: %c%d\n", pMove.startFile, pMove.startRank);
