@@ -1,6 +1,7 @@
 #include "move_validation.h"
 #include <stdbool.h>
 #define find_black_mask 0b10000
+#include "move_validation.h"
 
 
 int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
@@ -72,7 +73,13 @@ bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direc
         startpos+(6*direction),
         startpos+(7*direction)
     };
-    if (!isInArray(directionPositions,endpos)) { return false; }
+    bool found = false;
+    for (int i = 0; i < 7; i++) {
+        if (directionPositions[i]==endpos) {
+            found = true;
+        }
+    }
+    if (!found) { return found; }
     switch (direction){
         case NorthEast:
         case East:
@@ -97,17 +104,19 @@ bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direc
     bool valid = true;
     int i = 0;
     while (valid && i < 7){
-        if (directionPositions[i] = -1) { valid = false; break;}
+        if (directionPositions[i] == -1) { valid = false; break;}
         if (directionPositions[i] > 63 || directionPositions[i] < 0) { directionPositions[i] = -1; break; }
         i++;
     }
-    bool found = false;
+    found = false;
     i = 0;
     while (!found && i < 7) {
         if (directionPositions[i] == -1) { return false; }
-        if (!board[directionPositions[i]]&1<<4){
-            if(turn == 0) {if (board[directionPositions[i]]&1<<3) { found = true; }}
-            else { if (!board[directionPositions[i]]&3<<3) { found = true; }}
+        if (!(board[directionPositions[i]]&0b10000)){
+            if (endpos == directionPositions[i]) {
+                if (turn == 0) {if (board[directionPositions[i]]&0b1000) {found = true;}}
+                else {if (!(board[directionPositions[i]]&0b11000)) {found = true;}}
+            }
         }
         i++;
     }
