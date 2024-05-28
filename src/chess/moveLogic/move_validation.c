@@ -1,35 +1,28 @@
 #include "move_validation.h"
+#include <stdbool.h>
 
 int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
-    if (endPos >= 0 && endPos < 64) { //Checks if the move is in the boundaries
-        if (piece & 0b1000) { //Checks if the piece is black
-            if (board[endPos] & 0b10000){
-                return 1;
-            } else if (board[endPos] & 0b1000){
-                return 0;
-            } else {
-                return 2;
-            }
+    if (piece & 0b1000) { //Checks if the piece is black
+        if (board[endPos] & 0b10000){
+            return 1;
+        } else if (board[endPos] & 0b1000){
+            return 0;
         } else {
-            if (board[endPos] & 0b10000) {
-                return 1;
-            } else if (board[endPos] & 0b1000){
-                return 2;
-            } else {
-                return 0;
-            }
+            return 2;
         }
     } else {
-        return 0;
+        if (board[endPos] & 0b10000) {
+            return 1;
+        } else if (board[endPos] & 0b1000){
+            return 2;
+        } else {
+            return 0;
+        }
     }
 }
 
-int pawnPush(const piece_t *board, piece_t pawn, int pos) {
-    if(board[pos] & 0b10000){
-        return 1;
-    } else {
-        return 0;
-    }
+bool isPawnBlocked(const piece_t *board, int pos) {
+    return board[pos] & 0b10000;
 }
 
 int pawnTake(const piece_t *board, piece_t pawn, int pos) {

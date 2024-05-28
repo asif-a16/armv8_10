@@ -1,9 +1,10 @@
 #ifndef ARMV8_10_MOVE_VALIDATION_H
 #define ARMV8_10_MOVE_VALIDATION_H
 #include "../board.h"
+#include <stdbool.h>
 
 int validMove(const piece_t *board, piece_t piece, int endPos);
-int pawnPush(const piece_t *board, piece_t pawn, int pos);
+bool isPawnBlocked(const piece_t *board, int pos);
 int pawnTake(const piece_t *board, piece_t pawn, int pos);
 int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
 int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
