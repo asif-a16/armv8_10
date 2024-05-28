@@ -1,6 +1,6 @@
 #include "board.c"
 #include <stdbool.h>
-#include "moveLogic/move_validation.c"
+#include "moveLogic/move_validation.h"
 #include "moveLogic/get_moves.h"
 
 //typedef struct {
