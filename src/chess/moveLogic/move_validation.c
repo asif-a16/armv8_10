@@ -25,7 +25,7 @@ int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the
 }
 
 bool isPawnNotBlocked(const piece_t *board, int pos) {
-    return board[pos] & blackMask;
+    return board[pos] & 0b10000;
 }
 
 int pawnTake(const piece_t *board, piece_t pawn, int pos) {
