@@ -26,7 +26,7 @@ FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
         }
     }
     for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
-        if(pawnTake(board,pawn,possibleCaptures[i])) {
+        if(pawnTake(board,0,possibleCaptures[i])) {
             addElement(&validmoves,possibleCaptures[i]);
         }
     }

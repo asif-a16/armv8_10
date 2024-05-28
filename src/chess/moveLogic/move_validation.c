@@ -47,8 +47,7 @@ int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the 
 }
 
 int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the last double pawn push position
-    int isInFourthRank = pos >= 16 && pos < 24;
-    if (isInFourthRank) {
+    if (pos >= 16 && pos < 24) {
         return (pos + 8 == prev);
     } else {
         return 0;

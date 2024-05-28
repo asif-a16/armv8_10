@@ -22,7 +22,7 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
 
     case N:
     case n:
-        return nmove(board, pos, piece&0b1000);
+        return nmove(board, piece, pos);
 
     case R:
     case r:

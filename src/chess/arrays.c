@@ -117,3 +117,16 @@ void intersect(int *arr1, int size1, int *arr2, int size2, int *result, int *ret
         result[i] = temp[i];
     }
 }
+
+FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2) {
+    FixedArray result;
+    initFixedArray(&result);
+
+    for (int i = 0; i < fa1->size; i++) {
+        if (!isInArray(fa2, fa1->array[i])) {
+            addElement(&result, fa1->array[i]);
+        }
+    }
+
+    return result;
+}
