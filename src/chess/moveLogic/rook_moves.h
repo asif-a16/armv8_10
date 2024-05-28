@@ -3,6 +3,7 @@
 
 #include "../arrays.h"
 #include "../board.h"
+#include "move_validation.h"
 
 FixedArray rmove(piece_t *board, int startpos, int turn);
 

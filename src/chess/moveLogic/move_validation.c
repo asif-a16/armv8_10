@@ -1,6 +1,6 @@
 #include "move_validation.h"
 #include <stdbool.h>
-#define find_black_mask 0b10000
+#define blackMask 0b1000
 #include "move_validation.h"
 
 
@@ -9,14 +9,14 @@ int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the
         return 1;
     }
 
-    if (piece & find_black_mask) { //Checks if the piece is black
-        if (board[endPos] & find_black_mask){
+    if (piece & blackMask) { //Checks if the piece is black
+        if (board[endPos] & blackMask){
             return 0;
         } else {
             return 2;
         }
     } else {
-        if (board[endPos] & find_black_mask){
+        if (board[endPos] & blackMask){
             return 2;
         } else {
             return 0;
@@ -25,15 +25,15 @@ int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the
 }
 
 bool isPawnNotBlocked(const piece_t *board, int pos) {
-    return board[pos] & find_black_mask;
+    return board[pos] & blackMask;
 }
 
 int pawnTake(const piece_t *board, piece_t pawn, int pos) {
     if (pos >= 0 && pos < 64) {
-        if (pawn & find_black_mask) { //Checks if the piece is black
+        if (pawn & blackMask) { //Checks if the piece is black
             return !((board[pos]) & 0b11000);
         } else {
-            return ((board[pos]) & find_black_mask);
+            return ((board[pos]) & blackMask);
         }
     }
     return 0;

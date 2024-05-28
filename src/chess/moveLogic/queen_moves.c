@@ -1,6 +1,4 @@
 #include "queen_moves.h"
-#include "bishop_moves.h"
-#include "rook_moves.h"
 
 FixedArray qmove(piece_t *board, int startpos, int turn) {
     FixedArray validmoves;

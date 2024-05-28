@@ -1,5 +1,7 @@
 {
     "files.associations": {
-        "board.h": "c"
+        "board.h": "c",
+        "stdlib.h": "c",
+        "stdbool.h": "c"
     }
 }
