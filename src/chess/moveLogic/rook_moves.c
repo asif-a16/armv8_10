@@ -1,8 +1,8 @@
-#include "../arrays.h"
-#include "../board.h"
+#include "rook_moves.h"
 #include <stdbool.h>
+#include "move_validation.h"
 
-FixedArray rmove(piece_t *board, piece_t rook, int pos){
+FixedArray rmove(piece_t *board, piece_t rook, int pos) {
     FixedArray validmoves;
     initFixedArray(&validmoves);
     int NPossibleMoves[] = {pos+8,pos+16,pos+24,pos+32,pos+40,pos+48,pos+56};

@@ -1,9 +1,8 @@
-#include "../arrays.h"
-#include "../board.h"
-#include "get_moves.c"
+#include "check.h"
+#include "get_moves.h"
 #include <stdbool.h>
 
-bool isInCheck(piece_t *board, int *currentPlayer, int prev) {
+bool isInCheck(piece_t *board, const int *currentPlayer, int prev) {
     int opponentColour = !(*currentPlayer);
     FixedArrayLarge enemyMoves = allPossibleMoves(board, &opponentColour, prev);
     int kingPos = -1;

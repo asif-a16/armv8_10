@@ -1,6 +1,6 @@
-#include "../arrays.h"
-#include "../board.h"
+#include "pawn_moves.h"
 #include <stdbool.h>
+#include "move_validation.h"
 
 FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validmoves;
@@ -11,21 +11,22 @@ FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
     addElement(&possiblePushes, pos+8);
 
     int possibleCaptures[] = {pos+7, pos+9};
-    int pawnHasNotBeenMoved = pos >= 8 && pos < 16;
+    bool pawnHasNotBeenMoved = pos >= 8 && pos < 16;
     if (pawnHasNotBeenMoved) {
         addElement(&possiblePushes, pos+16);
         bool isBlocked = false;
-        int i = 0;
-        while (i < 2 && !isBlocked){
-            if(pawnPush(board,pawn,possiblePushes.array[i])) {
-                addElement(&validmoves, possiblePushes.array[i]);
+        int squareAheadOfPawn = 0;
+        while (squareAheadOfPawn < 2 && !isBlocked){
+            if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
+                addElement(&validmoves, possiblePushes.array[squareAheadOfPawn]);
+                squareAheadOfPawn++;
             } else {
                 isBlocked = true;
             }
         }
     }
     for (int i = 0; i < possiblePushes.size; i++){
-        if(pawnPush(board,pawn,possiblePushes.array[i])) {
+        if(isPawnNotBlocked(board, possiblePushes.array[i])) {
             addElement(&validmoves,possiblePushes.array[i]);
         }
     }
@@ -42,7 +43,7 @@ FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
     return validmoves;
 }
 
-FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev){ //Return a list of possible moves for that singular pawn
+FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validmoves;
     initFixedArray(&validmoves);
 
@@ -56,7 +57,7 @@ FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev){ //Return a l
         bool isBlocked = false;
         int i = 0;
         while (i < 2 && !isBlocked){
-            if(pawnPush(board,pawn,possiblePushes.array[i])) {
+            if(isPawnNotBlocked(board, pawn, possiblePushes.array[i])) {
                 addElement(&validmoves,possiblePushes.array[i]);
             } else {
                 isBlocked = true;
@@ -64,7 +65,7 @@ FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev){ //Return a l
         }
     }
     for (int i = 0; i < sizeof(possiblePushes)/sizeof(int); i++){
-        if(pawnPush(board,pawn,possiblePushes.array[i])) {
+        if(isPawnNotBlocked(board, pawn, possiblePushes.array[i])) {
             addElement(&validmoves,possiblePushes.array[i]);
         }
     }
