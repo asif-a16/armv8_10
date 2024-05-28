@@ -4,6 +4,6 @@
 #include "../board.h"
 #include "../arrays.h"
 
-FixedArray bmove(piece_t *board, piece_t bishop, int pos);
+FixedArray bmove(piece_t *board, int startpos, int turn);
 
 #endif //ARMV8_10_BISHOP_MOVES_H

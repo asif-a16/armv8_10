@@ -4,6 +4,6 @@
 #include "../arrays.h"
 #include "../board.h"
 
-FixedArray qmove(piece_t *board, piece_t queen, int pos);
+FixedArray qmove(piece_t *board, int startpos, int turn);
 
 #endif //ARMV8_10_QUEEN_MOVES_H

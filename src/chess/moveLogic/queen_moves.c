@@ -2,13 +2,16 @@
 #include "bishop_moves.h"
 #include "rook_moves.h"
 
-FixedArray qmove(piece_t *board, piece_t queen, int pos) {
-
-    FixedArray bishopMoves = bmove(board,queen,pos);
-    FixedArray rookMoves = rmove(board,queen,pos);
-
-    return mergeArrays(
-        &bishopMoves,
-        &rookMoves
-    );
+FixedArray qmove(piece_t *board, int startpos, int turn) {
+    FixedArray validmoves;
+    initFixedArray(&validmoves);
+    dir_t dir = 1;
+    for (int i = 0; i < 64; i ++){
+        if (i % 8 == startpos % 8) {if (i > startpos) {dir = N;} else {dir = S;}}
+        if (i / 8 == startpos / 8) {if (i > startpos) {dir = E;} else {dir = W;}}
+        if (i % 8 < startpos % 8)  {if (i > startpos) {dir = NW;} else {dir = NE;}}
+        if (i % 8 > startpos % 8)  {if (i > startpos) {dir = NE;} else {dir = SE;}}
+        if(directionalValidation(board,startpos,i,dir,turn)) { addElement(&validmoves,i); }
+    }
+    return validmoves;
 }
