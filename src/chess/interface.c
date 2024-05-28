@@ -44,10 +44,10 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
         startRank = move[1] - '0';
         endRank = move[4] - '0';
 
-         printf("start file: %c\n",startFile);
-         printf("end file  : %c\n",endFile);
-         printf("start rank: %d\n",startRank);
-         printf("end rank  : %d\n",endRank);
+        //  printf("start file: %c\n",startFile);
+        //  printf("end file  : %c\n",endFile);
+        //  printf("start rank: %d\n",startRank);
+        //  printf("end rank  : %d\n",endRank);
 
         if (!(isFileInBoard(startFile) && isFileInBoard(endFile)
          && isRankInBoard(startRank) && isRankInBoard(endRank))) {
@@ -75,7 +75,7 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
             moveResult.endFile = endFile;
             moveResult.startRank = startRank;
             moveResult.endRank = endRank;
-            return moveResult;
+            return moveResult;//problemmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
         }
         printf("Must select your own piece\n\n");
     }
