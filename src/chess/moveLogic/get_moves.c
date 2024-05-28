@@ -52,7 +52,7 @@ FixedArrayLarge allPossibleMoves(piece_t *board, int *currentPlayer, int prev) {
         }
         
         bool isBlack = (currentPiece & 0b1000) != 0;
-        bool isSameColour = isBlack == (*currentPlayer == 1);
+        bool isSameColour = isBlack == *currentPlayer;
         
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece =

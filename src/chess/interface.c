@@ -3,14 +3,13 @@
 #include <stdbool.h>
 
 
-//typedef struct {
-//    int strtPos;
-//    int endPos;
-//    piece_t pieceToMove;
-//} Move;
-
-#define WHITE 0
-#define BLACK 1
+typedef struct {
+    int strtPos;
+    int endPos;
+    piece_t pieceToMove;
+    char startFile, endFile;
+    int startRank, endRank;
+} Move;
 
 char* getPlayerMove() {
     static char move[6];
@@ -23,36 +22,55 @@ int calculatePos(int rank, char file) {
     return (rank - 1) * 8 + file - 'a';
 }
 
-//Move getValidMove(piece_t *board, int *currentPlayer) {
-//    Move moveResult;
-//    int pieceToMove, pieceToMoveColour;
-//    char startFile, endFile;
-//    int startRank, endRank;
-//
-//    while (true) {
-//        char *move = getPlayerMove();
-//        printf("\n");
-//
-//        startFile = move[0];
-//        endFile = move[3];
-//        startRank = move[1] - '0';
-//        endRank = move[4] - '0';
-//
-//        moveResult.strtPos = calculatePos(startRank, startFile);
-//        moveResult.endPos = calculatePos(endRank, endFile);
-//
-//        pieceToMove = board[moveResult.strtPos];
-//        pieceToMoveColour = pieceToMove & 0b1000;
-//
-//        if (pieceToMoveColour == *currentPlayer && pieceToMove != x) {
-//            moveResult.pieceToMove = pieceToMove;
-//            break;
-//        } else {
-//            printf("Invalid move\n");
-//        }
-//    }
-//    return moveResult;
-//}
+bool fileInBoard(char file) {
+    return file >= 'a' && file <= 'h';
+}
+
+bool rankInBoard(int rank) {
+    return rank >= 1 && rank <= 8;
+}
+
+Move getValidMove(const piece_t *board, const int *currentPlayer) {
+    Move moveResult;
+    int pieceToMove;
+    char startFile, endFile;
+    int startRank, endRank;
+
+    while (true) {
+        char *move = getPlayerMove();
+        printf("\n");
+
+        startFile = move[0];
+        endFile = move[3];
+        startRank = move[1] - '0';
+        endRank = move[4] - '0';
+
+        if (!fileInBoard(startFile) || !fileInBoard(endFile)
+        || !rankInBoard(startRank) || !rankInBoard(endRank)) {
+            continue;
+        }
+        
+
+        moveResult.strtPos = calculatePos(startRank, startFile);
+        moveResult.endPos = calculatePos(endRank, endFile);
+
+        pieceToMove = board[moveResult.strtPos];
+        bool isBlack = (pieceToMove & 0b1000) != 0;
+        bool isSameColour = isBlack == *currentPlayer;
+
+        if (isSameColour && pieceToMove != x) {
+            moveResult.pieceToMove = pieceToMove;
+            moveResult.startFile = startFile;
+            moveResult.endFile = endFile;
+            moveResult.startRank = startRank;
+            moveResult.endRank = endRank;
+            break;
+        } else {
+            printf("Invalid move\n");
+        }
+    }
+    return moveResult;
+}
 
 int main(void) {
     int currentPlayer = WHITE;
@@ -66,29 +84,10 @@ int main(void) {
 
     while (!isCheckmated) {
 
-        int pieceToMove, pieceToMoveIndex;
-        char startFile, endFile;
-        int startRank, endRank;
-
-        while (true) { // will keep prompting for move until valid move provided
-            // move should be in example format a4xh8
-            // which would move piece at a4 to h8
-            char *move = getPlayerMove();
-            printf("\n");
-            startFile = move[0], endFile = move[3];
-            startRank = move[1] - '0', endRank = move[4] - '0';
-
-            pieceToMoveIndex = calculatePos(startRank, startFile);
-            pieceToMove = board[pieceToMoveIndex];
-            int pieceToMoveColour = pieceToMove & 0b1000;
-
-            if (pieceToMoveColour == currentPlayer && pieceToMove != x) {
-                break;
-            }
-        }
+        Move pMove = getValidMove(board, &currentPlayer);
 
 
-        int endPos = calculatePos(endRank, endFile);
+        int endPos = pMove.endPos;
         int previousMove[] = { -1 };
 
 //        if (validMove(board, pieceToMove, endPos)) {
@@ -103,10 +102,10 @@ int main(void) {
 //
 //        }
 
-        printf("piece to move is %c\n", getPieceChar(pieceToMove));
-        printf("going from: %c%d\n", startFile, startRank);
-        printf("to: %c%d\n", endFile, endRank);
-        printf("start position is: %d\n", pieceToMoveIndex);
+        printf("piece to move is %c\n", getPieceChar(pMove.pieceToMove));
+        printf("going from: %c%d\n", pMove.startFile, pMove.startRank);
+        printf("to: %c%d\n", pMove.endFile, pMove.endRank);
+        printf("start position is: %d\n", pMove.strtPos);
         isCheckmated = true; // temp to prevent infinite loop
     }
 
