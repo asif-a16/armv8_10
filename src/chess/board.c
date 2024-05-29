@@ -1,5 +1,4 @@
 #include "board.h"
-#include "interface.h"
 
 void printBoard(piece_t *board) {
     printf("  |");

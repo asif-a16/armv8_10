@@ -22,6 +22,7 @@ chess/arrays.o: chess/arrays.c
 
 chess/board.o: chess/board.c chess/piece_t.h chess/arrays.h
 	$(CC) $(CFLAGS) -c $< -o $@
+
 chess/piece_t.o: chess/piece_t.c chess/arrays.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
