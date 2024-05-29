@@ -11,10 +11,10 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
     FixedArray fa = { .size = 0 };
     switch (piece) {
     case P:
-        return wpmove(board, piece, pos, prevMove);
+        return possibleWhitePawnMoves(board, piece, pos, prevMove);
 
     case p:
-        return bpmove(board, piece, pos, prevMove);
+        return possibleBlackPawnMoves(board, piece, pos, prevMove);
 
     case Q:
     case q:

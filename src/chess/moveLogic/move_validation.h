@@ -19,8 +19,8 @@ int validMove(const piece_t *board, piece_t piece, int endPos);
 bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direction, int turn);
 bool isPawnNotBlocked(const piece_t *board, int pos);
 int pawnCanCapture(const piece_t *board, piece_t pawn, int potentialEnemyPos);
-int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
-int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
+int whiteCanEnPassant(int posAfterEnPassanting, int prev);
+int blackCanEnPassant(int posAfterEnPassanting, int prev);
 void removePiece(piece_t *board, int pos);
 void addPiece(piece_t *board, int piece, int pos);
 

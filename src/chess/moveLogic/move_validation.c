@@ -39,16 +39,16 @@ int pawnCanCapture(const piece_t *board, piece_t pawn, int potentialEnemyPos) {
     } else return potentialEnemyPieceIsBlack;
 }
 
-int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the last double pawn push position
-    if (pos >= 40 && pos < 48) {
-        return (pos - 8 == prev);
+int whiteCanEnPassant(int posAfterEnPassanting, int prev) { //prev is the last double whitePawn push position
+    if (posAfterEnPassanting >= 40 && posAfterEnPassanting < 48) {
+        return (posAfterEnPassanting - 8 == prev);
     }
     return 0;
 }
 
-int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the last double pawn push position
-    if (pos >= 16 && pos < 24) {
-        return (pos + 8 == prev);
+int blackCanEnPassant(int posAfterEnPassanting, int prev) { //prev is the last double blackPawn push position
+    if (posAfterEnPassanting >= 16 && posAfterEnPassanting < 24) {
+        return (posAfterEnPassanting + 8 == prev);
     } else {
         return 0;
     }

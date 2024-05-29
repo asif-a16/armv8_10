@@ -4,7 +4,9 @@
 #include "../board.h"
 #include "../arrays.h"
 
-FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev);
-FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev);
+FixedArray possibleWhitePawnMoves(piece_t *board, piece_t pawn, int pos, int prev);
+FixedArray possibleBlackPawnMoves(piece_t *board, piece_t pawn, int pos, int prev);
+bool whitePawnIsOnOriginalRank(int pos);
+bool blackPawnIsOnOriginalRank(int pos);
 
 #endif //ARMV8_10_PAWN_MOVES_H
