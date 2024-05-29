@@ -7,7 +7,7 @@
 
 
 bool isInCheck(GameState state);
-// bool hasLegalMoves(GameState state);
+bool hasLegalMoves(GameState state);
 bool mate(GameState *state);
 
 #endif //ARMV8_10_CHECK_H
