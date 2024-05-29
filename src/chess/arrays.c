@@ -21,11 +21,24 @@ bool isInLargeArray(FixedArrayLarge *fa, int value) {
     return false;
 }
 
+bool isInMassiveArray(FixedArrayMassive *fa, int value) {
+    for (int i = 0; i < fa->size; i++) {
+        if (fa->array[i] == value) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void initFixedArray(FixedArray *fa) {
     fa->size = 0;
 }
 
 void initFixedArrayLarge(FixedArrayLarge *fa) {
+    fa->size = 0;
+}
+
+void initFixedArrayMassive(FixedArrayMassive *fa) {
     fa->size = 0;
 }
 
@@ -72,6 +85,25 @@ FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2) {
 
     for (int i = 0; i < fa2->size; i++) {
         if (!isInLargeArray(&result, fa2->array[i])) {
+            result.array[result.size++] = fa2->array[i];
+        }
+    }
+
+    return result;
+}
+
+FixedArrayMassive arrayUnionMassive(FixedArrayMassive *fa1, FixedArray *fa2) {
+    FixedArrayMassive result;
+    initFixedArrayMassive (&result);
+
+    for (int i = 0; i < fa1->size; i++) {
+        if (!isInMassiveArray(&result, fa1->array[i])) {
+            result.array[result.size++] = fa1->array[i];
+        }
+    }
+
+    for (int i = 0; i < fa2->size; i++) {
+        if (!isInMassiveArray(&result, fa2->array[i])) {
             result.array[result.size++] = fa2->array[i];
         }
     }

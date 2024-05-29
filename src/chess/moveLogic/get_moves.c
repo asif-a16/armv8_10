@@ -43,9 +43,9 @@ FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove
     }
 }
 
-FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int prev) {
-    FixedArrayLarge allMovesPossible;
-    initFixedArrayLarge(&allMovesPossible);
+FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int prev) {
+    FixedArrayMassive allMovesPossible;
+    initFixedArrayMassive(&allMovesPossible);
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
@@ -61,7 +61,7 @@ FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int p
             FixedArray movesPossibleForCurrentPiece =
                     getPossibleMoves(board, currentPiece, i, prev);
 
-            arrayUnion(&allMovesPossible, &movesPossibleForCurrentPiece);
+            arrayUnionMassive(&allMovesPossible, &movesPossibleForCurrentPiece);
         }
 
     }
@@ -180,28 +180,8 @@ Move getValidMove(GameState *state) {
             tempMove.pieceToMove = pieceToMove;
             tempMove.startFile = startFile;
             tempMove.startRank = startRank;
-            switch (possibleMoves.array[i] % 8){
-                case 0: tempMove.endFile = 'a'; break;
-                case 1: tempMove.endFile = 'b'; break;
-                case 2: tempMove.endFile = 'c'; break;
-                case 3: tempMove.endFile = 'd'; break;
-                case 4: tempMove.endFile = 'e'; break;
-                case 5: tempMove.endFile = 'f'; break;
-                case 6: tempMove.endFile = 'g'; break;
-                case 7: tempMove.endFile = 'h'; break;
-                default: tempMove.endFile = 'a';
-            }
-            switch (possibleMoves.array[i] / 8){
-                case 0: tempMove.endRank = 1; break;
-                case 1: tempMove.endRank = 2; break;
-                case 2: tempMove.endRank = 3; break;
-                case 3: tempMove.endRank = 4; break;
-                case 4: tempMove.endRank = 5; break;
-                case 5: tempMove.endRank = 6; break;
-                case 6: tempMove.endRank = 7; break;
-                case 7: tempMove.endRank = 8; break;
-                default: tempMove.endRank = 1;
-            }
+            tempMove.endFile = 'a' + (possibleMoves.array[i] % 8);
+            tempMove.endRank = (possibleMoves.array[i] / 8) + 1;
             tempMove.endPos = possibleMoves.array[i];
             executeMove(&tempState,tempMove);
             switchPlayer(&tempState.currentPlayer);

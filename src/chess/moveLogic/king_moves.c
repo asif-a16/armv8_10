@@ -8,36 +8,36 @@
 
 bool whiteCanCastleShort(GameState state) {
     piece_t * board = state.board;
-    FixedArrayLarge enemyMoves;
+    FixedArrayMassive enemyMoves;
     enemyMoves = allPossibleMoves(board, &state.currentPlayer, state.previousMove);
-    if (!isInLargeArray(&enemyMoves,4) && !isInLargeArray(&enemyMoves,5) && !isInLargeArray(&enemyMoves,6) && !state.wKingHasMoved && !state.wHRookHasMoved) {
+    if (!isInMassiveArray(&enemyMoves,4) && !isInMassiveArray(&enemyMoves,5) && !isInMassiveArray(&enemyMoves,6) && !state.wKingHasMoved && !state.wHRookHasMoved) {
         return (board[5] == 16 && board[6] == 16);
     } else return false;
 }
 
 bool whiteCanCastleLong(GameState state) {
     piece_t * board = state.board;
-    FixedArrayLarge enemyMoves;
+    FixedArrayMassive enemyMoves;
     enemyMoves = allPossibleMoves(board, &state.currentPlayer, state.previousMove);
-    if (!isInLargeArray(&enemyMoves,4) && !isInLargeArray(&enemyMoves,5) && !isInLargeArray(&enemyMoves,6) && !state.wKingHasMoved && !state.wARookHasMoved) {
+    if (!isInMassiveArray(&enemyMoves,4) && !isInMassiveArray(&enemyMoves,5) && !isInMassiveArray(&enemyMoves,6) && !state.wKingHasMoved && !state.wARookHasMoved) {
         return (board[1] == 16 && board[2] == 16 && board[3] == 16);
     } else return false;
 }
 
 bool blackCanCastleShort(GameState state) {
     piece_t * board = state.board;
-    FixedArrayLarge enemyMoves;
+    FixedArrayMassive enemyMoves;
     enemyMoves = allPossibleMoves(board, &state.currentPlayer, state.previousMove);
-    if (!isInLargeArray(&enemyMoves,60) && !isInLargeArray(&enemyMoves,61) && !isInLargeArray(&enemyMoves,62) && !state.bKingHasMoved && !state.bHRookHasMoved) {
+    if (!isInMassiveArray(&enemyMoves,60) && !isInMassiveArray(&enemyMoves,61) && !isInMassiveArray(&enemyMoves,62) && !state.bKingHasMoved && !state.bHRookHasMoved) {
         return (board[1] == 16 && board[2] == 16 && board[3] == 16);
     } else return false;
 }
 
 bool blackCanCastleLong(GameState state) {
     piece_t * board = state.board;
-    FixedArrayLarge enemyMoves;
+    FixedArrayMassive enemyMoves;
     enemyMoves = allPossibleMoves(board, &state.currentPlayer, state.previousMove);
-    if (!isInLargeArray(&enemyMoves,58) && !isInLargeArray(&enemyMoves,59) && !isInLargeArray(&enemyMoves,60) && !state.bKingHasMoved && !state.bARookHasMoved) {
+    if (!isInMassiveArray(&enemyMoves,58) && !isInMassiveArray(&enemyMoves,59) && !isInMassiveArray(&enemyMoves,60) && !state.bKingHasMoved && !state.bARookHasMoved) {
         return (board[1] == 16 && board[2] == 16 && board[3] == 16);
     } else return false;
 }
