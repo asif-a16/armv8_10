@@ -4,6 +4,6 @@
 #include "move_execution.h"
 #include "pawn_moves.h"
 
-void executePawnMove(GameState *state, Move move);
+void executePawnMove(GameState *state, Move *move);
 
 #endif //ARMV8_10_EXECUTE_PAWN_MOVE_H

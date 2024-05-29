@@ -15,7 +15,7 @@ void executeMove(GameState *state, Move move) {
     switch (move.pieceToMove) {
         case P:
         case p: {
-            executePawnMove(state, move);
+            executePawnMove(state, &move);
             break;
         }
         default: {
