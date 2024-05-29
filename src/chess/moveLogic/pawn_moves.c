@@ -40,27 +40,13 @@ FixedArray allPossibleWhitePawnMoves(const piece_t *board, int pos, int prev) { 
 
     FixedArray possiblePushes;
     initFixedArray(&possiblePushes);
-    int possibleCaptures[2];
-    bool pawnHasNotBeenMoved;
+    addElement(&possiblePushes, pos+8);
 
-    if (white) {
-        addElement(&possiblePushes, pos+8);
-        possibleCaptures[0] = pos+7;
-        possibleCaptures[1] = pos+9;
-        pawnHasNotBeenMoved = pos >= 8 && pos < 16;
-        if (pawnHasNotBeenMoved) {
-            addElement(&possiblePushes, pos+16);
-        }
-    } else {
-        addElement(&possiblePushes, pos-8);
-        possibleCaptures[0] = pos-7;
-        possibleCaptures[1] = pos-9;
-        pawnHasNotBeenMoved = pos >= 48 && pos < 56;
-        if (pawnHasNotBeenMoved) {
-            addElement(&possiblePushes, pos-16);
-        }
+    int possibleCaptures[] = {pos+7, pos+9};
+    bool pawnHasNotBeenMoved = pos >= 8 && pos < 16;
+    if (pawnHasNotBeenMoved) {
+        addElement(&possiblePushes, pos+16);
     }
-    
     bool isBlocked = false;
     int squareAheadOfPawn = 0;
     while (squareAheadOfPawn < possiblePushes.size && !isBlocked){
@@ -80,9 +66,9 @@ FixedArray allPossibleWhitePawnMoves(const piece_t *board, int pos, int prev) { 
     return validMoves;
 }
 
-FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
-    FixedArray validmoves;
-    initFixedArray(&validmoves);
+FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
+    FixedArray validMoves;
+    initFixedArray(&validMoves);
 
     FixedArray possiblePushes;
     initFixedArray(&possiblePushes);
@@ -92,30 +78,23 @@ FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
     if (pawnHasNotBeenMoved){
         addElement(&possiblePushes,pos-16);
     }
-    //  safe
-    //  printf("size of the array: %d\n",possiblePushes.size);
-    //  printf("real: %ld\n",sizeof(possiblePushes)/sizeof(int)-sizeof(int));
+
     bool isBlocked = false;
     int squareAheadOfPawn = 0;
     while (squareAheadOfPawn < possiblePushes.size && !isBlocked){
         if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
-            addElement(&validmoves, possiblePushes.array[squareAheadOfPawn]);
+            addElement(&validMoves, possiblePushes.array[squareAheadOfPawn]);
             squareAheadOfPawn++;
         } else {
             isBlocked = true;
         }
     }
-    //unsafe
-    for (int i = 0; i < possiblePushes.size; i++){
-        if(pawnTake(board,pawn,possibleCaptures[i])) {
-            addElement(&validmoves,possibleCaptures[i]);
+
+    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
+        if(pawnCanCapture(board, 8, possibleCaptures[i])) {
+            addElement(&validMoves, possibleCaptures[i]);
         }
     }
-    for (int i = 0; i < possiblePushes.size; i++){
-        if(bEnPassant(board,pawn,possibleCaptures[i],prev)) {
-            addElement(&validmoves,possibleCaptures[i]);
-        }
-    }
-    
-    return validmoves;
+    addPossibleBlackEnPassantToArray(pos, prev, &validMoves);
+    return validMoves;
 }
