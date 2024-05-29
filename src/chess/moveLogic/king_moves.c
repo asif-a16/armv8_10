@@ -49,7 +49,7 @@ FixedArray allPossibleKingMoves(piece_t *board, piece_t king, int pos) {
     int possibleMoves[] = {pos + 8, pos + 9, pos + 1, pos - 7, pos - 8, pos - 9, pos - 1, pos + 7};
 
     for (int i = 0; i < sizeof(possibleMoves) / sizeof(int); i++){
-        if(validateMove(board, king, possibleMoves[i])) {
+        if(validateMove(board, king, possibleMoves[i]) && possibleMoves[i] >= 0 && possibleMoves[i] < 64) {
             addElement(&validMoves, possibleMoves[i]);
         }
     }
