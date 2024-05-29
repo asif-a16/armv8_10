@@ -7,7 +7,7 @@
 #include "king_moves.h"
 
 
-FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
+FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
     FixedArray emptyArray = { .size = 0 };
     int currentPlayer = (int) (piece & 0b1000);
 
@@ -59,7 +59,7 @@ FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int p
 
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece =
-                    getMoves(board, currentPiece, i, prev);
+                    getPossibleMoves(board, currentPiece, i, prev);
 
             arrayUnion(&allMovesPossible, &movesPossibleForCurrentPiece);
         }
@@ -94,6 +94,12 @@ int check_in_range(char file,char rank) {
 
 int calculatePos(int rank, char file) {
     return (rank - 1) * 8 + file - 'a';
+}
+
+void copyBoard(piece_t dest[64], const piece_t src[64]){
+    for(int i = 0; i < 64; i++){
+        dest[i] = src[i];
+    }
 }
 
 Move getValidMove(GameState *state) {
@@ -137,7 +143,7 @@ Move getValidMove(GameState *state) {
             printf("bruh that's not your colour bro...\n\n");
             continue;
         }
-        FixedArray possibleMoves = getMoves(state->board,pieceToMove,strtPos,state->previousMove);
+        FixedArray possibleMoves = getPossibleMoves(state->board, pieceToMove, strtPos, state->previousMove);
         FixedArray validmoves;
         initFixedArray(&validmoves);
 
@@ -156,9 +162,20 @@ Move getValidMove(GameState *state) {
                 addElement(&possibleMoves, 58);
             }
         }
-        GameState tempState = *state;
+        GameState tempState;
+        piece_t tempBoard[64];
         for (int i = 0; i < possibleMoves.size - 1; i++){
-            tempState = *state;
+            copyBoard(tempBoard,state->board);
+            tempState.board = tempBoard;
+            tempState.currentPlayer = state->currentPlayer;
+            tempState.wARookHasMoved = state->wARookHasMoved;
+            tempState.wHRookHasMoved = state->wHRookHasMoved;
+            tempState.wKingHasMoved = state->wKingHasMoved;
+            tempState.bARookHasMoved = state->bARookHasMoved;
+            tempState.bHRookHasMoved = state->bHRookHasMoved;
+            tempState.bKingHasMoved = state->bKingHasMoved;
+            tempState.endReason = state->endReason;
+            tempState.previousMove = state->previousMove;
             tempMove.strtPos = strtPos;
             tempMove.pieceToMove = pieceToMove;
             tempMove.startFile = startFile;
@@ -187,7 +204,6 @@ Move getValidMove(GameState *state) {
             }
             tempMove.endPos = possibleMoves.array[i];
             executeMove(&tempState,tempMove);
-            switchPlayer(&(tempState.currentPlayer));
             if (!isInCheck(tempState)) {
                 addElement(&validmoves,possibleMoves.array[i]);
             }
@@ -195,10 +211,10 @@ Move getValidMove(GameState *state) {
 
         //------------------------------------------------------
         do {
-            print_piece_chosen_Board(state->board, possibleMoves);
+            print_piece_chosen_Board(state->board, validmoves);
             //prints all possble moves
-            printf("possible moves: \n");
-            printArray(possibleMoves);
+            printf("valid moves: \n");
+            printArray(validmoves);
             printf("\n");
 
             char *end_move = getPlayerInput("enter where piece goes(type 'xx' to cancel): ");
@@ -235,7 +251,7 @@ Move getValidMove(GameState *state) {
             // default:
             //     break;
             // } 
-            if (!isInArray(&possibleMoves,endPos)) {
+            if (!isInArray(&validmoves,endPos)) {
                 printf("bruh you cant move like that bro\n\n");
                 continue;
             } else {
