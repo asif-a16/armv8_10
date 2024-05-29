@@ -4,7 +4,12 @@
 #include "../board.h"
 #include "../arrays.h"
 
-FixedArray pmove(piece_t *board, piece_t pawn, int pos, int prev, int white);
-// FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev);
+FixedArray allPossibleWhitePawnMoves(const piece_t *board, int pos, int prev);
+FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev);
+void addPossibleWhiteEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo);
+void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo);
+bool whitePawnIsOnOriginalRank(int pos);
+bool blackPawnIsOnOriginalRank(int pos);
+bool pawnIsOnFinalRank(int pos);
 
 #endif //ARMV8_10_PAWN_MOVES_H

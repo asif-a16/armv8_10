@@ -10,8 +10,10 @@ N is used for knights and K for kings (just like in normal chess notation)
 
 #include <stdio.h>
 #include "piece_t.h"
+#include "interface.h"
+#include "get_moves.h"
 
-#define newBoard {          \
+/*#define newBoard {          \
      3, 2, 4, 1, 5, 4, 2, 3,\
      0, 0, 0, 0, 0, 0, 0, 0,\
     16,16,16,16,16,16,16,16,\
@@ -20,8 +22,10 @@ N is used for knights and K for kings (just like in normal chess notation)
     16,16,16,16,16,16,16,16,\
      8, 8, 8, 8, 8, 8, 8, 8,\
     11,10,12, 9,13,12,10,11 \
-}
+}*/
 
 void printBoard(piece_t *board);
+piece_t *initializeBoard();
+void printGameState(const GameState *state);
 
 #endif
