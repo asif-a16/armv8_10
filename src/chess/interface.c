@@ -20,12 +20,8 @@ int main(void) {
 
     while (!checkForCheckmate(&state)) {
         Move move = getValidMove(&state);
-        if (isValidMove(&state, move)) {
-            executeMove(&state, move);
-            printGameState(&state);
-        } else {
-            printf("Move is not valid\n");
-        }
+        executeMove(&state, move);
+        printGameState(&state);
     }
 
     printf("Check and mate.\n");

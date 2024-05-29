@@ -27,4 +27,5 @@ FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int p
 FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev);
 Move getValidMove(GameState *state);
 
+ int calculatePos(int rank, char file);
 #endif //ARMV8_10_GET_MOVES_H
