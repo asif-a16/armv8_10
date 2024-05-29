@@ -6,51 +6,45 @@
 #include "knight_moves.h"
 #include "king_moves.h"
 
-FixedArray getMoves(GameState state, Move move) {
+FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
     FixedArray emptyArray = { .size = 0 };
-    int currentPlayer = state.currentPlayer;
-    piece_t * board = state.board;
-    int pos = move.strtPos;
-    int prevMove = state.previousMove;
-    int piece = move.pieceToMove;
+    int currentPlayer = (int) (piece & 0b1000);
 
     switch (piece) {
-    case P:
-        return allPossibleWhitePawnMoves(board, pos, prevMove);
+        case P:
+            return allPossibleWhitePawnMoves(board, pos, prevMove);
 
-    case p:
-        return allPossibleBlackPawnMoves(board, pos, prevMove);
+        case p:
+            return allPossibleBlackPawnMoves(board, pos, prevMove);
 
-    case Q:
-    case q:
-        return allPossibleQueenMoves(board, pos, currentPlayer);
+        case Q:
+        case q:
+            return allPossibleQueenMoves(board, pos, currentPlayer);
 
-    case N:
-    case n:
-        return allPossibleKnightMoves(board, piece, pos);
+        case N:
+        case n:
+            return allPossibleKnightMoves(board, piece, pos);
 
-    case R:
-    case r:
-        return allPossibleRookMoves(board, pos, currentPlayer);
+        case R:
+        case r:
+            return allPossibleRookMoves(board, pos, currentPlayer);
 
-    case B:
-    case b:
-        return allPossibleBishopMoves(board, pos, currentPlayer);
+        case B:
+        case b:
+            return allPossibleBishopMoves(board, pos, currentPlayer);
 
-    case K:
-    case k:
-        return allPossibleKingMoves(state, move);
+        case K:
+        case k:
+            return allPossibleKingMoves(board, piece, pos);
 
-    default:
-        return emptyArray;
+        default:
+            return emptyArray;
     }
 }
 
-FixedArrayLarge allPossibleMoves(GameState state, Move move) {
+FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int prev) {
     FixedArrayLarge allMovesPossible;
     initFixedArrayLarge(&allMovesPossible);
-    int currentPlayer = state.currentPlayer;
-    piece_t * board = state.board;
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
@@ -58,17 +52,17 @@ FixedArrayLarge allPossibleMoves(GameState state, Move move) {
         if (isEmpty) {
             continue;
         }
-        
+
         bool isBlack = (currentPiece & 0b1000) != 0;
-        bool isSameColour = isBlack == currentPlayer;
-        
+        bool isSameColour = isBlack == *currentPlayer;
+
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece =
-             getMoves(state, move);
+                    getMoves(board, currentPiece, i, prev);
 
             arrayUnion(&allMovesPossible, &movesPossibleForCurrentPiece);
         }
-        
+
     }
     return allMovesPossible;
 }

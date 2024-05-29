@@ -4,7 +4,7 @@
 #include "../arrays.h"
 #include "../board.h"
 
-FixedArray allPossibleKingMoves(GameState state, Move move);
+FixedArray allPossibleKingMoves(piece_t *board, piece_t king, int pos);
 bool whiteCanCastleShort(GameState state, Move move);
 bool whiteCanCastleLong(GameState state, Move move);
 bool wLCastle(piece_t *board, int kingMoved, int aRookMoved);

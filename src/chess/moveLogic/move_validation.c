@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #define blackMask 0b1000
 #include "move_validation.h"
+#include "king_moves.h"
 
 
 int validateMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
@@ -26,7 +27,18 @@ int validateMove(const piece_t *board, piece_t piece, int endPos) { //Checks if 
 
 bool isValidMove(const GameState *state, Move move) {
     if (validateMove(state->board, move.pieceToMove, move.endPos)) {
-        FixedArray possibleMoves = getMoves(*state, move);
+        FixedArray possibleMoves = getMoves(state->board,move.pieceToMove,move.strtPos,state->previousMove);
+
+        if (move.pieceToMove == K) {
+            if (whiteCanCastleShort(*state, move)) {
+                addElement(&possibleMoves, 6);
+            }
+            if (whiteCanCastleLong(*state, move)) {
+                addElement(&possibleMoves, 2);
+            }
+
+        }
+
         printf("Possible Moves ");
         printArray(&possibleMoves); // testing
         return isInArray(&possibleMoves, move.endPos);

@@ -20,9 +20,42 @@ void executeMove(GameState *state, Move move) {
             break;
         }
         case R: {
-            if (whiteCanCastleShort(*state, move)) {
-
+            if (move.startFile == 'a') {
+                state->wARookHasMoved = true;
+            } else state->wHRookHasMoved = true;
+        }
+        case r: {
+            if (move.startFile == 'a') {
+                state->bARookHasMoved = true;
+            } else state->bHRookHasMoved = true;
+        }
+        case K: {
+            if (move.endPos == 6) {
+                removePiece(state->board, 7);
+                addPiece(state->board, R, 5);
+                break;
             }
+            if (move.endPos == 2) {
+                removePiece(state->board, 0);
+                addPiece(state->board, R, 3);
+                break;
+            }
+            state->wKingHasMoved = true;
+            break;
+        }
+        case k: {
+            if (move.endPos == 62) {
+                removePiece(state->board, 63);
+                addPiece(state->board, r, 61);
+                break;
+            }
+            if (move.endPos == 58) {
+                removePiece(state->board, 56);
+                addPiece(state->board, r, 59);
+                break;
+            }
+            state->bKingHasMoved = true;
+            break;
         }
         default: {
             break;

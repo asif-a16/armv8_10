@@ -44,7 +44,7 @@ void printBoard(piece_t *board) {
     printf("\n");
 }
 
-piece_t *initializeBoard() {
+piece_t *initializeBoard() { // this is a test board, it will be reset in due time
     static piece_t board[64] = {
         3,  2,  4,  1,   5,  4,  2,  3,
         0,  0,  0,  0,   0,  0,  0,  0,
