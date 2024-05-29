@@ -29,13 +29,6 @@ void initFixedArrayLarge(FixedArrayLarge *fa) {
     fa->size = 0;
 }
 
-void initFixedArrayMassive(FixedArrayMassive *fam) {
-    for (int i = 0; i < FULL_BOARD_SIZE; i++) {
-        initFixedArray(&(fam->array[i]));
-    }
-    fam->size = 0;
-}
-
 void addElement(FixedArray *fa, int element) {
     if (fa->size < MAX_SIZE) {
         fa->array[fa->size] = element;
@@ -86,7 +79,7 @@ FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2) {
     return result;
 }
 
-int compare(const void *a, const void *b) {
+/*int compare(const void *a, const void *b) {
     return (*(int*)a - *(int*)b);
 }
 
@@ -116,7 +109,7 @@ void intersect(int *arr1, int size1, int *arr2, int size2, int *result, int *ret
     for (i = 0; i < *returnSize; i++) {
         result[i] = temp[i];
     }
-}
+}*/
 
 FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2) {
     FixedArray result;
