@@ -11,6 +11,7 @@ GameState initializeGameState() {
     state.previousMove = -1;
     state.wKingHasMoved = state.bKingHasMoved = false;
     state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
+    state.endReason = Undetermined;
     return state;
 }
 

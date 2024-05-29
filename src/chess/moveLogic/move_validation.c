@@ -1,7 +1,6 @@
 #include "move_validation.h"
 #include <stdbool.h>
 #define blackMask 0b1000
-#include "move_validation.h"
 #include "king_moves.h"
 
 
