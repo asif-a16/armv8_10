@@ -4,11 +4,11 @@
 #include "piece_t.h"
 #include <stdbool.h>
 
-typedef enum {
+typedef enum : int {
     Stalemate,
     Checkmate,
     InsufficientMaterial,
-    FuftyMoveRule,
+    FiftyMoveRule,
     ThreeFoldRepetition,
     Undetermined = 8
 } GameEnd;
