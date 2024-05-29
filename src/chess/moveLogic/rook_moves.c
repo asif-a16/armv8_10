@@ -1,19 +1,19 @@
 #include "rook_moves.h"
 #include <stdlib.h>
 
-FixedArray rmove(piece_t *board, int startpos, int turn) {
-    FixedArray validmoves;
-    initFixedArray(&validmoves);
+FixedArray allPossibleRookMoves(const piece_t *board, int startPosition, int turn) {
+    FixedArray validMoves;
+    initFixedArray(&validMoves);
     dir_t dir = 1;
     for (int i = 0; i < 64; i ++){
-        if (i % 8 == startpos % 8) {
-            if (i > startpos) {dir = North;} else {dir = South;}
-        } else if (i / 8 == startpos / 8) {
-            if (i > startpos) {dir = East;} else {dir = West;}
+        if (i % 8 == startPosition % 8) {
+            if (i > startPosition) { dir = North;} else { dir = South;}
+        } else if (i / 8 == startPosition / 8) {
+            if (i > startPosition) { dir = East;} else { dir = West;}
         } else {
             continue;
         }
-        if(directionalValidation(board,startpos,i,dir,turn)) { addElement(&validmoves,i); }
+        if(directionalValidation(board, startPosition, i, dir, turn)) { addElement(&validMoves, i); }
     }
-    return validmoves;
+    return validMoves;
 }

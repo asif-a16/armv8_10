@@ -3,6 +3,7 @@
 #include "../board.h"
 #include <stdbool.h>
 #include "../arrays.h"
+#include "get_moves.h"
 
 typedef enum {
     North     = 8,
@@ -15,14 +16,16 @@ typedef enum {
     NorthWest = 7
 } dir_t;
 
-int validMove(const piece_t *board, piece_t piece, int endPos);
-bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direction, int turn);
+int validateMove(const piece_t *board, piece_t piece, int endPos);
+bool directionalValidation(const piece_t *board, int startpos, int endpos, dir_t direction, int turn);
 bool isPawnNotBlocked(const piece_t *board, int pos);
-int pawnTake(const piece_t *board, piece_t pawn, int pos);
-int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
-int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev);
+int pawnCanCapture(const piece_t *board, piece_t pawn, int potentialEnemyPos);
+int whiteCanEnPassant(int posAfterEnPassanting, int prev);
+int blackCanEnPassant(int posAfterEnPassanting, int prev);
 void removePiece(piece_t *board, int pos);
 void addPiece(piece_t *board, int piece, int pos);
+bool isValidMove(const GameState *state, Move move);
+bool positionIsEmpty(const piece_t *board, int pos);
 
 
 

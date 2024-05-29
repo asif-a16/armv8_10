@@ -43,3 +43,22 @@ void printBoard(piece_t *board) {
     }
     printf("\n");
 }
+
+piece_t *initializeBoard() {
+    static piece_t board[64] = {
+        3,  2,  4,  1,   5,  16,  16,  3,
+        0,  0,  0,  0,   0,  0,  0,  0,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+         8,  8,  8,  8,  8,  8,  8,  8,
+        11, 10, 12,  9, 13, 12, 10, 11
+    };
+    return board;
+}
+
+void printGameState(const GameState *state) {
+    printBoard(state->board);
+    printf("\n");
+}

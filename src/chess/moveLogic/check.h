@@ -4,7 +4,8 @@
 #include "../arrays.h"
 #include "../board.h"
 
-bool isInCheck(piece_t *board, const int *currentPlayer, int prev);
-bool hasLegalMoves(piece_t *board, int *currentPlayer, int prev);
+bool isInCheck(GameState state, Move move);
+bool hasLegalMoves(GameState state, Move move);
+bool checkForCheckmate(GameState *state);
 
 #endif //ARMV8_10_CHECK_H

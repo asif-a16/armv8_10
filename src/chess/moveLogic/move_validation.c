@@ -4,7 +4,7 @@
 #include "move_validation.h"
 
 
-int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
+int validateMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
     if (board[endPos] == x) {
         return 1;
     }
@@ -24,31 +24,40 @@ int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the
     }
 }
 
+bool isValidMove(const GameState *state, Move move) {
+    if (validateMove(state->board, move.pieceToMove, move.endPos)) {
+        FixedArray possibleMoves = getMoves(*state, move);
+        printf("Possible Moves ");
+        printArray(&possibleMoves); // testing
+        return isInArray(&possibleMoves, move.endPos);
+    } else return false;
+}
+
 bool isPawnNotBlocked(const piece_t *board, int pos) {
     return board[pos] & 0b10000;
 }
 
-int pawnTake(const piece_t *board, piece_t pawn, int pos) {
-    if (pos >= 0 && pos < 64) {
-        if (pawn & blackMask) { //Checks if the piece is black
-            return !((board[pos]) & 0b11000);
-        } else {
-            return ((board[pos]) & blackMask);
-        }
+int pawnCanCapture(const piece_t *board, piece_t pawn, int potentialEnemyPos) {
+    bool isEnemyPositionEmpty = board[potentialEnemyPos] & 0b10000;
+    if (isEnemyPositionEmpty) return false;
+
+    bool isPieceBlack = pawn & blackMask;
+    bool potentialEnemyPieceIsBlack = board[potentialEnemyPos] & blackMask;
+    if (isPieceBlack) {
+        return !potentialEnemyPieceIsBlack;
+    } else return potentialEnemyPieceIsBlack;
+}
+
+int whiteCanEnPassant(int posAfterEnPassanting, int prev) { //prev is the last double whitePawn push position
+    if (posAfterEnPassanting >= 40 && posAfterEnPassanting < 48) {
+        return (posAfterEnPassanting - 8 == prev);
     }
     return 0;
 }
 
-int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the last double pawn push position
-    if (pos >= 40 && pos < 48) {
-        return (pos - 8 == prev);
-    }
-    return 0;
-}
-
-int bEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the last double pawn push position
-    if (pos >= 16 && pos < 24) {
-        return (pos + 8 == prev);
+int blackCanEnPassant(int posAfterEnPassanting, int prev) { //prev is the last double blackPawn push position
+    if (posAfterEnPassanting >= 16 && posAfterEnPassanting < 24) {
+        return (posAfterEnPassanting + 8 == prev);
     } else {
         return 0;
     }
@@ -62,7 +71,11 @@ void addPiece(piece_t *board, int piece, int pos) {
     board[pos] = piece;
 }
 
-bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direction, int turn){
+bool positionIsEmpty(const piece_t *board, int pos) {
+    return board[pos] & 0b10000;
+}
+
+bool directionalValidation(const piece_t *board, int startpos, int endpos, dir_t direction, int turn){
     int directionPositions[] = {
         startpos+direction,
         startpos+(2*direction),
