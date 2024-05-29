@@ -17,13 +17,24 @@ bool isInCheck(GameState state) {
             kingPos = i;
         }
     }
+    printArrayMassive(enemyMoves);
     return isInMassiveArray(&enemyMoves, kingPos);
 }
 
-//bool hasLegalMoves(GameState state, Move move) {
-//    return 0 == allPossibleMoves(state, move).size;
+//bool hasLegalMoves(GameState state) {
+//    int currentPlayer = state.currentPlayer;
+//    piece_t *board = state.board;
+//    piece_t currentPiece = x;
+//    for (int i = 0; i < 64; i++){
+//        if (board[i] == x) { continue; }
+//        if((!currentPlayer) && !(board[i]&0b1000)){
+//            currentPiece = board[i];
+//        }
+//
+//    }
 //}
 
-bool checkForCheckmate(GameState *state) {
-    return false;
+bool mate(GameState *state) {
+    int currentPlayer = state->currentPlayer;
+
 }
