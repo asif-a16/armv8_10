@@ -4,11 +4,21 @@
 #include "piece_t.h"
 #include <stdbool.h>
 
+typedef enum : int {
+    Stalemate,
+    Checkmate,
+    InsufficientMaterial,
+    FiftyMoveRule,
+    ThreeFoldRepetition,
+    Undetermined = 8
+} GameEnd;
+
 typedef struct {
     piece_t *board;
     int currentPlayer;
     int previousMove;
     bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved;
+    GameEnd endReason;
 } GameState;
 
 typedef struct {

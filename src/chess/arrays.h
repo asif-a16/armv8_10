@@ -15,15 +15,8 @@ typedef struct {
     int size;
 } FixedArrayLarge;
 
-typedef struct {
-    FixedArray array[FULL_BOARD_SIZE];
-    int size;
-} FixedArrayMassive;
-
-
 void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
-void initFixedArrayMassive(FixedArrayMassive *fam);
 
 void addElement(FixedArray *fa, int element);
 FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2);
