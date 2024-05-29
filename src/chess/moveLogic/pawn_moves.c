@@ -10,6 +10,26 @@ bool blackPawnIsOnOriginalRank(int pos) {
     return (pos >= 48 && pos < 56);
 }
 
+void addPossibleWhiteEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo) {
+    int possibleCaptures[] = {pos + 7, pos + 9};
+
+    for (int i = 0; i < 2; i++) {
+        if (whiteCanEnPassant(possibleCaptures[i], prev)) {
+            addElement(arrayToAddTo, possibleCaptures[i]);
+        }
+    }
+}
+
+void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo) {
+    int possibleCaptures[] = {pos + 7, pos + 9};
+
+    for (int i = 0; i < 2; i++) {
+        if (blackCanEnPassant(possibleCaptures[i], prev)) {
+            addElement(arrayToAddTo, possibleCaptures[i]);
+        }
+    }
+}
+
 FixedArray allPossibleWhitePawnMoves(piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validMoves;
     initFixedArray(&validMoves);
@@ -33,16 +53,12 @@ FixedArray allPossibleWhitePawnMoves(piece_t *board, int pos, int prev) { //Retu
             isBlocked = true;
         }
     }
-    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
+    for (int i = 0; i < 2; i++){
         if(pawnCanCapture(board, 0, possibleCaptures[i])) {
             addElement(&validMoves, possibleCaptures[i]);
         }
     }
-    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
-        if(whiteCanEnPassant(possibleCaptures[i], prev)) {
-            addElement(&validMoves, possibleCaptures[i]);
-        }
-    }
+    addPossibleWhiteEnPassantToArray(pos, prev, &validMoves);
     return validMoves;
 }
 
@@ -75,11 +91,6 @@ FixedArray allPossibleBlackPawnMoves(piece_t *board, int pos, int prev) { //Retu
             addElement(&validMoves, possibleCaptures[i]);
         }
     }
-    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
-        if(blackCanEnPassant(possibleCaptures[i], prev)) {
-            addElement(&validMoves, possibleCaptures[i]);
-        }
-    }
-    
+    addPossibleBlackEnPassantToArray(pos, prev, &validMoves);
     return validMoves;
 }
