@@ -140,11 +140,18 @@ Move getValidMove(GameState *state) {
         FixedArray possibleMoves = getMoves(state->board,pieceToMove,strtPos,state->previousMove);
         
         if (pieceToMove == K) {
-            if (whiteCanCastleShort(*state, moveResult)) {
+            if (whiteCanCastleShort(*state)) {
                 addElement(&possibleMoves, 6);
             }
-            if (whiteCanCastleLong(*state, moveResult)) {
+            if (whiteCanCastleLong(*state)) {
                 addElement(&possibleMoves, 2);
+            }
+        } else if (pieceToMove == k) {
+            if (blackCanCastleShort(*state)) {
+                addElement(&possibleMoves, 62);
+            }
+            if (blackCanCastleLong(*state)) {
+                addElement(&possibleMoves, 58);
             }
         }
 
@@ -170,7 +177,7 @@ Move getValidMove(GameState *state) {
                 printf("bruh please give valid range\n\n");
                 continue;
             }
-
+            
             
             moveResult.strtPos = strtPos;
             moveResult.pieceToMove = pieceToMove;
