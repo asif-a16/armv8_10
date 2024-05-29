@@ -65,7 +65,6 @@ FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) 
                 isSameColour = true;
             }
         }
-
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
             // printf("yo\n");
@@ -196,7 +195,6 @@ Move getValidMove(GameState *state) {
             tempMove.endPos = possibleMoves.array[i];
             executeMove(&tempState,tempMove);
             switchPlayer(&tempState.currentPlayer);
-            
             if (!isInCheck(tempState)) {
                 addElement(&validmoves,possibleMoves.array[i]);
             }
