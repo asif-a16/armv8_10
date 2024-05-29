@@ -65,11 +65,6 @@ extern char __heap_start[];
 extern char __heap_end[];
 static char *brk = &__heap_start[0];
 
-int _brk(void *addr) {
-  brk = addr;
-  return 0;
-}
-
 void *_sbrk(ptrdiff_t incr) {
   char *old_brk = brk;
 
