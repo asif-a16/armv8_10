@@ -28,15 +28,15 @@ bool isPawnNotBlocked(const piece_t *board, int pos) {
     return board[pos] & 0b10000;
 }
 
-int pawnTake(const piece_t *board, piece_t pawn, int pos) {
-    if (pos >= 0 && pos < 64) {
-        if (pawn & blackMask) { //Checks if the piece is black
-            return !((board[pos]) & 0b11000);
-        } else {
-            return ((board[pos]) & blackMask);
-        }
-    }
-    return 0;
+int pawnCanCapture(const piece_t *board, piece_t pawn, int potentialEnemyPos) {
+    bool isEnemyPositionEmpty = board[potentialEnemyPos] & 0b10000;
+    if (isEnemyPositionEmpty) return false;
+
+    bool isPieceBlack = pawn & blackMask;
+    bool potentialEnemyPieceIsBlack = board[potentialEnemyPos] & blackMask;
+    if (isPieceBlack) {
+        return !potentialEnemyPieceIsBlack;
+    } else return potentialEnemyPieceIsBlack;
 }
 
 int wEnPassant(piece_t *board, piece_t pawn, int pos, int prev) { //prev is the last double pawn push position

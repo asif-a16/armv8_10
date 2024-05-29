@@ -121,7 +121,10 @@ int main(void) {
                switchPlayer(currentPlayerPtr);
            }
            continue;
-       } else continue;
+       } else {
+           printf("Move is not valid\n");
+           continue;
+       };
 
         printf("piece to move is %c\n", getPieceChar(pMove.pieceToMove));
         printf("going from: %c%d\n", pMove.startFile, pMove.startRank);

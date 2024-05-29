@@ -26,7 +26,7 @@ FixedArray wpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
         }
     }
     for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
-        if(pawnTake(board,0,possibleCaptures[i])) {
+        if(pawnCanCapture(board, 0, possibleCaptures[i])) {
             addElement(&validmoves,possibleCaptures[i]);
         }
     }
@@ -64,12 +64,12 @@ FixedArray bpmove(piece_t *board, piece_t pawn, int pos, int prev) { //Return a 
         }
     }
     //unsafe
-    for (int i = 0; i < possiblePushes.size; i++){
-        if(pawnTake(board,pawn,possibleCaptures[i])) {
+    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
+        if(pawnCanCapture(board, pawn, possibleCaptures[i])) {
             addElement(&validmoves,possibleCaptures[i]);
         }
     }
-    for (int i = 0; i < possiblePushes.size; i++){
+    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
         if(bEnPassant(board,pawn,possibleCaptures[i],prev)) {
             addElement(&validmoves,possibleCaptures[i]);
         }
