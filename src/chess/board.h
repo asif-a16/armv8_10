@@ -26,6 +26,7 @@ N is used for knights and K for kings (just like in normal chess notation)
 
 void printBoard(piece_t *board);
 piece_t *initializeBoard();
+piece_t *init_castling_into_check_board();
 void printGameState(const GameState *state);
 
 #endif

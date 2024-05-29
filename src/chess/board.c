@@ -58,6 +58,20 @@ piece_t *initializeBoard() { // this is a test board, it will be reset in due ti
     return board;
 }
 
+piece_t *init_castling_into_check_board() {
+    static piece_t board[64] = {
+        3,  16, 16, 16,  5,  4,  2,  3,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16,  9, 9, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+         8,  8,  8,  8,  8,  8,  8,  8,
+        11, 10, 12,  9, 13, 12, 10, 11
+    };
+    return board;
+}
+
 void printGameState(const GameState *state) {
     printBoard(state->board);
     printf("\n");
