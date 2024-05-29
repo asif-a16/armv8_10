@@ -17,7 +17,7 @@ int main(void) {
     GameState state = initializeGameState();
     printGameState(&state);
 
-    while (!checkForCheckmate(&state)) {
+    while (!mate(&state)) {
         Move move = getValidMove(&state);
         executeMove(&state, move);
         printGameState(&state);
