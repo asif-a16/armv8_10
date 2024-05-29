@@ -7,7 +7,10 @@ bool isInCheck(GameState state) {
     int enemyPlayer = !(state.currentPlayer);
     piece_t * board = state.board;
 
-    FixedArrayMassive enemyMoves = allPossibleMoves(board, &enemyPlayer, state.previousMove);
+    // printf("bruh=====================================\n");
+    // printBoard(board);
+    // printf("bruh=====================================\n");
+    FixedArrayMassive enemyMoves = allPossibleMoves(board, enemyPlayer, state.previousMove);
     int kingPos = -1;
     for (int i = 0; i < 64; i++){
         if((!currentPlayer) && board[i] == K) {
@@ -17,7 +20,7 @@ bool isInCheck(GameState state) {
             kingPos = i;
         }
     }
-    printArrayMassive(enemyMoves);
+    // printArrayMassive(enemyMoves);
     return isInMassiveArray(&enemyMoves, kingPos);
 }
 
