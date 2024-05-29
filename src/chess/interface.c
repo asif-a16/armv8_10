@@ -28,6 +28,6 @@ int main(void) {
         }
     }
 
-    printf("Check and mate dawg.\n");
+    printf("Check and mate.\n");
     return 0;
 }
