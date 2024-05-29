@@ -164,7 +164,7 @@ Move getValidMove(GameState *state) {
         }
         GameState tempState;
         piece_t tempBoard[64];
-        for (int i = 0; i < possibleMoves.size - 1; i++){
+        for (int i = 0; i < possibleMoves.size; i++){
             copyBoard(tempBoard,state->board);
             tempState.board = tempBoard;
             tempState.currentPlayer = state->currentPlayer;
@@ -204,6 +204,7 @@ Move getValidMove(GameState *state) {
             }
             tempMove.endPos = possibleMoves.array[i];
             executeMove(&tempState,tempMove);
+            switchPlayer(&tempState.currentPlayer);
             if (!isInCheck(tempState)) {
                 addElement(&validmoves,possibleMoves.array[i]);
             }
