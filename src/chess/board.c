@@ -120,6 +120,19 @@ piece_t *init_castling_into_check_board() {
     };
     return board;
 }
+piece_t *init_pinned_Board() {
+    static piece_t board[64] = {
+        16, 16, 16, 16,  5, 16, 16, 16,
+        16, 16, 16, 16,  2, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 11, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16
+    };
+    return board;
+}
 
 void printGameState(GameState *state) {
     printBoard(state->board);

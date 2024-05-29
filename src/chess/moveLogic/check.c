@@ -17,6 +17,9 @@ bool isInCheck(GameState state) {
             kingPos = i;
         }
     }
+    for (int i = 0; i < enemyMoves.size; i++) {
+        printf("")
+    }
     return isInMassiveArray(&enemyMoves, kingPos);
 }
 
