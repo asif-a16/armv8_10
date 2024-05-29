@@ -4,7 +4,7 @@
 #include "../arrays.h"
 #include "../board.h"
 
-bool isInCheck(GameState state, Move move);
+bool isInCheck(GameState state);
 bool hasLegalMoves(GameState state, Move move);
 bool checkForCheckmate(GameState *state);
 

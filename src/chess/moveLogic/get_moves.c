@@ -97,7 +97,7 @@ int calculatePos(int rank, char file) {
 }
 
 Move getValidMove(GameState *state) {
-    Move moveResult;
+    Move moveResult, tempMove;
     int pieceToMove;
     char startFile, endFile;
     char startRank, endRank;
@@ -134,10 +134,12 @@ Move getValidMove(GameState *state) {
         bool isBlack = (pieceToMove & 0b1000) != 0;
         bool isSameColour = isBlack == state->currentPlayer;
         if (!isSameColour) {
-            printf("bruh thats not your colour bro...\n\n");
+            printf("bruh that's not your colour bro...\n\n");
             continue;
         }
         FixedArray possibleMoves = getMoves(state->board,pieceToMove,strtPos,state->previousMove);
+        FixedArray validmoves;
+        initFixedArray(&validmoves);
         
         if (pieceToMove == K) {
             if (whiteCanCastleShort(*state)) {
@@ -154,12 +156,48 @@ Move getValidMove(GameState *state) {
                 addElement(&possibleMoves, 58);
             }
         }
+        GameState tempState = *state;
+        for (int i = 0; i < possibleMoves.size - 1; i++){
+            tempState = *state;
+            tempMove.strtPos = strtPos;
+            tempMove.pieceToMove = pieceToMove;
+            tempMove.startFile = startFile;
+            tempMove.startRank = startRank;
+            switch (possibleMoves.array[i] % 8){
+                case 0: tempMove.endFile = 'a'; break;
+                case 1: tempMove.endFile = 'b'; break;
+                case 2: tempMove.endFile = 'c'; break;
+                case 3: tempMove.endFile = 'd'; break;
+                case 4: tempMove.endFile = 'e'; break;
+                case 5: tempMove.endFile = 'f'; break;
+                case 6: tempMove.endFile = 'g'; break;
+                case 7: tempMove.endFile = 'h'; break;
+                default: tempMove.endFile = 'a';
+            }
+            switch (possibleMoves.array[i] / 8){
+                case 0: tempMove.endRank = 1; break;
+                case 1: tempMove.endRank = 2; break;
+                case 2: tempMove.endRank = 3; break;
+                case 3: tempMove.endRank = 4; break;
+                case 4: tempMove.endRank = 5; break;
+                case 5: tempMove.endRank = 6; break;
+                case 6: tempMove.endRank = 7; break;
+                case 7: tempMove.endRank = 8; break;
+                default: tempMove.endRank = 1;
+            }
+            tempMove.endPos = possibleMoves.array[i];
+            executeMove(tempState,tempMove);
+            switchPlayer(&(tempState.currentPlayer));
+            if (!isInCheck(tempState)) {
+                addElement(&validmoves,possibleMoves.array[i]);
+            }
+        }
 
         //------------------------------------------------------
         do {
-            //prints all possble moves
+            //prints all possible moves
             printf("possible moves: \n");
-            printArray(possibleMoves);
+            printArray(validmoves);
             printf("\n");
 
             char *end_move = getPlayerInput("enter where piece goes(type 'xx' to cancel): ");
@@ -196,7 +234,7 @@ Move getValidMove(GameState *state) {
             // default:
             //     break;
             // } 
-            if (!isInArray(&possibleMoves,endPos)) {
+            if (!isInArray(&validmoves,endPos)) {
                 printf("bruh you cant move like that bro\n\n");
                 continue;
             } else {

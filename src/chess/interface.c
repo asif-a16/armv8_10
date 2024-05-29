@@ -25,6 +25,6 @@ int main(void) {
         printGameState(&state);
     }
 
-    printf("Check and mate.\n");
+    printf("Szach i mat :)\n");
     return 0;
 }

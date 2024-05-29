@@ -2,7 +2,7 @@
 #include "get_moves.h"
 #include <stdbool.h>
 
-bool isInCheck(GameState state, Move move) {
+bool isInCheck(GameState state) {
     int currentPlayer = state.currentPlayer;
     piece_t * board = state.board;
 

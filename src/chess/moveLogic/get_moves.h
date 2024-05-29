@@ -2,7 +2,9 @@
 #define ARMV8_10_GET_MOVES_H
 
 #include "piece_t.h"
+#include "check.h"
 #include <stdbool.h>
+#include "move_execution.h"
 
 typedef enum {
     None,
