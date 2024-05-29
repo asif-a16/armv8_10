@@ -1,7 +1,7 @@
 #include "queen_moves.h"
 #include <stdlib.h>
 
-FixedArray allPossibleQueenMoves(piece_t *board, int startpos, int turn) {
+FixedArray allPossibleQueenMoves(const piece_t *board, int startpos, int turn) {
     FixedArray validMoves;
     initFixedArray(&validMoves);
     dir_t dir = 1;

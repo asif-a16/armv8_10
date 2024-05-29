@@ -4,6 +4,6 @@
 #include "../board.h"
 #include "move_validation.h"
 
-FixedArray allPossibleRookMoves(piece_t *board, int startPosition, int turn);
+FixedArray allPossibleRookMoves(const piece_t *board, int startPosition, int turn);
 
 #endif //ARMV8_10_ROOK_MOVES_H

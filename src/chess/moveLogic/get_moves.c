@@ -6,9 +6,13 @@
 #include "knight_moves.h"
 #include "king_moves.h"
 
-FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
+FixedArray getMoves(GameState state, Move move) {
     FixedArray emptyArray = { .size = 0 };
-    int currentPlayer = (int) (piece & 0b1000);
+    int currentPlayer = state.currentPlayer;
+    piece_t * board = state.board;
+    int pos = move.strtPos;
+    int prevMove = state.previousMove;
+    int piece = move.pieceToMove;
 
     switch (piece) {
     case P:
@@ -35,16 +39,18 @@ FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
 
     case K:
     case k:
-        return allPossibleKingMoves(board, pos, currentPlayer);
+        return allPossibleKingMoves(state, move);
 
     default:
         return emptyArray;
     }
 }
 
-FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int prev) {
+FixedArrayLarge allPossibleMoves(GameState state, Move move) {
     FixedArrayLarge allMovesPossible;
     initFixedArrayLarge(&allMovesPossible);
+    int currentPlayer = state.currentPlayer;
+    piece_t * board = state.board;
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
@@ -54,11 +60,11 @@ FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int p
         }
         
         bool isBlack = (currentPiece & 0b1000) != 0;
-        bool isSameColour = isBlack == *currentPlayer;
+        bool isSameColour = isBlack == currentPlayer;
         
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece =
-             getMoves(board, currentPiece, i, prev);
+             getMoves(state, move);
 
             arrayUnion(&allMovesPossible, &movesPossibleForCurrentPiece);
         }

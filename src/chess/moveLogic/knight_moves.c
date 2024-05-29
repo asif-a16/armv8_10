@@ -1,7 +1,7 @@
 #include "knight_moves.h"
 #include "move_validation.h"
 
-FixedArray allPossibleKnightMoves(piece_t *board, piece_t knight, int pos) {
+FixedArray allPossibleKnightMoves(const piece_t *board, piece_t knight, int pos) {
     FixedArray validMoves;
     initFixedArray(&validMoves);
 

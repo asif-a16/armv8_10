@@ -34,7 +34,7 @@ void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddT
     }
 }
 
-FixedArray allPossibleWhitePawnMoves(piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
+FixedArray allPossibleWhitePawnMoves(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validMoves;
     initFixedArray(&validMoves);
 
@@ -66,7 +66,7 @@ FixedArray allPossibleWhitePawnMoves(piece_t *board, int pos, int prev) { //Retu
     return validMoves;
 }
 
-FixedArray allPossibleBlackPawnMoves(piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
+FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validMoves;
     initFixedArray(&validMoves);
 

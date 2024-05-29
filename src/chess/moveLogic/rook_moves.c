@@ -1,7 +1,7 @@
 #include "rook_moves.h"
 #include <stdlib.h>
 
-FixedArray allPossibleRookMoves(piece_t *board, int startPosition, int turn) {
+FixedArray allPossibleRookMoves(const piece_t *board, int startPosition, int turn) {
     FixedArray validMoves;
     initFixedArray(&validMoves);
     dir_t dir = 1;

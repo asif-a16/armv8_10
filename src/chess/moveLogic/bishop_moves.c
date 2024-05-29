@@ -2,7 +2,7 @@
 #include "move_validation.h"
 #include <stdlib.h>
 
-FixedArray allPossibleBishopMoves(piece_t *board, int startpos, int turn) {
+FixedArray allPossibleBishopMoves(const piece_t *board, int startpos, int turn) {
     FixedArray validMoves;
     initFixedArray(&validMoves);
     dir_t dir = 1;

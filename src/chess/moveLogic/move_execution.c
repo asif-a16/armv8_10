@@ -1,5 +1,6 @@
 #include "move_execution.h"
 #include "execute_pawn_move.h"
+#include "king_moves.h"
 
 void switchPlayer(int *currentPlayer) {
     *currentPlayer = !(*currentPlayer);
@@ -17,6 +18,11 @@ void executeMove(GameState *state, Move move) {
         case p: {
             executePawnMove(state, &move);
             break;
+        }
+        case R: {
+            if (whiteCanCastleShort(*state, move)) {
+
+            }
         }
         default: {
             break;
