@@ -6,8 +6,7 @@ OBJCOPY = $(CROSS_COMPILE)objcopy
 CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mgeneral-regs-only -mcpu=cortex-a53
 LDFLAGS = -T linker.ld
 
-# Add syscalls.o to the list of object files
-OBJ = src/start.o src/main.o
+OBJ = src/start.o src/main.o src/syscalls.o libc.a 
 
 all: kernel8.img
 

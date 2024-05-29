@@ -1,4 +1,4 @@
-// #include <stdlib.h>
+#include <stdlib.h>
 
 volatile unsigned int *const GPIO_FSEL1 = (unsigned int *)0x3F200004;
 volatile unsigned int *const GPIO_SET0 = (unsigned int *)0x3F20001C;
@@ -10,9 +10,14 @@ void delay(volatile unsigned int count) {
 }
 
 int main(void) {
-  // malloc an array
-  int arr[10];
-  // int *arr = (int *)malloc(10 * sizeof(int));
+  // Write hello world to a file
+
+  // Configure the LED pin as an output (GPIO 16 on the Raspberry Pi)
+  *GPIO_FSEL1 = (*GPIO_FSEL1 & ~(7 << 18)) | (1 << 18);
+  *GPIO_SET0 = (1 << 16);
+
+  // int arr[10];
+  int *arr = (int *)malloc(10 * sizeof(int));
 
   arr[0] = 0;
   arr[1] = 1;
@@ -24,9 +29,6 @@ int main(void) {
   arr[7] = 1;
   arr[8] = 1;
   arr[9] = 1;
-
-  // Configure the LED pin as an output (GPIO 16 on the Raspberry Pi)
-  *GPIO_FSEL1 = (*GPIO_FSEL1 & ~(7 << 18)) | (1 << 18);
 
   int index = 0;
   while (1) {

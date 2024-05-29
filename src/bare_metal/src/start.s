@@ -1,9 +1,7 @@
 .global _start
 
 _start:
-    mov x1, 0x80000
-    mov sp, x1
-
+    mov sp, 8192
     bl main
 .:
     b .
