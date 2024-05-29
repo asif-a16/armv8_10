@@ -23,6 +23,10 @@ int main(void) {
         printGameState(&state);
     }
 
-    printf("Szach i mat :)\n");
+    if (state.endReason == Checkmate){
+        printf("GGEZ lil bro");
+    } else if (state.endReason == Stalemate){
+        printf("NOOOOOOOO HOW DID I STALEMATE THAT");
+    }
     return 0;
 }
