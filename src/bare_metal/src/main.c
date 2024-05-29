@@ -1,44 +1,35 @@
 #include <stdlib.h>
 
-volatile unsigned int *const GPIO_FSEL1 = (unsigned int *)0x3F200004;
-volatile unsigned int *const GPIO_SET0 = (unsigned int *)0x3F20001C;
-volatile unsigned int *const GPIO_CLR0 = (unsigned int *)0x3F200028;
-
-void delay(volatile unsigned int count) {
-  while (count--) {
-  }
-}
+#include "delays.h"
+#include "gpio.h"
+#include "lfb.h"
+#include "uart.h"
 
 int main(void) {
-  // Write hello world to a file
+  // // set up serial console
+  uart_init();
 
-  // Configure the LED pin as an output (GPIO 16 on the Raspberry Pi)
-  *GPIO_FSEL1 = (*GPIO_FSEL1 & ~(7 << 18)) | (1 << 18);
-  *GPIO_SET0 = (1 << 16);
+  lfb_t lfb = lfb_init();
 
-  // int arr[10];
-  int *arr = (int *)malloc(10 * sizeof(int));
+  // display a pixmap
+  int arr[10];
 
-  arr[0] = 0;
-  arr[1] = 1;
-  arr[2] = 0;
-  arr[3] = 1;
-  arr[4] = 0;
-  arr[5] = 0;
-  arr[6] = 0;
-  arr[7] = 1;
-  arr[8] = 1;
-  arr[9] = 1;
+  arr[0] = 0xFF0000;
+  arr[1] = 0x00FF00;
+  arr[2] = 0x0000FF;
+  arr[3] = 0xFFFF00;
+  arr[4] = 0xFF00FF;
+  arr[5] = 0x00FFFF;
+  arr[6] = 0xFFFFFF;
+  arr[7] = 0x000000;
+  arr[8] = 0x0000FF;
+  arr[9] = 0x00FF00;
 
   int index = 0;
   while (1) {
-    if (arr[index]) {
-      *GPIO_SET0 = (1 << 16);
-    } else {
-      *GPIO_CLR0 = (1 << 16);
-    }
+    lfb_showpicture(&lfb, arr[index]);
 
-    delay(500000);
+    wait_msec(1000000);
 
     index++;
     if (index == 10) {

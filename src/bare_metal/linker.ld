@@ -11,6 +11,7 @@ ENTRY(_start)
 /* Define the sections */
 SECTIONS
 {
+    /* . = 0x80000; */
     /* Start of the text section */
     .text :
     {
@@ -73,3 +74,5 @@ SECTIONS
     . = ALIGN(4);
     _end = .;
 }
+
+_bss_size = (_bss_end - _bss_start)>>3;

@@ -1,15 +1,16 @@
 #include <errno.h>
 #include <stddef.h>
 #include <sys/stat.h>
+#include "uart.h"
 
 #ifndef S_IFCHR
-#define S_IFCHR  0020000
+#define S_IFCHR 0020000
 #endif
 
 #undef errno
 extern int errno;
 
-int close(int file) {
+int _close(int file) {
   return -1;
 }
 
@@ -26,7 +27,7 @@ int fork(void) {
   return -1;
 }
 
-int fstat(int file, struct stat *st) {
+int _fstat(int file, struct stat *st) {
   st->st_mode = S_IFCHR;
   return 0;
 }
@@ -35,8 +36,9 @@ int getpid(void) {
   return 1;
 }
 
-int isatty(int file) {
-  return 1;
+// The file is NEVER a terminal!
+int _isatty(int file) {
+  return 0;
 }
 
 int kill(int pid, int sig) {
@@ -49,7 +51,7 @@ int link(char *old, char *new) {
   return -1;
 }
 
-int lseek(int file, int ptr, int dir) {
+int _lseek(int file, int ptr, int dir) {
   return 0;
 }
 
@@ -57,7 +59,7 @@ int open(const char *name, int flags, int mode) {
   return -1;
 }
 
-int read(int file, char *ptr, int len) {
+int _read(int file, char *ptr, int len) {
   return 0;
 }
 
@@ -80,11 +82,6 @@ void *_sbrk(ptrdiff_t incr) {
   return old_brk;
 }
 
-int stat(const char *file, struct stat *st) {
-  st->st_mode = S_IFCHR;
-  return 0;
-}
-
 int unlink(char *name) {
   errno = ENOENT;
   return -1;
@@ -95,6 +92,7 @@ int wait(int *status) {
   return -1;
 }
 
-int write(int file, char *ptr, int len) {
-  return len;
+int _write(int file, char *ptr, int len) {
+  uart_puts(ptr);
+  return 0;
 }
