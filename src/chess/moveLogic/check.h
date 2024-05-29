@@ -3,6 +3,7 @@
 
 #include "../arrays.h"
 #include "../board.h"
+#include "get_moves.h"
 
 bool isInCheck(GameState state);
 bool hasLegalMoves(GameState state, Move move);

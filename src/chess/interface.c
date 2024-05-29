@@ -1,8 +1,4 @@
 #include "interface.h"
-#include "board.h"
-#include <stdbool.h>
-#include "check.h"
-#include "move_execution.h"
 
 GameState initializeGameState() {
     GameState state;

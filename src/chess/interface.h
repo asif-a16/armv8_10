@@ -3,6 +3,10 @@
 
 #include "moveLogic/move_validation.h"
 #include "moveLogic/get_moves.h"
+#include "moveLogic/check.h"
+#include "moveLogic/move_execution.h"
+#include "board.h"
+#include <stdbool.h>
 
 #define WHITE 0
 #define BLACK 1
