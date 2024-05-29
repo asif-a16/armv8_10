@@ -9,7 +9,7 @@
 bool whiteCanCastleShort(GameState state, Move move) {
     piece_t * board = state.board;
     FixedArrayLarge enemyMoves;
-    enemyMoves = allPossibleMoves(state, move);
+    enemyMoves = allPossibleMoves(board, &state.currentPlayer, state.previousMove);
     if (!(isInLargeArray(&enemyMoves,4) || isInLargeArray(&enemyMoves,5) || isInLargeArray(&enemyMoves,6) || state.wKingHasMoved || state.wHRookHasMoved)) {
         return (board[5] == 16 && board[6] == 16);
     } else return false;
@@ -18,7 +18,7 @@ bool whiteCanCastleShort(GameState state, Move move) {
 bool whiteCanCastleLong(GameState state, Move move) {
     piece_t * board = state.board;
     FixedArrayLarge enemyMoves;
-    enemyMoves = allPossibleMoves(state, move);
+    enemyMoves = allPossibleMoves(board, &state.currentPlayer, state.previousMove);
     if (!(isInLargeArray(&enemyMoves,4) || isInLargeArray(&enemyMoves,5) || isInLargeArray(&enemyMoves,6) || state.wKingHasMoved || state.wARookHasMoved)) {
         return (board[1] == 16 && board[2] == 16 && board[3] == 16);
     } else return false;
@@ -39,20 +39,20 @@ bool whiteCanCastleLong(GameState state, Move move) {
 //      } else { return false; }
 //}
 
-FixedArray allPossibleKingMoves(GameState state, Move move) {
-    int pos = move.strtPos;
-    piece_t * board = state.board;
+FixedArray allPossibleKingMoves(piece_t *board, piece_t king, int pos) {
     FixedArray validMoves;
     initFixedArray(&validMoves);
 
     int possibleMoves[] = {pos + 8, pos + 9, pos + 1, pos - 7, pos - 8, pos - 9, pos - 1, pos + 7};
 
-    for (int i = 0; i < 8; i++) {
-        if(validateMove(board, move.pieceToMove, possibleMoves[i])) {
+    for (int i = 0; i < sizeof(possibleMoves) / sizeof(int); i++){
+        if(validateMove(board, king, possibleMoves[i])) {
             addElement(&validMoves, possibleMoves[i]);
         }
     }
-//    allPossibleMoves(state, move); segmentation fault
+    return validMoves;
+}
+
 
 
 //    if (whiteCanCastleShort(state, move)) {
@@ -61,5 +61,3 @@ FixedArray allPossibleKingMoves(GameState state, Move move) {
 //    if (whiteCanCastleLong(state, move)) {
 //        addElement(&validMoves, 2);
 //    }
-    return validMoves;
-}
