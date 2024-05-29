@@ -54,14 +54,15 @@ FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int
             continue;
         }
 
-        bool isBlack = (currentPiece & 0b1000) != 0;
-        bool isSameColour = isBlack == *currentPlayer;
+        bool isSameColour = false;
+        if (currentPiece&0b1000 && !currentPlayer) { isSameColour = true; }
+        if (currentPiece&0b11000 && currentPlayer) { isSameColour = true; }
 
         if (isSameColour) {
-            FixedArray movesPossibleForCurrentPiece =
-                    getPossibleMoves(board, currentPiece, i, prev);
-
-            arrayUnionMassive(&allMovesPossible, &movesPossibleForCurrentPiece);
+            FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
+            for (int i = 0; i < movesPossibleForCurrentPiece.size; i++){
+                addElementMassive(&allMovesPossible,movesPossibleForCurrentPiece.array[i]);
+            }
         }
 
     }
