@@ -10,23 +10,46 @@ void movePiece(piece_t *board, Move move) {
     removePiece(board, move.strtPos);
 }
 
-/*void executePawnMove(GameState *state, Move move) {
+void executePawnMove(GameState *state, Move move) {
     if (state->currentPlayer == WHITE) {
         if (whitePawnIsOnOriginalRank(move.strtPos)) {
             state->previousMove = move.endPos;
+            return;
         }
-        if (whiteCanEnPassant())
+        state->previousMove = -1;
+        bool isFileDifferent = move.startFile != move.endFile;
+        bool isEndPosEmpty = positionIsEmpty(state->board, move.endPos);
+
+        if (isFileDifferent && isEndPosEmpty) {
+            removePiece(state->board, move.endPos-8);
+        }
+
+    } else {
+        if (blackPawnIsOnOriginalRank(move.strtPos)) {
+            state->previousMove = move.endPos;
+            return;
+        }
+        state->previousMove = -1;
+        if (move.startFile != move.endFile && positionIsEmpty(state->board, move.endPos)) {
+            removePiece(state->board, move.endPos-8);
+        }
+
     }
-}*/
+}
 
 void executeMove(GameState *state, Move move) {
-    movePiece(state->board, move);
-
-    bool pieceMovedIsWhitePawn = move.pieceToMove == P;
-    bool pieceMovedIsBlackPawn = move.pieceToMove == p;
-    if (pieceMovedIsWhitePawn || pieceMovedIsBlackPawn) {
-        state->previousMove = move.endPos;
+    // to be expanded for more pieces with special moves
+    switch (move.pieceToMove) {
+        case P:
+        case p: {
+            executePawnMove(state, move);
+            break;
+        }
+        default: {
+            break;
+        }
     }
 
+    movePiece(state->board, move);
     switchPlayer(&(state->currentPlayer));
 }

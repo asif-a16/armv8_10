@@ -71,7 +71,11 @@ void addPiece(piece_t *board, int piece, int pos) {
     board[pos] = piece;
 }
 
-bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direction, int turn){
+bool positionIsEmpty(const piece_t *board, int pos) {
+    return board[pos] & 0b10000;
+}
+
+bool directionalValidation(const piece_t *board, int startpos, int endpos, dir_t direction, int turn){
     int directionPositions[] = {
         startpos+direction,
         startpos+(2*direction),

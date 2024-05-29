@@ -17,7 +17,7 @@ typedef enum {
 } dir_t;
 
 int validateMove(const piece_t *board, piece_t piece, int endPos);
-bool directionalValidation(piece_t *board, int startpos, int endpos, dir_t direction, int turn);
+bool directionalValidation(const piece_t *board, int startpos, int endpos, dir_t direction, int turn);
 bool isPawnNotBlocked(const piece_t *board, int pos);
 int pawnCanCapture(const piece_t *board, piece_t pawn, int potentialEnemyPos);
 int whiteCanEnPassant(int posAfterEnPassanting, int prev);
@@ -25,6 +25,7 @@ int blackCanEnPassant(int posAfterEnPassanting, int prev);
 void removePiece(piece_t *board, int pos);
 void addPiece(piece_t *board, int piece, int pos);
 bool isValidMove(const GameState *state, Move move);
+bool positionIsEmpty(const piece_t *board, int pos);
 
 
 
