@@ -157,6 +157,7 @@ Move getValidMove(GameState *state) {
 
         //------------------------------------------------------
         do {
+            print_piece_chosen_Board(state->board, possibleMoves);
             //prints all possble moves
             printf("possible moves: \n");
             printArray(possibleMoves);
