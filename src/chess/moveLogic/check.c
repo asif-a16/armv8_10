@@ -36,5 +36,5 @@ bool isInCheck(GameState state) {
 
 bool mate(GameState *state) {
     int currentPlayer = state->currentPlayer;
-
+    return false;
 }
