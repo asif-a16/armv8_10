@@ -55,10 +55,16 @@ FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int
         }
 
         bool isSameColour = false;
-        if (currentPiece&0b1000 && currentPlayer) {
-            isSameColour = true;
+        if (currentPlayer) {
+            if (currentPiece&0b1000){
+                isSameColour = true;
+            }
         }
-        if (currentPiece&0b11000 && currentPlayer) { isSameColour = true; }
+        if (!currentPlayer) {
+            if (!(currentPiece&0b1000)){
+                isSameColour = true;
+            }
+        }
 
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
