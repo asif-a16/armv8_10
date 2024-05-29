@@ -96,3 +96,72 @@ FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev) 
     }
     return allMoves;
 }
+
+char* getPlayerMove() {
+    static char move[6];
+    printf("Enter your move: ");
+    scanf("%5s", move);
+
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) { }
+    return move;
+}
+
+bool isFileInBoard(char file) {
+    return file >= 'a' && file <= 'h';
+}
+
+bool isRankInBoard(int rank) {
+    return rank >= 1 && rank <= 8;
+}
+
+int calculatePos(int rank, char file) {
+    return (rank - 1) * 8 + file - 'a';
+}
+
+Move getValidMove(GameState *state) {
+    Move moveResult;
+    int pieceToMove;
+    char startFile, endFile;
+    int startRank, endRank;
+
+    while (true) {
+        char *move = getPlayerMove();
+        printf("\n");
+
+        startFile = move[0];
+        endFile = move[3];
+        startRank = move[1] - '0';
+        endRank = move[4] - '0';
+
+        if (!(isFileInBoard(startFile) && isFileInBoard(endFile)
+              && isRankInBoard(startRank) && isRankInBoard(endRank))) {
+            printf("bruh please give valid range\n\n");
+            continue;
+        }
+
+
+        moveResult.strtPos = calculatePos(startRank, startFile);
+        moveResult.endPos = calculatePos(endRank, endFile);
+
+        pieceToMove = state->board[moveResult.strtPos];
+
+        if (pieceToMove & 0b10000) { // piece to move is empty
+            printf("bro theres nothing there to move\n\n");
+            continue;
+        }
+
+        bool isBlack = (pieceToMove & 0b1000) != 0;
+        bool isSameColour = isBlack == state->currentPlayer;
+
+        if (isSameColour) {
+            moveResult.pieceToMove = pieceToMove;
+            moveResult.startFile = startFile;
+            moveResult.endFile = endFile;
+            moveResult.startRank = startRank;
+            moveResult.endRank = endRank;
+            return moveResult;
+        }
+        printf("Must select your own piece\n\n");
+    }
+}

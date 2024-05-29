@@ -4,7 +4,7 @@
 #include "move_validation.h"
 
 
-int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
+int validateMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
     if (board[endPos] == x) {
         return 1;
     }
@@ -22,6 +22,15 @@ int validMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the
             return 0;
         }
     }
+}
+
+bool isValidMove(const GameState *state, Move move) {
+    if (validateMove(state->board, move.pieceToMove, move.endPos)) {
+        FixedArray possibleMoves = getMoves(state->board, move.pieceToMove, move.strtPos, state->previousMove);
+        printf("Possible Moves ");
+        printArray(&possibleMoves); // testing
+        return isInArray(&possibleMoves, move.endPos);
+    } else return false;
 }
 
 bool isPawnNotBlocked(const piece_t *board, int pos) {

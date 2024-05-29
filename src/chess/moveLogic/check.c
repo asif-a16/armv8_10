@@ -20,3 +20,7 @@ bool isInCheck(piece_t *board, const int *currentPlayer, int prev) {
 bool hasLegalMoves(piece_t *board, int *currentPlayer, int prev) {
     return 0 == allPossibleMoves(board, currentPlayer, prev).size;
 }
+
+bool checkForCheckmate(GameState *state) {
+    return false; // Placeholder
+}
