@@ -5,39 +5,40 @@
 #include "queen_moves.h"
 #include "knight_moves.h"
 #include "king_moves.h"
-#include <string.h>
 
 FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
-    FixedArray fa = { .size = 0 };
+    FixedArray emptyArray = { .size = 0 };
+    int currentPlayer = (int) (piece & 0b1000);
+
     switch (piece) {
     case P:
-        return possibleWhitePawnMoves(board, piece, pos, prevMove);
+        return allPossibleWhitePawnMoves(board, pos, prevMove);
 
     case p:
-        return possibleBlackPawnMoves(board, piece, pos, prevMove);
+        return allPossibleBlackPawnMoves(board, pos, prevMove);
 
     case Q:
     case q:
-        return qmove(board, pos, piece&0b1000);
+        return allPossibleQueenMoves(board, pos, currentPlayer);
 
     case N:
     case n:
-        return nmove(board, piece, pos);
+        return allPossibleKnightMoves(board, piece, pos);
 
     case R:
     case r:
-        return rmove(board, pos, piece&0b1000);
+        return allPossibleRookMoves(board, pos, currentPlayer);
 
     case B:
     case b:
-        return bmove(board, pos, piece&0b1000);
+        return allPossibleBishopMoves(board, pos, currentPlayer);
 
     case K:
     case k:
-        return kmove(board, pos, piece&0b1000);
+        return allPossibleKingMoves(board, pos, currentPlayer);
 
     default:
-        return fa;
+        return emptyArray;
     }
 }
 
@@ -64,37 +65,6 @@ FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int p
         
     }
     return allMovesPossible;
-}
-
-void copyFixedArray(FixedArray *dest, FixedArray *src) {
-    if (src->size <= MAX_SIZE) {
-        memcpy(dest->array, src->array, src->size * sizeof(int));
-        dest->size = src->size;
-    }
-}
-
-FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev) {
-    FixedArrayMassive allMoves = { .size = 0 };
-
-    for (int i = 0; i < FULL_BOARD_SIZE; i++) {
-        int currentPiece = board[i];
-        bool isEmpty = currentPiece & 0b10000;
-        if (isEmpty) {
-            continue;
-        }
-        
-        bool isBlack = (currentPiece & 0b1000) != 0;
-        bool isSameColour = isBlack == *currentPlayer;
-        
-        if (isSameColour) {
-            FixedArray movesPossibleForCurrentPiece =
-             getMoves(board, currentPiece, i, prev);
-
-             copyFixedArray(&allMoves.array[i], &movesPossibleForCurrentPiece);
-        }
-        
-    }
-    return allMoves;
 }
 
 char* getPlayerMove() {

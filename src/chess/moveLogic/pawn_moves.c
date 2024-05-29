@@ -10,7 +10,7 @@ bool blackPawnIsOnOriginalRank(int pos) {
     return (pos >= 48 && pos < 56);
 }
 
-FixedArray possibleWhitePawnMoves(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
+FixedArray allPossibleWhitePawnMoves(piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validMoves;
     initFixedArray(&validMoves);
 
@@ -46,7 +46,7 @@ FixedArray possibleWhitePawnMoves(piece_t *board, piece_t pawn, int pos, int pre
     return validMoves;
 }
 
-FixedArray possibleBlackPawnMoves(piece_t *board, piece_t pawn, int pos, int prev) { //Return a list of possible moves for that singular pawn
+FixedArray allPossibleBlackPawnMoves(piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validMoves;
     initFixedArray(&validMoves);
 
@@ -71,7 +71,7 @@ FixedArray possibleBlackPawnMoves(piece_t *board, piece_t pawn, int pos, int pre
     }
 
     for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
-        if(pawnCanCapture(board, pawn, possibleCaptures[i])) {
+        if(pawnCanCapture(board, 8, possibleCaptures[i])) {
             addElement(&validMoves, possibleCaptures[i]);
         }
     }

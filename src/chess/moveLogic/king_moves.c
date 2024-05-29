@@ -2,18 +2,18 @@
 #include "move_validation.h"
 #include <stdbool.h>
 
-FixedArray kmove(piece_t *board, piece_t king, int pos) {
-    FixedArray validmoves;
-    initFixedArray(&validmoves);
+FixedArray allPossibleKingMoves(piece_t *board, piece_t king, int pos) {
+    FixedArray validMoves;
+    initFixedArray(&validMoves);
 
-    int possiblemoves[] = {pos+8,pos+9,pos+1,pos-7,pos-8,pos-9,pos-1,pos+7};
+    int possibleMoves[] = {pos + 8, pos + 9, pos + 1, pos - 7, pos - 8, pos - 9, pos - 1, pos + 7};
 
-    for (int i = 0; i < sizeof(possiblemoves)/sizeof(int); i++){
-        if(validateMove(board, king, possiblemoves[i])) {
-            addElement(&validmoves,possiblemoves[i]);
+    for (int i = 0; i < sizeof(possibleMoves) / sizeof(int); i++){
+        if(validateMove(board, king, possibleMoves[i])) {
+            addElement(&validMoves, possibleMoves[i]);
         }
     }
-    return validmoves;
+    return validMoves;
 }
 
 //All castle functions return true/false, unlike everything else that returns all possible moves

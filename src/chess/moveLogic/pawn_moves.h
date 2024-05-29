@@ -4,8 +4,8 @@
 #include "../board.h"
 #include "../arrays.h"
 
-FixedArray possibleWhitePawnMoves(piece_t *board, piece_t pawn, int pos, int prev);
-FixedArray possibleBlackPawnMoves(piece_t *board, piece_t pawn, int pos, int prev);
+FixedArray allPossibleWhitePawnMoves(piece_t *board, int pos, int prev);
+FixedArray allPossibleBlackPawnMoves(piece_t *board, int pos, int prev)
 bool whitePawnIsOnOriginalRank(int pos);
 bool blackPawnIsOnOriginalRank(int pos);
 

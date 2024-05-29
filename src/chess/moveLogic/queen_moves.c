@@ -1,9 +1,9 @@
 #include "queen_moves.h"
 #include <stdlib.h>
 
-FixedArray qmove(piece_t *board, int startpos, int turn) {
-    FixedArray validmoves;
-    initFixedArray(&validmoves);
+FixedArray allPossibleQueenMoves(piece_t *board, int startpos, int turn) {
+    FixedArray validMoves;
+    initFixedArray(&validMoves);
     dir_t dir = 1;
     for (int i = 0; i < 64; i ++){
         if (i % 8 == startpos % 8) {
@@ -17,7 +17,7 @@ FixedArray qmove(piece_t *board, int startpos, int turn) {
                 if (i > startpos) {dir = NorthEast;} else {dir = SouthEast;}
             }
         }
-        if(directionalValidation(board,startpos,i,dir,turn)) { addElement(&validmoves,i); }
+        if(directionalValidation(board,startpos,i,dir,turn)) { addElement(&validMoves, i); }
     }
-    return validmoves;
+    return validMoves;
 }
