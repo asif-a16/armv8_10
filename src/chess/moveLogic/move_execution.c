@@ -1,5 +1,5 @@
 #include "move_execution.h"
-#include "pawn_moves.h"
+#include "execute_pawn_move.h"
 
 void switchPlayer(int *currentPlayer) {
     *currentPlayer = !(*currentPlayer);
@@ -8,33 +8,6 @@ void switchPlayer(int *currentPlayer) {
 void movePiece(piece_t *board, Move move) {
     addPiece(board, move.pieceToMove, move.endPos);
     removePiece(board, move.strtPos);
-}
-
-void executePawnMove(GameState *state, Move move) {
-    if (state->currentPlayer == WHITE) {
-        if (whitePawnIsOnOriginalRank(move.strtPos)) {
-            state->previousMove = move.endPos;
-            return;
-        }
-        state->previousMove = -1;
-        bool isFileDifferent = move.startFile != move.endFile;
-        bool isEndPosEmpty = positionIsEmpty(state->board, move.endPos);
-
-        if (isFileDifferent && isEndPosEmpty) {
-            removePiece(state->board, move.endPos-8);
-        }
-
-    } else {
-        if (blackPawnIsOnOriginalRank(move.strtPos)) {
-            state->previousMove = move.endPos;
-            return;
-        }
-        state->previousMove = -1;
-        if (move.startFile != move.endFile && positionIsEmpty(state->board, move.endPos)) {
-            removePiece(state->board, move.endPos-8);
-        }
-
-    }
 }
 
 void executeMove(GameState *state, Move move) {

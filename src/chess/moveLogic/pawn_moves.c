@@ -3,7 +3,11 @@
 #include "move_validation.h"
 
 bool whitePawnIsOnOriginalRank(int pos) {
-    return (pos >= 8 && pos < 16);
+    return pos >= 8 && pos < 16;
+}
+
+bool pawnIsOnFinalRank(int pos) {
+    return (pos >= 0 && pos < 8) || (pos >= 56 && pos < 64);
 }
 
 bool blackPawnIsOnOriginalRank(int pos) {

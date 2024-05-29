@@ -10,5 +10,6 @@ void addPossibleWhiteEnPassantToArray(int pos, int prev, FixedArray *arrayToAddT
 void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo);
 bool whitePawnIsOnOriginalRank(int pos);
 bool blackPawnIsOnOriginalRank(int pos);
+bool pawnIsOnFinalRank(int pos);
 
 #endif //ARMV8_10_PAWN_MOVES_H
