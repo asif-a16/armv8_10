@@ -90,7 +90,7 @@ FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev) { 
         }
     }
 
-    for (int i = 0; i < sizeof(possibleCaptures)/sizeof(int); i++){
+    for (int i = 0; i < 2; i++){
         if(pawnCanCapture(board, 8, possibleCaptures[i])) {
             addElement(&validMoves, possibleCaptures[i]);
         }

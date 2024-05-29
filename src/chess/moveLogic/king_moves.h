@@ -3,12 +3,12 @@
 
 #include "../arrays.h"
 #include "../board.h"
+#include "get_moves.h"
 
-FixedArray allPossibleKingMoves(GameState state, Move move);
-bool whiteCanCastleShort(GameState state, Move move);
-bool whiteCanCastleLong(GameState state, Move move);
-bool wLCastle(piece_t *board, int kingMoved, int aRookMoved);
-bool bSCastle(piece_t *board, int kingMoved, int hRookMoved);
-bool bLCastle(piece_t *board, int kingMoved, int aRookMoved);
+FixedArray allPossibleKingMoves(piece_t *board, piece_t king, int pos);
+bool whiteCanCastleShort(GameState state);
+bool whiteCanCastleLong(GameState state);
+bool blackCanCastleShort(GameState state);
+bool blackCanCastleLong(GameState state);
 
 #endif //ARMV8_10_KING_MOVES_H

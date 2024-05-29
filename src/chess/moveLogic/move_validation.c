@@ -1,7 +1,6 @@
 #include "move_validation.h"
 #include <stdbool.h>
 #define blackMask 0b1000
-#include "move_validation.h"
 
 
 int validateMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece
@@ -24,14 +23,25 @@ int validateMove(const piece_t *board, piece_t piece, int endPos) { //Checks if 
     }
 }
 
-bool isValidMove(const GameState *state, Move move) {
-    if (validateMove(state->board, move.pieceToMove, move.endPos)) {
-        FixedArray possibleMoves = getMoves(*state, move);
-        printf("Possible Moves ");
-        printArray(&possibleMoves); // testing
-        return isInArray(&possibleMoves, move.endPos);
-    } else return false;
-}
+// bool isValidMove(const GameState *state, Move move) {
+//     if (validateMove(state->board, move.pieceToMove, move.endPos)) {
+//         FixedArray possibleMoves = getPossibleMoves(state->board,move.pieceToMove,move.strtPos,state->previousMove);
+
+//         if (move.pieceToMove == K) {
+//             if (whiteCanCastleShort(*state, move)) {
+//                 addElement(&possibleMoves, 6);
+//             }
+//             if (whiteCanCastleLong(*state, move)) {
+//                 addElement(&possibleMoves, 2);
+//             }
+
+//         }
+
+//         printf("Possible Moves ");
+//         printArray(possibleMoves); // testing
+//         return isInArray(&possibleMoves, move.endPos);
+//     } else return false;
+// }
 
 bool isPawnNotBlocked(const piece_t *board, int pos) {
     return board[pos] & 0b10000;

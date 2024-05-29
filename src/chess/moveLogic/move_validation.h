@@ -1,9 +1,9 @@
-#ifndef ARMV8_10_MOVE_VALIDATION_H
-#define ARMV8_10_MOVE_VALIDATION_H
-#include "../board.h"
 #include <stdbool.h>
+#include "../board.h"
 #include "../arrays.h"
 #include "get_moves.h"
+#ifndef ARMV8_10_MOVE_VALIDATION_H
+#define ARMV8_10_MOVE_VALIDATION_H
 
 typedef enum {
     North     = 8,
@@ -24,7 +24,7 @@ int whiteCanEnPassant(int posAfterEnPassanting, int prev);
 int blackCanEnPassant(int posAfterEnPassanting, int prev);
 void removePiece(piece_t *board, int pos);
 void addPiece(piece_t *board, int piece, int pos);
-bool isValidMove(const GameState *state, Move move);
+// bool isValidMove(const GameState *state, Move move);
 bool positionIsEmpty(const piece_t *board, int pos);
 
 

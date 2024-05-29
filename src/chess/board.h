@@ -12,6 +12,7 @@ N is used for knights and K for kings (just like in normal chess notation)
 #include "piece_t.h"
 #include "interface.h"
 #include "get_moves.h"
+#include "arrays.h"
 
 /*#define newBoard {          \
      3, 2, 4, 1, 5, 4, 2, 3,\
@@ -25,7 +26,10 @@ N is used for knights and K for kings (just like in normal chess notation)
 }*/
 
 void printBoard(piece_t *board);
+void print_piece_chosen_Board(piece_t *board, FixedArray possible_moves);
 piece_t *initializeBoard();
-void printGameState(const GameState *state);
+piece_t *init_castling_into_check_board();
+piece_t *init_pinned_Board();
+void printGameState(GameState *state);
 
 #endif

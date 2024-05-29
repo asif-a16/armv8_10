@@ -1,5 +1,4 @@
 #include "queen_moves.h"
-#include <stdlib.h>
 
 FixedArray allPossibleQueenMoves(const piece_t *board, int startpos, int turn) {
     FixedArray validMoves;

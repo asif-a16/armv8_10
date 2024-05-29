@@ -6,51 +6,46 @@
 #include "knight_moves.h"
 #include "king_moves.h"
 
-FixedArray getMoves(GameState state, Move move) {
+
+FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
     FixedArray emptyArray = { .size = 0 };
-    int currentPlayer = state.currentPlayer;
-    piece_t * board = state.board;
-    int pos = move.strtPos;
-    int prevMove = state.previousMove;
-    int piece = move.pieceToMove;
+    int currentPlayer = (int) (piece & 0b1000);
 
     switch (piece) {
-    case P:
-        return allPossibleWhitePawnMoves(board, pos, prevMove);
+        case P:
+            return allPossibleWhitePawnMoves(board, pos, prevMove);
 
-    case p:
-        return allPossibleBlackPawnMoves(board, pos, prevMove);
+        case p:
+            return allPossibleBlackPawnMoves(board, pos, prevMove);
 
-    case Q:
-    case q:
-        return allPossibleQueenMoves(board, pos, currentPlayer);
+        case Q:
+        case q:
+            return allPossibleQueenMoves(board, pos, currentPlayer);
 
-    case N:
-    case n:
-        return allPossibleKnightMoves(board, piece, pos);
+        case N:
+        case n:
+            return allPossibleKnightMoves(board, piece, pos);
 
-    case R:
-    case r:
-        return allPossibleRookMoves(board, pos, currentPlayer);
+        case R:
+        case r:
+            return allPossibleRookMoves(board, pos, currentPlayer);
 
-    case B:
-    case b:
-        return allPossibleBishopMoves(board, pos, currentPlayer);
+        case B:
+        case b:
+            return allPossibleBishopMoves(board, pos, currentPlayer);
 
-    case K:
-    case k:
-        return allPossibleKingMoves(state, move);
+        case K:
+        case k:
+            return allPossibleKingMoves(board, piece, pos);
 
-    default:
-        return emptyArray;
+        default:
+            return emptyArray;
     }
 }
 
-FixedArrayLarge allPossibleMoves(GameState state, Move move) {
-    FixedArrayLarge allMovesPossible;
-    initFixedArrayLarge(&allMovesPossible);
-    int currentPlayer = state.currentPlayer;
-    piece_t * board = state.board;
+FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int prev) {
+    FixedArrayMassive allMovesPossible;
+    initFixedArrayMassive(&allMovesPossible);
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
@@ -58,30 +53,33 @@ FixedArrayLarge allPossibleMoves(GameState state, Move move) {
         if (isEmpty) {
             continue;
         }
-        
-        bool isBlack = (currentPiece & 0b1000) != 0;
-        bool isSameColour = isBlack == currentPlayer;
-        
-        if (isSameColour) {
-            FixedArray movesPossibleForCurrentPiece =
-             getMoves(state, move);
 
-            arrayUnion(&allMovesPossible, &movesPossibleForCurrentPiece);
+        bool isSameColour = false;
+        if (currentPiece&0b1000 && !currentPlayer) { isSameColour = true; }
+        if (currentPiece&0b11000 && currentPlayer) { isSameColour = true; }
+
+        if (isSameColour) {
+            FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
+            for (int i = 0; i < movesPossibleForCurrentPiece.size; i++){
+                addElementMassive(&allMovesPossible,movesPossibleForCurrentPiece.array[i]);
+            }
         }
-        
+
     }
     return allMovesPossible;
 }
 
-char* getPlayerMove() {
+char* getPlayerInput(char *string) {
     static char move[6];
-    printf("Enter your move: ");
-    scanf("%5s", move);
+    printf("%s",string);
+    scanf("%2s", move);
 
     int c;
     while ((c = getchar()) != '\n' && c != EOF) { }
     return move;
 }
+
+
 
 bool isFileInBoard(char file) {
     return file >= 'a' && file <= 'h';
@@ -91,53 +89,164 @@ bool isRankInBoard(int rank) {
     return rank >= 1 && rank <= 8;
 }
 
+int check_in_range(char file,char rank) {
+    return !isFileInBoard(file) || !isRankInBoard(rank);
+}
+
 int calculatePos(int rank, char file) {
     return (rank - 1) * 8 + file - 'a';
 }
 
+void copyBoard(piece_t dest[64], const piece_t src[64]){
+    for(int i = 0; i < 64; i++){
+        dest[i] = src[i];
+    }
+}
+
 Move getValidMove(GameState *state) {
-    Move moveResult;
+    Move moveResult, tempMove;
     int pieceToMove;
     char startFile, endFile;
-    int startRank, endRank;
+    char startRank, endRank;
+    int strtPos,endPos;
 
     while (true) {
-        char *move = getPlayerMove();
+
+        printf("=========================================\n");
+        printGameState(state);
+
+        bool restart = false;
+
+        char *start_move = getPlayerInput("enter start piece location: ");
         printf("\n");
 
-        startFile = move[0];
-        endFile = move[3];
-        startRank = move[1] - '0';
-        endRank = move[4] - '0';
+        startFile = start_move[0];
+        startRank = start_move[1] - '0';
+        strtPos = calculatePos(startRank, startFile);
+        pieceToMove = state->board[strtPos];
 
-        if (!isFileInBoard(startFile) || !isFileInBoard(endFile) ||
-            !isRankInBoard(startRank) || !isRankInBoard(endRank)) {
+        //checks if location is in range
+        if (check_in_range(startFile,startRank)) {
             printf("bruh please give valid range\n\n");
             continue;
         }
 
-
-        moveResult.strtPos = calculatePos(startRank, startFile);
-        moveResult.endPos = calculatePos(endRank, endFile);
-
-        pieceToMove = state->board[moveResult.strtPos];
-
-        if (pieceToMove & 0b10000) { // piece to move is empty
+        // checks if there actually is a piece at location
+        if (pieceToMove & 0b10000) { 
             printf("bro theres nothing there to move\n\n");
             continue;
         }
 
+        //checks colour is correct
         bool isBlack = (pieceToMove & 0b1000) != 0;
         bool isSameColour = isBlack == state->currentPlayer;
+        if (!isSameColour) {
+            printf("bruh that's not your colour bro...\n\n");
+            continue;
+        }
+        FixedArray possibleMoves = getPossibleMoves(state->board, pieceToMove, strtPos, state->previousMove);
+        FixedArray validmoves;
+        initFixedArray(&validmoves);
 
-        if (isSameColour) {
+        if (pieceToMove == K) {
+            if (whiteCanCastleShort(*state)) {
+                addElement(&possibleMoves, 6);
+            }
+            if (whiteCanCastleLong(*state)) {
+                addElement(&possibleMoves, 2);
+            }
+        } else if (pieceToMove == k) {
+            if (blackCanCastleShort(*state)) {
+                addElement(&possibleMoves, 62);
+            }
+            if (blackCanCastleLong(*state)) {
+                addElement(&possibleMoves, 58);
+            }
+        }
+        GameState tempState;
+        piece_t tempBoard[64];
+        for (int i = 0; i < possibleMoves.size; i++){
+            copyBoard(tempBoard,state->board);
+            tempState.board = tempBoard;
+            tempState.currentPlayer = state->currentPlayer;
+            tempState.wARookHasMoved = state->wARookHasMoved;
+            tempState.wHRookHasMoved = state->wHRookHasMoved;
+            tempState.wKingHasMoved = state->wKingHasMoved;
+            tempState.bARookHasMoved = state->bARookHasMoved;
+            tempState.bHRookHasMoved = state->bHRookHasMoved;
+            tempState.bKingHasMoved = state->bKingHasMoved;
+            tempState.endReason = state->endReason;
+            tempState.previousMove = state->previousMove;
+            tempMove.strtPos = strtPos;
+            tempMove.pieceToMove = pieceToMove;
+            tempMove.startFile = startFile;
+            tempMove.startRank = startRank;
+            tempMove.endFile = 'a' + (possibleMoves.array[i] % 8);
+            tempMove.endRank = (possibleMoves.array[i] / 8) + 1;
+            tempMove.endPos = possibleMoves.array[i];
+            executeMove(&tempState,tempMove);
+            switchPlayer(&tempState.currentPlayer);
+            
+            if (!isInCheck(tempState)) {
+                addElement(&validmoves,possibleMoves.array[i]);
+            }
+        }
+
+        //------------------------------------------------------
+        do {
+            print_piece_chosen_Board(state->board, validmoves);
+            //prints all possble moves
+            printf("valid moves: \n");
+            printArray(validmoves);
+            printf("\n");
+
+            char *end_move = getPlayerInput("enter where piece goes(type 'xx' to cancel): ");
+            printf("\n");
+            printf("=========================================\n");
+
+            endFile = end_move[0];
+            endRank = end_move[1] - '0';
+            endPos = calculatePos(endRank, endFile);
+
+            if (end_move[0] == 'x' && end_move[1] == 'x') {
+                restart = true;
+                break;
+            } else if (check_in_range(endFile,endRank)) {
+                printf("bruh please give valid range\n\n");
+                continue;
+            }
+            
+            
+            moveResult.strtPos = strtPos;
             moveResult.pieceToMove = pieceToMove;
             moveResult.startFile = startFile;
             moveResult.endFile = endFile;
             moveResult.startRank = startRank;
             moveResult.endRank = endRank;
-            return moveResult;
+            moveResult.endPos = endPos;
+
+            // switch (validateMove(state->board, moveResult.pieceToMove, moveResult.endPos))
+            // {
+            // case 0:
+            //     printf("bruh thats your piece bro");
+            //     continue;
+            
+            // default:
+            //     break;
+            // } 
+            if (!isInArray(&validmoves,endPos)) {
+                printf("bruh you cant move like that bro\n\n");
+                continue;
+            } else {
+                break;
+            }
+
+        } while (true);
+
+        if (restart) {
+            continue;
         }
-        printf("Must select your own piece\n\n");
+        //--------------------------------------------------
+        return moveResult;
     }
 }

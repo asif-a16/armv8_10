@@ -1,5 +1,4 @@
 #include "execute_pawn_move.h"
-#include "get_moves.h"
 
 char* getPromotionPieceFromPlayer() {
     static char move[6];

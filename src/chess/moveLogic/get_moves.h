@@ -1,14 +1,26 @@
 #ifndef ARMV8_10_GET_MOVES_H
 #define ARMV8_10_GET_MOVES_H
 
-#include "piece_t.h"
 #include <stdbool.h>
+#include "../piece_t.h"
+
+typedef enum {
+    None,
+    Stalemate,
+    Checkmate,
+    InsufficientMaterial,
+    FiftyMoveRule,
+    ThreeFoldRepetition,
+    Draw,
+    Resignation,
+} GameEnd;
 
 typedef struct {
     piece_t *board;
     int currentPlayer;
     int previousMove;
     bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved;
+    GameEnd endReason;
 } GameState;
 
 typedef struct {
@@ -21,9 +33,13 @@ typedef struct {
 
 #include "../arrays.h"
 #include "../board.h"
+#include "move_execution.h"
+#include "check.h"
 
-FixedArray getMoves(GameState state, Move move);
-FixedArrayLarge allPossibleMoves(GameState state, Move move);
+FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove);
+FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int prev);
+// FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev);
 Move getValidMove(GameState *state);
 
+ int calculatePos(int rank, char file);
 #endif //ARMV8_10_GET_MOVES_H

@@ -1,8 +1,12 @@
 #ifndef ARMV8_10_INTERFACE_H
 #define ARMV8_10_INTERFACE_H
 
-#include "moveLogic/move_validation.h"
-#include "moveLogic/get_moves.h"
+#include "move_validation.h"
+#include "get_moves.h"
+#include "check.h"
+#include "board.h"
+#include <stdbool.h>
+#include "move_execution.h"
 
 #define WHITE 0
 #define BLACK 1

@@ -3,6 +3,7 @@
 
 #include "move_execution.h"
 #include "pawn_moves.h"
+#include "get_moves.h"
 
 void executePawnMove(GameState *state, Move *move);
 
