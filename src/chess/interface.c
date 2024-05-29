@@ -75,7 +75,7 @@ Move getValidMove(const piece_t *board, const int *currentPlayer) {
             moveResult.endFile = endFile;
             moveResult.startRank = startRank;
             moveResult.endRank = endRank;
-            return moveResult;//problemmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
+            return moveResult;
         }
         printf("Must select your own piece\n\n");
     }
@@ -101,8 +101,6 @@ int main(void) {
 
     while (!isCheckmated) {
         Move pMove = getValidMove(board, currentPlayerPtr);
-
-
         bool isMoveValid = validMove(board, pMove.pieceToMove, pMove.endPos);
 
        if (isMoveValid) {
@@ -125,13 +123,5 @@ int main(void) {
            printf("Move is not valid\n");
            continue;
        };
-
-        printf("piece to move is %c\n", getPieceChar(pMove.pieceToMove));
-        printf("going from: %c%d\n", pMove.startFile, pMove.startRank);
-        printf("to: %c%d\n", pMove.endFile, pMove.endRank);
-        printf("start position is: %d\n", pMove.strtPos);
-        isCheckmated = true; // temp to prevent infinite loop
     }
-
-
 }
