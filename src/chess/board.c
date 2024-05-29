@@ -120,6 +120,19 @@ piece_t *init_castling_into_check_board() {
     };
     return board;
 }
+piece_t *init_pinned_Board_black() {
+    static piece_t board[64] = {
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16,  3, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 10, 16, 16, 16,
+        16, 16, 16, 16, 13, 16, 16, 16
+    };
+    return board;
+}
 piece_t *init_pinned_Board() {
     static piece_t board[64] = {
         16, 16, 16, 16,  5, 16, 16, 16,
