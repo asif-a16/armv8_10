@@ -121,7 +121,7 @@ piece_t *init_castling_into_check_board() {
     return board;
 }
 
-void printGameState(const GameState *state) {
+void printGameState(GameState *state) {
     printBoard(state->board);
     printf("\n");
 }

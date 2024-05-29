@@ -186,7 +186,7 @@ Move getValidMove(GameState *state) {
                 default: tempMove.endRank = 1;
             }
             tempMove.endPos = possibleMoves.array[i];
-            executeMove(tempState,tempMove);
+            executeMove(&tempState,tempMove);
             switchPlayer(&(tempState.currentPlayer));
             if (!isInCheck(tempState)) {
                 addElement(&validmoves,possibleMoves.array[i]);

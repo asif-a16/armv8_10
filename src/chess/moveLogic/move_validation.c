@@ -1,7 +1,6 @@
 #include "move_validation.h"
 #include <stdbool.h>
 #define blackMask 0b1000
-#include "king_moves.h"
 
 
 int validateMove(const piece_t *board, piece_t piece, int endPos) { //Checks if the move goes to a square occupied by the same piece

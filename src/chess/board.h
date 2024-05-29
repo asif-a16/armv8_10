@@ -29,6 +29,6 @@ void printBoard(piece_t *board);
 void print_piece_chosen_Board(piece_t *board, FixedArray possible_moves);
 piece_t *initializeBoard();
 piece_t *init_castling_into_check_board();
-void printGameState(const GameState *state);
+void printGameState(GameState *state);
 
 #endif

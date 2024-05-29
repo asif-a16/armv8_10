@@ -1,10 +1,8 @@
 #ifndef ARMV8_10_GET_MOVES_H
 #define ARMV8_10_GET_MOVES_H
 
-#include "piece_t.h"
 #include <stdbool.h>
-#include "../arrays.h"
-#include "../board.h"
+#include "../piece_t.h"
 
 typedef enum {
     None,
@@ -32,6 +30,11 @@ typedef struct {
     char startFile, endFile;
     int startRank, endRank;
 } Move;
+
+#include "../arrays.h"
+#include "../board.h"
+#include "move_execution.h"
+#include "check.h"
 
 FixedArray getMoves(piece_t *board, piece_t piece, int pos, int prevMove);
 FixedArrayLarge allPossibleMoves(piece_t *board, const int *currentPlayer, int prev);

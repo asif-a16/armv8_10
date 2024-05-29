@@ -3,6 +3,7 @@
 
 #include "../arrays.h"
 #include "../board.h"
+#include "get_moves.h"
 
 FixedArray allPossibleKingMoves(piece_t *board, piece_t king, int pos);
 bool whiteCanCastleShort(GameState state);

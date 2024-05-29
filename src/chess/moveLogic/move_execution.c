@@ -1,6 +1,4 @@
 #include "move_execution.h"
-#include "execute_pawn_move.h"
-#include "king_moves.h"
 
 void switchPlayer(int *currentPlayer) {
     *currentPlayer = !(*currentPlayer);
