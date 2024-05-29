@@ -27,8 +27,14 @@ bool hasLegalMoves(GameState state) {
     piece_t currentPiece = x;
     for (int i = 0; i < 64; i++){
         if (board[i] == x) { continue; }
-        if((!currentPlayer) && !(board[i]&0b1000)){
-            currentPiece = board[i];
+        if((!currentPlayer)) {
+            if (!(board[i]&0b1000)) {
+                currentPiece = board[i];
+            }
+        } else if (currentPlayer){
+            if (board[i]&0b1000) {
+                currentPiece = board[i];
+            }
         }
 
     }
