@@ -30,13 +30,20 @@ bool isValidMove(const GameState *state, Move move) {
         FixedArray possibleMoves = getMoves(state->board,move.pieceToMove,move.strtPos,state->previousMove);
 
         if (move.pieceToMove == K) {
-            if (whiteCanCastleShort(*state, move)) {
+            if (whiteCanCastleShort(*state)) {
                 addElement(&possibleMoves, 6);
             }
-            if (whiteCanCastleLong(*state, move)) {
+            if (whiteCanCastleLong(*state)) {
                 addElement(&possibleMoves, 2);
             }
-
+        }
+        if (move.pieceToMove == k) {
+            if (blackCanCastleShort(*state)) {
+                addElement(&possibleMoves, 62);
+            }
+            if (blackCanCastleLong(*state)) {
+                addElement(&possibleMoves, 58);
+            }
         }
 
         printf("Possible Moves ");
