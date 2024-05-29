@@ -43,7 +43,7 @@ FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove
     }
 }
 
-FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int prev) {
+FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) {
     FixedArrayMassive allMovesPossible;
     initFixedArrayMassive(&allMovesPossible);
 
@@ -55,12 +55,12 @@ FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int
         }
 
         bool isSameColour = false;
-        if (currentPlayer) {
+        if (currentPlayer) { //black = 1
             if (currentPiece&0b1000){
                 isSameColour = true;
             }
         }
-        if (!currentPlayer) {
+        if (!currentPlayer) { //white = 0
             if (!(currentPiece&0b1000)){
                 isSameColour = true;
             }
@@ -68,6 +68,8 @@ FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int
 
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
+            // printf("yo\n");
+            // printArray(movesPossibleForCurrentPiece);
             for (int i = 0; i < movesPossibleForCurrentPiece.size; i++){
                 addElementMassive(&allMovesPossible,movesPossibleForCurrentPiece.array[i]);
             }
