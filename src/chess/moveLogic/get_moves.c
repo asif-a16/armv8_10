@@ -140,7 +140,7 @@ Move getValidMove(GameState *state) {
         FixedArray possibleMoves = getMoves(state->board,pieceToMove,strtPos,state->previousMove);
         FixedArray validmoves;
         initFixedArray(&validmoves);
-        
+
         if (pieceToMove == K) {
             if (whiteCanCastleShort(*state)) {
                 addElement(&possibleMoves, 6);
@@ -195,9 +195,10 @@ Move getValidMove(GameState *state) {
 
         //------------------------------------------------------
         do {
-            //prints all possible moves
+            print_piece_chosen_Board(state->board, possibleMoves);
+            //prints all possble moves
             printf("possible moves: \n");
-            printArray(validmoves);
+            printArray(possibleMoves);
             printf("\n");
 
             char *end_move = getPlayerInput("enter where piece goes(type 'xx' to cancel): ");
@@ -234,7 +235,7 @@ Move getValidMove(GameState *state) {
             // default:
             //     break;
             // } 
-            if (!isInArray(&validmoves,endPos)) {
+            if (!isInArray(&possibleMoves,endPos)) {
                 printf("bruh you cant move like that bro\n\n");
                 continue;
             } else {
