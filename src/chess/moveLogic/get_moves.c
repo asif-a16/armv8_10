@@ -104,8 +104,8 @@ Move getValidMove(GameState *state) {
         startRank = move[1] - '0';
         endRank = move[4] - '0';
 
-        if (!(isFileInBoard(startFile) && isFileInBoard(endFile)
-              && isRankInBoard(startRank) && isRankInBoard(endRank))) {
+        if (!isFileInBoard(startFile) || !isFileInBoard(endFile) ||
+            !isRankInBoard(startRank) || !isRankInBoard(endRank)) {
             printf("bruh please give valid range\n\n");
             continue;
         }
