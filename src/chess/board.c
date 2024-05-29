@@ -146,6 +146,19 @@ piece_t *init_pinned_Board() {
     };
     return board;
 }
+piece_t *about_to_be_mated_board() {
+    static piece_t board[64] = {
+        16, 16, 16, 16,  5, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 11,
+        16, 16, 16, 16, 16, 16, 11, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16
+    };
+    return board;
+}
 
 void printGameState(GameState *state) {
     printBoard(state->board);
