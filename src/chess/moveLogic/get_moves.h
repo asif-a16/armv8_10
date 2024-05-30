@@ -26,6 +26,7 @@ typedef struct {
     int currentPlayer;
     int previousMove;
     bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved;
+    bool wWBishopCaptured, wBBishopCaptured, bWBishopCaptured, bBBishopCaptured;
     PieceCounts pieces;
     GameEnd endReason;
 } GameState;

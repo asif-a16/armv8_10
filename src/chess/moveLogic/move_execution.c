@@ -1,5 +1,7 @@
 #include "move_execution.h"
 
+void updateStateForCapturedPieces(GameState *state, Move move);
+
 void switchPlayer(int *currentPlayer) {
     *currentPlayer = !(*currentPlayer);
 }
@@ -56,6 +58,38 @@ void executeMove(GameState *state, Move move) {
         }
     }
 
+    updateStateForCapturedPieces(state, move);
+
     movePiece(state->board, move);
     switchPlayer(&(state->currentPlayer));
+}
+
+void updateStateForCapturedPieces(GameState *state, Move move) {
+    switch (state->board[move.endPos]) {
+        case x:
+            state->pieces.total++;
+            break;
+        case B: {
+            if (move.endPos % 2) {
+                state->wBBishopCaptured = true;
+            } else state->wWBishopCaptured = true;
+            state->pieces.bishops--;
+            break;
+        }
+        case b: {
+            if (move.endPos % 2) {
+                state->bWBishopCaptured = true;
+            } else state->bBBishopCaptured = true;
+            state->pieces.bishops--;
+            break;
+        }
+        case N:
+        case n: {
+            state->pieces.knights--;
+        }
+        default:
+            break;
+    }
+
+    state->pieces.total--;
 }
