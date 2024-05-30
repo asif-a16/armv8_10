@@ -1,4 +1,5 @@
 #include "game_end.h"
+#include "checkIfThreeFoldRepetition.h"
 
 bool checkIfInsufficientMaterial(GameState *state);
 bool checkIf50MovesRuleApplies(GameState *state);
@@ -8,6 +9,7 @@ bool hasGameEnded(GameState *state) {
 
     if (checkIfInsufficientMaterial(state)) { state->endReason = InsufficientMaterial; }
     if (checkIf50MovesRuleApplies(state)) { state->endReason = FiftyMoveRule; }
+    if (checkIfThreeFoldRepetition(state)) { state->endReason = ThreeFoldRepetition; }
 
     return state->endReason != None;
 }
@@ -25,6 +27,9 @@ void evaluateGameTermination(GameState *state) {
             break;
         case FiftyMoveRule:
             printf("Game ended by fifty move rule\n");
+            break;
+        case ThreeFoldRepetition:
+            printf("Game ended by three fold repetition\n");
             break;
         default:
             break;
