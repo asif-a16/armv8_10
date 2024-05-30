@@ -1,21 +1,41 @@
+#include "display.h"
 #include "delays.h"
 #include "gpio.h"
 
-#define CLK_DIV 1200 / 10
+#define CLK_DIV 120
 
-#define LCD_DCX 18
-#define LCD_RST 22
-#define LCD_CSX 24
-#define LCD_SPI 19
+#define LCD_CSX 8
+#define LCD_DAT 10
+#define LCD_CLK 11
+#define LCD_DCX 24
 
-void write_instr(unsigned int instr) {
-  // Set D/C to 0
-  gpio[GPIO_GPCLR0] = 1 << 15;
-  // Write instruction
-  gpio[GPIO_GPFSEL1] = instr;
+void clk_cycle() {
+  wait_cycles(CLK_DIV);
+  set_gpio(LCD_CLK, 1);
+  wait_cycles(CLK_DIV);
+  set_gpio(LCD_CLK, 0);
 }
 
-void mem_write(unsigned int* rgb) {
-  // Clock divide from 1.2GHz to 10MHz
-  wait_cycles(120);
+void disp_init() {
+  set_pin_function(LCD_CSX, 1);
+  set_pin_function(LCD_DAT, 1);
+  set_pin_function(LCD_CLK, 1);
+  set_pin_function(LCD_DCX, 1);
+
+  set_gpio(LCD_CSX, 1);
+  set_gpio(LCD_DAT, 0);
+  set_gpio(LCD_CLK, 0);
+  set_gpio(LCD_DCX, 0);
+}
+
+void write_instr(unsigned int instr) {
+  set_gpio(LCD_CSX, 0);
+  set_gpio(LCD_DCX, 0);
+
+  for (int i = 0; i < 8; i++) {
+    set_gpio(LCD_DAT, (instr >> (7 - i)) & 1);
+    clk_cycle();
+  }
+
+  set_gpio(LCD_CSX, 1);
 }

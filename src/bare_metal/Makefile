@@ -6,7 +6,7 @@ OBJCOPY = $(CROSS_COMPILE)objcopy
 CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mgeneral-regs-only -mcpu=cortex-a53
 LDFLAGS = -T linker.ld
 
-OBJ = src/start.o src/uart.o src/mbox.o src/lfb.o src/delays.o src/main.o src/syscalls.o libc.a 
+OBJ = src/start.o src/gpio.o src/uart.o src/mbox.o src/lfb.o  src/display.o src/delays.o src/main.o src/syscalls.o libc.a 
 
 all: kernel8.img
 
