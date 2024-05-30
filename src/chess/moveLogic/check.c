@@ -95,7 +95,7 @@ bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, Fixe
     return false;
 }
 
-void checkIfCheckmated(GameState *state) {
+void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state) {
     if(hasLegalMoves(*state)){
         return;
     } else {

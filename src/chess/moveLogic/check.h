@@ -7,6 +7,6 @@
 
 bool isInCheck(GameState state);
 bool hasLegalMoves(GameState state);
-void checkIfCheckmated(GameState *state);
+void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state);
 
 #endif //ARMV8_10_CHECK_H

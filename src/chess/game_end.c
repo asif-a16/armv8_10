@@ -4,7 +4,7 @@ bool checkIfInsufficientMaterial(GameState *state);
 bool checkIf50MovesRuleApplies(GameState *state);
 
 bool hasGameEnded(GameState *state) {
-    checkIfCheckmated(state);
+    checkIfCheckmatedOrStalemateAndUpdateState(state);
 
     if (checkIfInsufficientMaterial(state)) { state->endReason = InsufficientMaterial; }
     if (checkIf50MovesRuleApplies(state)) { state->endReason = FiftyMoveRule; }
@@ -22,6 +22,9 @@ void evaluateGameTermination(GameState *state) {
             break;
         case InsufficientMaterial:
             printf("Game ended by insufficient material\n");
+            break;
+        case FiftyMoveRule:
+            printf("Game ended by fifty move rule\n");
             break;
         default:
             break;
