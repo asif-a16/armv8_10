@@ -256,20 +256,19 @@ void addCastlingFEN(char *strToAddTo, GameState *state) {
 void addEnPassantFEN(char *str, GameState *state) {
     int prev = state->previousMove;
     if (prev == -1) {
+        char appendDash[2] = {'-', '\0'};
+        strcat(str, appendDash);
         return;
     }
 
+    // VERY UNOPTIMISED CODE and yucky
+    bool blackPawnSurround = state->board[prev - 1] == p || state->board[prev + 1] == p;
+
     if (state->currentPlayer == WHITE) {
-        if (state->board[prev - 7] == P || state->board[prev - 9] == P) {
-            int rank = (prev / 8) + 1;
-            char file = (char) ('a' + prev % 8);
-            char appendRank[2] = {(char) rank, '\0'};
-            char appendFile[2] = {file, '\0'};
-            strcat(str, appendFile);
-            strcat(str, appendRank);
-        } else if (state->board[prev + 7] == p || state->board[prev + 9] == p) { // code can be optimised
-            int rank = (prev / 8) + 1;
-            char file = (char) ('a' + prev % 8);
+        bool whitePawnSurround = state->board[prev - 1] == P || state->board[prev + 1] == P;
+        if (whitePawnSurround && state->board[prev + 8] == x) {
+            int rank = prev / 8 + 1;
+            char file = 'a' + prev % 8;
             char appendRank[2] = {(char) rank, '\0'};
             char appendFile[2] = {file, '\0'};
             strcat(str, appendFile);
@@ -277,7 +276,17 @@ void addEnPassantFEN(char *str, GameState *state) {
         } else {
             char appendDash[2] = {'-', '\0'};
             strcat(str, appendDash);
-            return;
         }
+    }
+    else if (blackPawnSurround && state->board[prev - 8] == x) {// code can be optimised
+        int rank = prev / 8 + 1;
+        char file = 'a' + prev % 8;
+        char appendRank[2] = {(char) rank, '\0'};
+        char appendFile[2] = {file, '\0'};
+        strcat(str, appendFile);
+        strcat(str, appendRank);
+    } else {
+        char appendDash[2] = {'-', '\0'};
+        strcat(str, appendDash);
     }
 }
