@@ -22,3 +22,4 @@
 
 void set_pin_function(unsigned int pin, unsigned int function);
 void set_gpio(unsigned int pin, unsigned int value);
+int get_gpio(unsigned int pin);

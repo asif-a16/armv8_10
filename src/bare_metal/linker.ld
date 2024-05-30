@@ -1,78 +1,51 @@
-/* Define the memory regions */
-MEMORY
-{
-    rom  (rx) : ORIGIN = 0x00000000, LENGTH = 2048M
-    ram (rwx) : ORIGIN = 0x80000000, LENGTH = 8K
-}
-
-/* Define the entry point of the program */
 ENTRY(_start)
-
-/* Define the sections */
+ 
 SECTIONS
 {
-    /* . = 0x80000; */
-    /* Start of the text section */
+    /* Starts at LOADER_ADDR. */
+    . = 0x8000;
+    __start = .;
+    __text_start = .;
     .text :
     {
-        /* This will make the symbol _start point to this location */
-        _start = .;
-
-        /* Place all the code here */
+        KEEP(*(.text.boot))
         *(.text)
-
-        /* Include read-only data and constants */
+    }
+    . = ALIGN(4096); /* align to page size */
+    __text_end = .;
+ 
+    __rodata_start = .;
+    .rodata :
+    {
         *(.rodata)
-
-        /* Align the section to a 4-byte boundary */
-        . = ALIGN(4);
-    } > rom
-
-    /* Define the data section */
+    }
+    . = ALIGN(4096); /* align to page size */
+    __rodata_end = .;
+ 
+    __data_start = .;
     .data :
     {
-        /* This will make the symbol _data point to this location */
-        _data = .;
-
-        /* Place initialized data here */
         *(.data)
-
-        /* Align the section to a 4-byte boundary */
-        . = ALIGN(4);
-    } > ram AT > rom
-
-    /* Define the BSS section */
+    }
+    . = ALIGN(4096); /* align to page size */
+    __data_end = .;
+ 
+    __bss_start = .;
     .bss :
     {
-        /* This will make the symbol _bss_start point to this location */
-        _bss_start = .;
-
-        /* Place uninitialized data here */
+        bss = .;
         *(.bss)
-
-        /* Align the section to a 4-byte boundary */
-        . = ALIGN(4);
-
-        /* This will make the symbol _bss_end point to this location */
-        _bss_end = .;
-    } > ram
-
-    /* Define the heap section */
+    }
+    . = ALIGN(4096); /* align to page size */
+    __bss_end = .;
+    __heap_start = .;
     .heap :
-    {
-        /* This will make the symbol __heap_start point to this location */
-        __heap_start = .;
-
-        /* Define heap section */
+    {   
+        heap = .;
         *(.heap)
-
-        /* This will make the symbol __heap_end point to this location */
-        __heap_end = .;
-    } > ram
-
-    /* Define the end of the program */
-    . = ALIGN(4);
-    _end = .;
+    }
+    . = ALIGN(4096); /* align to page size */
+    __heap_end = .;
+    __end = .;
 }
-
-_bss_size = (_bss_end - _bss_start)>>3;
+__bss_size = (__bss_end - __bss_start)>>3;

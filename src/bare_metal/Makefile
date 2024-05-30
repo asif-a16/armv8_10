@@ -21,6 +21,6 @@ kernel8.img: $(OBJ)
 	$(OBJCOPY) kernel8.elf -O binary kernel8.img
 
 clean:
-	rm -f src/*.o syscalls.o kernel8.elf kernel8.img
+	rm -f src/*.o kernel8.elf kernel8.img
 
 .PHONY: all clean

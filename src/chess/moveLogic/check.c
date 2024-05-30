@@ -6,17 +6,16 @@ bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer);
 void addKingCastlingMoves(GameState state, FixedArray *moves, piece_t piece);
 bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, FixedArray possibleMoves);
 
-bool isInCheck(GameState state) {
-    int currentPlayer = state.currentPlayer;
-    int enemyPlayer = !(state.currentPlayer);
-    piece_t * board = state.board;
-    FixedArrayMassive enemyMoves = allPossibleMoves(board, enemyPlayer, state.previousMove);
+bool isInCheck(GameState *state) {
+    int currentPlayer = state->currentPlayer;
+    int enemyPlayer = !state->currentPlayer;
+    FixedArrayMassive enemyMoves = allPossibleMoves(state->board, enemyPlayer, state->previousMove, state);
     int kingPos = -1;
     for (int i = 0; i < 64; i++){
-        if((!currentPlayer) && board[i] == K) {
+        if((!currentPlayer) && state->board[i] == K) {
             kingPos = i;
         }
-        if(currentPlayer && board[i] == k) {
+        if(currentPlayer && state->board[i] == k) {
             kingPos = i;
         }
     }
@@ -33,7 +32,7 @@ bool hasLegalMoves(GameState state) {
         if (currentPiece == x) continue;
         if (!isPieceColorMatchingCurrentPlayer(currentPiece, currentPlayer)) continue;
 
-        FixedArray currentPiecePossibleMoves = getPossibleMoves(state.board, currentPiece, i, state.previousMove);
+        FixedArray currentPiecePossibleMoves = getPossibleMoves(state.board, currentPiece, i, state.previousMove, &state);
         addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
 
         if (simulateAndValidateMove(state, board, i, currentPiecePossibleMoves)) return true;
@@ -83,7 +82,7 @@ bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, Fixe
 
         executeMove(&tempState, tempMove);
         switchPlayer(&tempState.currentPlayer);
-        if (!isInCheck(tempState)) {
+        if (!isInCheck(&tempState)) {
             return true;
         }
     }
@@ -92,6 +91,6 @@ bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, Fixe
 
 void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state) {
     if(hasLegalMoves(*state)) return;
-    if (isInCheck(*state)) { state->endReason++; }
+    if (isInCheck(state)) { state->endReason++; }
     state->endReason++;
 }

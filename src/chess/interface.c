@@ -36,6 +36,8 @@ GameState initializeGameState() {
     state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
     state.wWBishopCaptured = state.wBBishopCaptured = state.bWBishopCaptured = state.bBBishopCaptured = false;
     state.pieces = pieces;
+    state.wCanEnPassant = state.bCanEnPassant = false;
+    state.whiteEnPassantPos = state.blackEnPassantPos = -1;
     state.counter = 0;
     state.endReason = None;
     return state;
