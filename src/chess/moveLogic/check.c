@@ -31,17 +31,12 @@ bool hasLegalMoves(GameState state) {
     for (int i = 0; i < 64; i++) {
         currentPiece = board[i];
         if (currentPiece == x) continue;
-
-        if (!isPieceColorMatchingCurrentPlayer(currentPiece, currentPlayer)) {
-            continue;
-        }
+        if (!isPieceColorMatchingCurrentPlayer(currentPiece, currentPlayer)) continue;
 
         FixedArray currentPiecePossibleMoves = getPossibleMoves(state.board, currentPiece, i, state.previousMove);
         addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
 
-        if (simulateAndValidateMove(state, board, i, currentPiecePossibleMoves)) {
-            return true;
-        }
+        if (simulateAndValidateMove(state, board, i, currentPiecePossibleMoves)) return true;
     }
     return false;
 }
@@ -96,13 +91,7 @@ bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, Fixe
 }
 
 void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state) {
-    if(hasLegalMoves(*state)){
-        return;
-    } else {
-        if (isInCheck(*state)) {
-            state->endReason++;
-        }
-        state->endReason++;
-        return;
-    }
+    if(hasLegalMoves(*state)) return;
+    if (isInCheck(*state)) { state->endReason++; }
+    state->endReason++;
 }
