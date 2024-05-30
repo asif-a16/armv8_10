@@ -12,7 +12,9 @@ void movePiece(piece_t *board, Move move) {
 }
 
 void executeMove(GameState *state, Move move) {
-    // to be expanded for more pieces with special moves
+
+    updateStateForCapturedPieces(state, move);
+    
     switch (move.pieceToMove) {
         case P:
         case p: {
@@ -57,8 +59,6 @@ void executeMove(GameState *state, Move move) {
             break;
         }
     }
-
-    updateStateForCapturedPieces(state, move);
 
     movePiece(state->board, move);
     switchPlayer(&(state->currentPlayer));
