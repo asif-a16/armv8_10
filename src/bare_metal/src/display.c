@@ -45,29 +45,36 @@ void disp_init() {
   set_pin_function(LCD_DCX, 1);
   set_pin_function(LCD_RST, 1);
 
+  set_gpio(LCD_CSX, 1);
   set_gpio(LCD_DAT, 0);
   set_gpio(LCD_CLK, 0);
   set_gpio(LCD_DCX, 0);
   set_gpio(LCD_RST, 0);
 
-  clk_cycle();
-
+  wait_cycles(CLK_DIV);
   set_gpio(LCD_RST, 1);
-  set_gpio(LCD_CSX, 1);
-  clk_cycle();
+  wait_cycles(CLK_DIV); //gives time to reset
+  
+}
+
+void init_serial(){
+  set_gpio(LCD_DCX, 0); // next item will be command
+  set_gpio(LCD_CSX, 0); // falling edge on CSX signifies serial interface initialisation
+  wait_cycles(CLK_DIV);
 }
 
 void write_instr(unsigned int instr) {
 
   for (int i = 0; i < 8; i++) {
+    set_gpio(LCD_CLK, 1);//alos reads the D/CX on the first time
+    wait_cycles(CLK_DIV);
+
     set_gpio(LCD_DAT, (instr >> (7 - i)) & 1);
-    if (i == 7) {
-      set_gpio(LCD_CSX, 1);
-      set_gpio(LCD_DCX, 1);
-    } else {
-      set_gpio(LCD_CSX, 0);
-      set_gpio(LCD_DCX, 0);
-    }
-    clk_cycle();
+
+    set_gpio(LCD_CLK, 0);
+    wait_cycles(CLK_DIV);
   }
+  
+  set_gpio(LCD_CSX, 1);
+  wait_cycles(CLK_DIV);
 }

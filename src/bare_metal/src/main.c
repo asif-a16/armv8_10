@@ -11,11 +11,7 @@ int main(void) {
 
   disp_init();
 
-  wait_msec(1000000);
-
-  write_instr(0x01);
-
-  wait_msec(100000);
+  // write_instr(0x01);
 
   write_instr(0x28);
 
