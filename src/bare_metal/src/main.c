@@ -2,32 +2,22 @@
 
 #include "delays.h"
 #include "display.h"
-#include "gpio.h"
+#include "lfb.h"
+#include "uart.h"
 
 int main(void) {
-  set_pin_function(21, 1);
-  set_gpio(21, 1);
-  wait_msec(1000000);
-  set_gpio(21, 0);
+
+  uart_init();
 
   disp_init();
 
   wait_msec(1000000);
 
-  set_pin_function(21, 1);
-  set_gpio(21, 1);
-  wait_msec(1000000);
-  set_gpio(21, 0);
+  write_instr(0x01);
 
+  wait_msec(100000);
 
-  write_instr(0x11);
-
-  wait_msec(1000000);
-
-  set_pin_function(21, 1);
-  set_gpio(21, 1);
-  wait_msec(1000000);
-  set_gpio(21, 0);
+  write_instr(0x28);
 
   while (1) {
   }

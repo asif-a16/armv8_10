@@ -12,3 +12,7 @@ void set_gpio(unsigned int pin, unsigned int value) {
   else
     *GPCLR0 = 1 << pin;
 }
+
+int get_gpio(unsigned int pin) {
+  return (*GPLEV0 >> pin) & 1;
+}
