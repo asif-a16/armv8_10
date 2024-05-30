@@ -2,9 +2,10 @@
 
 GameState initializeGameState() {
     GameState state;
-    state.board = initializeBoard();
+    // state.board = initializeBoard();
     // state.board = init_castling_into_check_board();
     // state.board = init_pinned_Board_black();
+    state.board = about_to_be_mated_board();
     state.currentPlayer = WHITE;
     state.previousMove = -1;
     state.wKingHasMoved = state.bKingHasMoved = false;
