@@ -41,6 +41,16 @@ void executeMove(GameState *state, Move move) {
             state->bKingHasMoved = true;
             break;
         }
+        case R: {
+            if (move.strtPos == 7 && !state->wHRookHasMoved) { state->wHRookHasMoved = true; }
+            if (move.strtPos == 0 && !state->wARookHasMoved) { state->wARookHasMoved = true; }
+            break;
+        }
+        case r: {
+            if (move.strtPos == 63 && !state->bHRookHasMoved) { state->bHRookHasMoved = true; }
+            if (move.strtPos == 56 && !state->bARookHasMoved) { state->bARookHasMoved = true; }
+            break;
+        }
         default: {
             break;
         }
