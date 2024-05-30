@@ -5,5 +5,6 @@
 #include <stdbool.h>
 
 bool hasGameEnded(GameState *state);
+void evaluateGameTermination(GameState *state);
 
 #endif //ARMV8_10_GAME_END_H
