@@ -121,8 +121,6 @@ void addCastlingFEN(char *strToAddTo, GameState *state) {
 void addEnPassantFEN(char *str, GameState *state) {
     int prev = state->previousMove;
     if (prev == -1) {
-        char appendDash[2] = {'-', '\0'};
-        strcat(str, appendDash);
         return;
     }
 
@@ -134,13 +132,17 @@ void addEnPassantFEN(char *str, GameState *state) {
             char appendFile[2] = {file, '\0'};
             strcat(str, appendFile);
             strcat(str, appendRank);
-        } else if (state->board[prev - 7] == p || state->board[prev - 9] == p) { // code can be optimised
+        } else if (state->board[prev + 7] == p || state->board[prev + 9] == p) { // code can be optimised
             int rank = (prev / 8) + 1;
             char file = (char) ('a' + prev % 8);
             char appendRank[2] = {(char) rank, '\0'};
             char appendFile[2] = {file, '\0'};
             strcat(str, appendFile);
             strcat(str, appendRank);
+        } else {
+            char appendDash[2] = {'-', '\0'};
+            strcat(str, appendDash);
+            return;
         }
     }
 }
