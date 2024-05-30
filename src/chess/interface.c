@@ -29,7 +29,7 @@ GameState initializeGameState() {
     GameState state;
     PieceCounts pieces = initialisePieceCounts();
 
-    state.board = initializeBoard();
+    state.board = about_to_be_mated_board();
     state.currentPlayer = WHITE;
     state.previousMove = -1;
     state.wKingHasMoved = state.bKingHasMoved = false;
