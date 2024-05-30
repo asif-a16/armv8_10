@@ -120,6 +120,19 @@ piece_t *init_castling_into_check_board() {
     };
     return board;
 }
+piece_t *init_pinned_Board_black() {
+    static piece_t board[64] = {
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16,  3, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 10, 16, 16, 16,
+        16, 16, 16, 16, 13, 16, 16, 16
+    };
+    return board;
+}
 piece_t *init_pinned_Board() {
     static piece_t board[64] = {
         16, 16, 16, 16,  5, 16, 16, 16,
@@ -133,6 +146,49 @@ piece_t *init_pinned_Board() {
     };
     return board;
 }
+piece_t *about_to_be_mated_board() {
+    static piece_t board[64] = {
+        16, 16, 16, 16,  5, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 11,
+        16, 16, 16, 16, 16, 16, 11, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16,
+        16, 16, 16, 16, 16, 16, 16, 16
+    };
+    return board;
+}
+
+piece_t *init_whiteCanCheckmateH5xF7_Board() {
+    static piece_t board[64] = {
+            3,  2,  4,  16,   5,  4,  2,  3,
+            0,  0,  0,  0,   16,  0,  0,  0,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 4, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 8, 16, 16, 1,
+            16, 16, 16, 8, 16, 16, 16, 16,
+            8,  8,  8,  16,  16,  8,  8,  8,
+            11, 10, 12,  9, 13, 12, 10, 11
+    };
+    return board;
+}
+
+piece_t *init_empty_board() { // this is to be used by us to make custom boards
+    static piece_t board[64] = {
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16
+    };
+    return board;
+}
+
+
 
 void printGameState(GameState *state) {
     printBoard(state->board);

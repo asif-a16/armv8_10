@@ -43,7 +43,7 @@ FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove
     }
 }
 
-FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int prev) {
+FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) {
     FixedArrayMassive allMovesPossible;
     initFixedArrayMassive(&allMovesPossible);
 
@@ -55,11 +55,20 @@ FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int
         }
 
         bool isSameColour = false;
-        if (currentPiece&0b1000 && !currentPlayer) { isSameColour = true; }
-        if (currentPiece&0b11000 && currentPlayer) { isSameColour = true; }
-
+        if (currentPlayer) { //black = 1
+            if (currentPiece&0b1000){
+                isSameColour = true;
+            }
+        }
+        if (!currentPlayer) { //white = 0
+            if (!(currentPiece&0b1000)){
+                isSameColour = true;
+            }
+        }
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
+            // printf("yo\n");
+            // printArray(movesPossibleForCurrentPiece);
             for (int i = 0; i < movesPossibleForCurrentPiece.size; i++){
                 addElementMassive(&allMovesPossible,movesPossibleForCurrentPiece.array[i]);
             }
@@ -103,6 +112,11 @@ void copyBoard(piece_t dest[64], const piece_t src[64]){
     }
 }
 
+void printCurrentPlayer(GameState *state) {
+    if (state->currentPlayer == WHITE) { printf("Current player is white\n\n"); }
+    else printf("Current player is black\n\n");
+}
+
 Move getValidMove(GameState *state) {
     Move moveResult, tempMove;
     int pieceToMove;
@@ -114,6 +128,8 @@ Move getValidMove(GameState *state) {
 
         printf("=========================================\n");
         printGameState(state);
+
+        printCurrentPlayer(state);
 
         bool restart = false;
 
@@ -148,21 +164,21 @@ Move getValidMove(GameState *state) {
         FixedArray validmoves;
         initFixedArray(&validmoves);
 
-        if (pieceToMove == K) {
-            if (whiteCanCastleShort(*state)) {
-                addElement(&possibleMoves, 6);
+        switch (pieceToMove) {
+            case K: {
+                if (whiteCanCastleShort(*state)) { addElement(&possibleMoves, 6); }
+                if (whiteCanCastleLong(*state)) { addElement(&possibleMoves, 2); }
+                break;
             }
-            if (whiteCanCastleLong(*state)) {
-                addElement(&possibleMoves, 2);
+            case k: {
+                if (blackCanCastleShort(*state)) { addElement(&possibleMoves, 62); }
+                if (blackCanCastleLong(*state)) { addElement(&possibleMoves, 58); }
+                break;
             }
-        } else if (pieceToMove == k) {
-            if (blackCanCastleShort(*state)) {
-                addElement(&possibleMoves, 62);
-            }
-            if (blackCanCastleLong(*state)) {
-                addElement(&possibleMoves, 58);
-            }
+            default:
+                break;
         }
+
         GameState tempState;
         piece_t tempBoard[64];
         for (int i = 0; i < possibleMoves.size; i++){
@@ -186,7 +202,6 @@ Move getValidMove(GameState *state) {
             tempMove.endPos = possibleMoves.array[i];
             executeMove(&tempState,tempMove);
             switchPlayer(&tempState.currentPlayer);
-            
             if (!isInCheck(tempState)) {
                 addElement(&validmoves,possibleMoves.array[i]);
             }

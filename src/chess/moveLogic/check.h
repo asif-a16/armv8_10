@@ -5,9 +5,8 @@
 #include "../board.h"
 #include "get_moves.h"
 
-
 bool isInCheck(GameState state);
-// bool hasLegalMoves(GameState state, Move move);
-bool checkForCheckmate(GameState *state);
+bool hasLegalMoves(GameState state);
+void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state);
 
 #endif //ARMV8_10_CHECK_H

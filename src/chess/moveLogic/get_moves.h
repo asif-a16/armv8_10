@@ -4,6 +4,12 @@
 #include <stdbool.h>
 #include "../piece_t.h"
 
+typedef struct {
+    int knights;
+    int bishops;
+    int total;
+} PieceCounts;
+
 typedef enum {
     None,
     Stalemate,
@@ -20,6 +26,9 @@ typedef struct {
     int currentPlayer;
     int previousMove;
     bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved;
+    bool wWBishopCaptured, wBBishopCaptured, bWBishopCaptured, bBBishopCaptured;
+    PieceCounts pieces;
+    int counter;
     GameEnd endReason;
 } GameState;
 
@@ -37,9 +46,10 @@ typedef struct {
 #include "check.h"
 
 FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove);
-FixedArrayMassive allPossibleMoves(piece_t *board, const int *currentPlayer, int prev);
+FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev);
 // FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev);
 Move getValidMove(GameState *state);
+void copyBoard(piece_t dest[64], const piece_t src[64]);
 
  int calculatePos(int rank, char file);
 #endif //ARMV8_10_GET_MOVES_H
