@@ -14,14 +14,13 @@ void movePiece(piece_t *board, Move move) {
 void executeMove(GameState *state, Move move) {
 
     updateStateForCapturedPieces(state, move);
-    
+
     switch (move.pieceToMove) {
         case P:
-        case p: {
+        case p:
             executePawnMove(state, &move);
             break;
-        }
-        case K: {
+        case K:
             if (move.endPos == 6 && !(state->wKingHasMoved || state->wHRookHasMoved)) {
                 removePiece(state->board, 7);
                 addPiece(state->board, R, 5);
@@ -32,8 +31,7 @@ void executeMove(GameState *state, Move move) {
             }
             state->wKingHasMoved = true;
             break;
-        }
-        case k: {
+        case k: 
             if (move.endPos == 62 && !(state->bKingHasMoved || state->bHRookHasMoved)) {
                 removePiece(state->board, 63);
                 addPiece(state->board, r, 61);
@@ -44,20 +42,16 @@ void executeMove(GameState *state, Move move) {
             }
             state->bKingHasMoved = true;
             break;
-        }
-        case R: {
+        case R:
             if (move.strtPos == 7 && !state->wHRookHasMoved) { state->wHRookHasMoved = true; }
             if (move.strtPos == 0 && !state->wARookHasMoved) { state->wARookHasMoved = true; }
             break;
-        }
-        case r: {
+        case r:
             if (move.strtPos == 63 && !state->bHRookHasMoved) { state->bHRookHasMoved = true; }
             if (move.strtPos == 56 && !state->bARookHasMoved) { state->bARookHasMoved = true; }
             break;
-        }
-        default: {
+        default:
             break;
-        }
     }
 
     movePiece(state->board, move);
@@ -69,24 +63,19 @@ void updateStateForCapturedPieces(GameState *state, Move move) {
         case x:
             state->pieces.total++;
             break;
-        case B: {
-            if (move.endPos % 2) {
-                state->wBBishopCaptured = true;
-            } else state->wWBishopCaptured = true;
+        case B:
+            if (move.endPos % 2) { state->wBBishopCaptured = true; }
+            else state->wWBishopCaptured = true;
             state->pieces.bishops--;
             break;
-        }
-        case b: {
-            if (move.endPos % 2) {
-                state->bWBishopCaptured = true;
-            } else state->bBBishopCaptured = true;
+        case b:
+            if (move.endPos % 2) { state->bWBishopCaptured = true; }
+            else state->bBBishopCaptured = true;
             state->pieces.bishops--;
             break;
-        }
         case N:
-        case n: {
+        case n:
             state->pieces.knights--;
-        }
         default:
             break;
     }
