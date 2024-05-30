@@ -26,7 +26,7 @@ void addPossibleWhiteEnPassantToArray(int pos, int prev, FixedArray *arrayToAddT
     }
 }
 
-void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo, GameState *state) {
+void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo) {
     int possibleCaptures[] = {pos - 7, pos - 9};
 
     for (int i = 0; i < 2; i++) {
