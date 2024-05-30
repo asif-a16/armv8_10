@@ -14,27 +14,31 @@ bool blackPawnIsOnOriginalRank(int pos) {
     return (pos >= 48 && pos < 56);
 }
 
-void addPossibleWhiteEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo) {
+void addPossibleWhiteEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo, GameState *state) {
     int possibleCaptures[] = {pos + 7, pos + 9};
 
     for (int i = 0; i < 2; i++) {
         if (whiteCanEnPassant(possibleCaptures[i], prev)) {
+            state->wCanEnPassant = true;
+            state->whiteEnPassantPos = possibleCaptures[i];
             addElement(arrayToAddTo, possibleCaptures[i]);
         }
     }
 }
 
-void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo) {
+void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo, GameState *state) {
     int possibleCaptures[] = {pos - 7, pos - 9};
 
     for (int i = 0; i < 2; i++) {
         if (blackCanEnPassant(possibleCaptures[i], prev)) {
+            state->bCanEnPassant = true;
+            state->blackEnPassantPos = possibleCaptures[i];
             addElement(arrayToAddTo, possibleCaptures[i]);
         }
     }
 }
 
-FixedArray allPossibleWhitePawnMoves(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
+FixedArray allPossibleWhitePawnMoves(const piece_t *board, int pos, int prev, GameState *state) { //Return a list of possible moves for that singular pawn
     FixedArray validMoves;
     initFixedArray(&validMoves);
 
@@ -62,11 +66,11 @@ FixedArray allPossibleWhitePawnMoves(const piece_t *board, int pos, int prev) { 
             addElement(&validMoves, possibleCaptures[i]);
         }
     }
-    addPossibleWhiteEnPassantToArray(pos, prev, &validMoves);
+    addPossibleWhiteEnPassantToArray(pos, prev, &validMoves, state);
     return validMoves;
 }
 
-FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
+FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev, GameState *state) { //Return a list of possible moves for that singular pawn
     FixedArray validMoves;
     initFixedArray(&validMoves);
 
@@ -95,6 +99,6 @@ FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev) { 
             addElement(&validMoves, possibleCaptures[i]);
         }
     }
-    addPossibleBlackEnPassantToArray(pos, prev, &validMoves);
+    addPossibleBlackEnPassantToArray(pos, prev, &validMoves, state);
     return validMoves;
 }

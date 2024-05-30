@@ -127,7 +127,7 @@ void addEnPassantFEN(char *str, GameState *state) {
     if (state->currentPlayer == WHITE) {
         if (state->board[prev - 7] == P || state->board[prev - 9] == P) {
             int rank = (prev / 8) + 1;
-            char file = (char) ('a' + prev % 8);
+            char file = 'a' + prev % 8;
             char appendRank[2] = {(char) rank, '\0'};
             char appendFile[2] = {file, '\0'};
             strcat(str, appendFile);
