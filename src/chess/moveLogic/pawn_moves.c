@@ -25,7 +25,7 @@ void addPossibleWhiteEnPassantToArray(int pos, int prev, FixedArray *arrayToAddT
 }
 
 void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo) {
-    int possibleCaptures[] = {pos + 7, pos + 9};
+    int possibleCaptures[] = {pos - 7, pos - 9};
 
     for (int i = 0; i < 2; i++) {
         if (blackCanEnPassant(possibleCaptures[i], prev)) {

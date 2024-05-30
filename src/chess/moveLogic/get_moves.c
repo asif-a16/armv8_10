@@ -113,7 +113,7 @@ void copyBoard(piece_t dest[64], const piece_t src[64]){
 }
 
 void printCurrentPlayer(GameState *state) {
-    if (state->currentPlayer == WHITE) { printf("Current player is white\n\n"); }
+    if (state->currentPlayer == WHITE) { printf("Current player is white\n"); }
     else printf("Current player is black\n\n");
 }
 
@@ -130,6 +130,9 @@ Move getValidMove(GameState *state) {
         printGameState(state);
 
         printCurrentPlayer(state);
+        char stateString[96];
+        stateString[0] = '\0';
+        printf("Current state: %s\n\n", stateStr(state, stateString));
 
         bool restart = false;
 
