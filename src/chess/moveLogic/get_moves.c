@@ -158,8 +158,11 @@ Move getValidMove(GameState *state) {
         initFixedArray(&validmoves);
 
         if (pieceToMove == K) {
+            printf("Can white castle short?: %d\n", whiteCanCastleShort(*state));
             if (whiteCanCastleShort(*state)) {
+                printf("HALLO YA :D\n");
                 addElement(&possibleMoves, 6);
+                printf("HALLO YAaaaaaaaaaaaaaaa :D\n");
             }
             if (whiteCanCastleLong(*state)) {
                 addElement(&possibleMoves, 2);
