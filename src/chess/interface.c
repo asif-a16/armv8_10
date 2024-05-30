@@ -31,7 +31,7 @@ GameState initializeGameState() {
 //    state.board = init_whiteCanCheckmateH5xF7_Board();
 //     state.board = init_castling_into_check_board();
 //     state.board = init_pinned_Board_black();
-    state.currentPlayer = WHITE;
+    state.currentPlayer = BLACK;
     state.previousMove = -1;
     state.wKingHasMoved = state.bKingHasMoved = false;
     state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;

@@ -161,6 +161,22 @@ piece_t *init_whiteCanCheckmateH5xF7_Board() {
     return board;
 }
 
+piece_t *init_empty_board() { // this is to be used by us to make custom boards
+    static piece_t board[64] = {
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16
+    };
+    return board;
+}
+
+
+
 void printGameState(GameState *state) {
     printBoard(state->board);
     printf("\n");
