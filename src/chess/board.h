@@ -32,6 +32,7 @@ piece_t *init_castling_into_check_board();
 piece_t *init_pinned_Board();
 piece_t *init_pinned_Board_black();
 piece_t *init_whiteCanCheckmateH5xF7_Board();
+piece_t *about_to_be_mated_board();
 void printGameState(GameState *state);
 
 #endif
