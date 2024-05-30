@@ -18,12 +18,37 @@ int main(void) {
     GameState state = initializeGameState();
     printGameState(&state);
 
-    while (!mate(&state)) {
+    while (!hasGameEnded(&state)) {
         Move move = getValidMove(&state);
         executeMove(&state, move);
         printGameState(&state);
     }
 
-    printf("Szach i mat :)\n");
+    evaluateGameTermination(&state);
+
     return 0;
+}
+
+PieceCounts initialisePieceCounts() { // to be used for insufficient material ending
+    PieceCounts pieces;
+    pieces.total = 32;
+    pieces.knights = 4;
+    pieces.bishops = 4;
+    return pieces;
+}
+
+GameState initializeGameState() {
+    GameState state;
+    PieceCounts pieces = initialisePieceCounts();
+
+    state.board = initializeBoard();
+    state.currentPlayer = WHITE;
+    state.previousMove = -1;
+    state.wKingHasMoved = state.bKingHasMoved = false;
+    state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
+    state.wWBishopCaptured = state.wBBishopCaptured = state.bWBishopCaptured = state.bBBishopCaptured = false;
+    state.pieces = pieces;
+    state.counter = 0;
+    state.endReason = None;
+    return state;
 }

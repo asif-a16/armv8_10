@@ -112,6 +112,11 @@ void copyBoard(piece_t dest[64], const piece_t src[64]){
     }
 }
 
+void printCurrentPlayer(GameState *state) {
+    if (state->currentPlayer == WHITE) { printf("Current player is white\n\n"); }
+    else printf("Current player is black\n\n");
+}
+
 Move getValidMove(GameState *state) {
     Move moveResult, tempMove;
     int pieceToMove;
@@ -123,6 +128,8 @@ Move getValidMove(GameState *state) {
 
         printf("=========================================\n");
         printGameState(state);
+
+        printCurrentPlayer(state);
 
         bool restart = false;
 
@@ -157,21 +164,21 @@ Move getValidMove(GameState *state) {
         FixedArray validmoves;
         initFixedArray(&validmoves);
 
-        if (pieceToMove == K) {
-            if (whiteCanCastleShort(*state)) {
-                addElement(&possibleMoves, 6);
+        switch (pieceToMove) {
+            case K: {
+                if (whiteCanCastleShort(*state)) { addElement(&possibleMoves, 6); }
+                if (whiteCanCastleLong(*state)) { addElement(&possibleMoves, 2); }
+                break;
             }
-            if (whiteCanCastleLong(*state)) {
-                addElement(&possibleMoves, 2);
+            case k: {
+                if (blackCanCastleShort(*state)) { addElement(&possibleMoves, 62); }
+                if (blackCanCastleLong(*state)) { addElement(&possibleMoves, 58); }
+                break;
             }
-        } else if (pieceToMove == k) {
-            if (blackCanCastleShort(*state)) {
-                addElement(&possibleMoves, 62);
-            }
-            if (blackCanCastleLong(*state)) {
-                addElement(&possibleMoves, 58);
-            }
+            default:
+                break;
         }
+
         GameState tempState;
         piece_t tempBoard[64];
         for (int i = 0; i < possibleMoves.size; i++){
