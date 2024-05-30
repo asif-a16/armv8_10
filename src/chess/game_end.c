@@ -1,7 +1,11 @@
 #include "game_end.h"
 
+bool checkIfInsufficientMaterial(GameState *state);
+
 bool hasGameEnded(GameState *state) {
     checkIfCheckmated(state);
+
+    if (checkIfInsufficientMaterial(state)) { state->endReason = InsufficientMaterial; }
 
     return state->endReason != None;
 }
@@ -14,7 +18,25 @@ void evaluateGameTermination(GameState *state) {
         case Stalemate:
             printf("Game ended by stalemate\n");
             break;
+        case InsufficientMaterial:
+            printf("Game ended by insufficient material\n");
+            break;
         default:
             break;
     }
 }
+
+bool checkIfInsufficientMaterial(GameState *state) {
+    switch (state->pieces.total) {
+        case 2:
+            return true;
+        case 3:
+            return (state->pieces.bishops == 1 || state->pieces.knights == 1);
+        case 4:
+            return ((state->wWBishopCaptured && state->bWBishopCaptured && state->pieces.bishops == 2) ||
+                    (state->wBBishopCaptured && state->bBBishopCaptured && state->pieces.bishops == 2));
+        default:
+            return false;
+    }
+}
+
