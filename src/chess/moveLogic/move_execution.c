@@ -19,6 +19,7 @@ void executeMove(GameState *state, Move move) {
         case P:
         case p:
             executePawnMove(state, &move);
+            state->counter = 0;
             break;
         case K:
             if (move.endPos == 6 && !(state->wKingHasMoved || state->wHRookHasMoved)) {
@@ -31,7 +32,7 @@ void executeMove(GameState *state, Move move) {
             }
             state->wKingHasMoved = true;
             break;
-        case k: 
+        case k:
             if (move.endPos == 62 && !(state->bKingHasMoved || state->bHRookHasMoved)) {
                 removePiece(state->board, 63);
                 addPiece(state->board, r, 61);
@@ -62,6 +63,7 @@ void updateStateForCapturedPieces(GameState *state, Move move) {
     switch (state->board[move.endPos]) {
         case x:
             state->pieces.total++;
+            state->counter++;
             break;
         case B:
             if (move.endPos % 2) { state->wBBishopCaptured = true; }
@@ -80,5 +82,6 @@ void updateStateForCapturedPieces(GameState *state, Move move) {
             break;
     }
 
+    state->counter = 0;
     state->pieces.total--;
 }

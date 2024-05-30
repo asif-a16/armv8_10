@@ -1,11 +1,13 @@
 #include "game_end.h"
 
 bool checkIfInsufficientMaterial(GameState *state);
+bool checkIf50MovesRuleApplies(GameState *state);
 
 bool hasGameEnded(GameState *state) {
     checkIfCheckmated(state);
 
     if (checkIfInsufficientMaterial(state)) { state->endReason = InsufficientMaterial; }
+    if (checkIf50MovesRuleApplies(state)) { state->endReason = FiftyMoveRule; }
 
     return state->endReason != None;
 }
@@ -40,3 +42,6 @@ bool checkIfInsufficientMaterial(GameState *state) {
     }
 }
 
+bool checkIf50MovesRuleApplies(GameState *state) {
+    return state->counter == 100;
+}
