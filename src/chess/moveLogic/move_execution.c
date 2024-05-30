@@ -69,19 +69,22 @@ void updateStateForCapturedPieces(GameState *state, Move move) {
             if (move.endPos % 2) { state->wBBishopCaptured = true; }
             else state->wWBishopCaptured = true;
             state->pieces.bishops--;
+            state->counter = 0;
             break;
         case b:
             if (move.endPos % 2) { state->bWBishopCaptured = true; }
             else state->bBBishopCaptured = true;
             state->pieces.bishops--;
+            state->counter = 0;
             break;
         case N:
         case n:
             state->pieces.knights--;
+            state->counter = 0;
         default:
+            state->counter = 0;
             break;
     }
 
-    state->counter = 0;
     state->pieces.total--;
 }
