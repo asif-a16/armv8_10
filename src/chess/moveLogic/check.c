@@ -2,6 +2,10 @@
 #include "get_moves.h"
 #include <stdbool.h>
 
+bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer);
+void addKingCastlingMoves(GameState state, FixedArray *moves, piece_t piece);
+bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, FixedArray possibleMoves);
+
 bool isInCheck(GameState state) {
     int currentPlayer = state.currentPlayer;
     int enemyPlayer = !(state.currentPlayer);
@@ -22,61 +26,71 @@ bool isInCheck(GameState state) {
 bool hasLegalMoves(GameState state) {
     int currentPlayer = state.currentPlayer;
     piece_t *board = state.board;
-    piece_t currentPiece = x;
-    Move tempMove;
-    for (int i = 0; i < 64; i++){
-        if (board[i] == x) { continue; }
-        if(currentPlayer == BLACK) {
-            if (board[i]&0b1000) {
-                currentPiece = board[i];
+    piece_t currentPiece;
 
-            }
-        } else if (currentPlayer == WHITE){
-            if (!(board[i]&0b1000)) {
-                currentPiece = board[i];
-            }
-        } else currentPiece = x;
+    for (int i = 0; i < 64; i++) {
+        currentPiece = board[i];
+        if (currentPiece == x) continue;
+
+        if (!isPieceColorMatchingCurrentPlayer(currentPiece, currentPlayer)) {
+            continue;
+        }
+
         FixedArray currentPiecePossibleMoves = getPossibleMoves(state.board, currentPiece, i, state.previousMove);
-        if (currentPiece == K) {
-            if (whiteCanCastleShort(state)) {
-                addElement(&currentPiecePossibleMoves, 6);
-            }
-            if (whiteCanCastleLong(state)) {
-                addElement(&currentPiecePossibleMoves, 2);
-            }
-        } else if (currentPiece == k) {
-            if (blackCanCastleShort(state)) {
-                addElement(&currentPiecePossibleMoves, 62);
-            }
-            if (blackCanCastleLong(state)) {
-                addElement(&currentPiecePossibleMoves, 58);
-            }
+        addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
+
+        if (simulateAndValidateMove(state, board, i, currentPiecePossibleMoves)) {
+            return true;
         }
+    }
+    return false;
+}
 
-        GameState tempState;
-        piece_t tempBoard[64];
-        bool isCurrentBoardPosBlack = (board[i] & 0b1000) != 0;
-        if (isCurrentBoardPosBlack == currentPlayer) {
-            for (int j = 0; j < currentPiecePossibleMoves.size; j++){
-                tempState = state;
-                copyBoard(tempBoard,state.board);
-                tempState.board = tempBoard;
+bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer) {
+    bool isPieceBlack = (piece & 0b1000) != 0;
+    return currentPlayer == isPieceBlack;
+}
 
-                tempMove.strtPos = i;
-                tempMove.pieceToMove = currentPiece;
-                tempMove.startFile = 'a' + (i % 8);
-                tempMove.startRank = (i / 8) + 1;
-                tempMove.endFile = 'a' + (currentPiecePossibleMoves.array[j] % 8);
-                tempMove.endRank = (currentPiecePossibleMoves.array[j] / 8) + 1;
-                tempMove.endPos = currentPiecePossibleMoves.array[j];
-                executeMove(&tempState,tempMove);
-                switchPlayer(&tempState.currentPlayer);
-                if (!isInCheck(tempState)) {
-                    return true;
-                }
-            }
+void addKingCastlingMoves(GameState state, FixedArray *moves, piece_t piece) {
+    switch (piece) {
+        case K: {
+            if (whiteCanCastleShort(state)) { addElement(moves, 6); }
+            if (whiteCanCastleLong(state)) { addElement(moves, 2); }
+            break;
         }
+        case k: {
+            if (blackCanCastleShort(state)) { addElement(moves, 62); }
+            if (blackCanCastleLong(state)) { addElement(moves, 58); }
+            break;
+        }
+        default:
+            break;
+    }
+}
 
+bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, FixedArray possibleMoves) {
+    GameState tempState;
+    piece_t tempBoard[64];
+    Move tempMove;
+
+    for (int j = 0; j < possibleMoves.size; j++) {
+        tempState = state;
+        copyBoard(tempBoard, state.board);
+        tempState.board = tempBoard;
+
+        tempMove.strtPos = startPos;
+        tempMove.pieceToMove = board[startPos];
+        tempMove.endPos = possibleMoves.array[j];
+        tempMove.startFile = 'x';
+        tempMove.startRank = -2;
+        tempMove.endFile = 'x';
+        tempMove.endRank = -2;
+
+        executeMove(&tempState, tempMove);
+        switchPlayer(&tempState.currentPlayer);
+        if (!isInCheck(tempState)) {
+            return true;
+        }
     }
     return false;
 }
