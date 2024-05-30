@@ -17,13 +17,24 @@ int main(void) {
     return 0;
 }
 
+PieceCounts initialisePieceCounts() { // to be used for insufficient material ending
+    PieceCounts pieces;
+    pieces.total = 32;
+    pieces.knights = 4;
+    pieces.bishops = 4;
+    return pieces;
+}
+
 GameState initializeGameState() {
     GameState state;
+    PieceCounts pieces = initialisePieceCounts();
+
     state.board = initializeBoard();
     state.currentPlayer = WHITE;
     state.previousMove = -1;
     state.wKingHasMoved = state.bKingHasMoved = false;
     state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
+    state.pieces = pieces;
     state.endReason = None;
     return state;
 }

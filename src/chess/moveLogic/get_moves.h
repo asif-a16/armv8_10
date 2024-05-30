@@ -4,6 +4,12 @@
 #include <stdbool.h>
 #include "../piece_t.h"
 
+typedef struct {
+    int knights;
+    int bishops;
+    int total;
+} PieceCounts;
+
 typedef enum {
     None,
     Stalemate,
@@ -20,6 +26,7 @@ typedef struct {
     int currentPlayer;
     int previousMove;
     bool wKingHasMoved, bKingHasMoved, wHRookHasMoved, wARookHasMoved, bHRookHasMoved, bARookHasMoved;
+    PieceCounts pieces;
     GameEnd endReason;
 } GameState;
 
