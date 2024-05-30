@@ -1,6 +1,8 @@
 #include "game_end.h"
 
 bool hasGameEnded(GameState *state) {
+    checkIfCheckmated(state);
+
     return state->endReason != None;
 }
 

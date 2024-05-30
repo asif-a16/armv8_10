@@ -20,7 +20,7 @@ int main(void) {
 GameState initializeGameState() {
     GameState state;
     state.board = initializeBoard();
-    state.currentPlayer = BLACK;
+    state.currentPlayer = WHITE;
     state.previousMove = -1;
     state.wKingHasMoved = state.bKingHasMoved = false;
     state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
