@@ -13,7 +13,7 @@ int main(void) {
 
   // write_instr(0x01);
 
-  write_instr(0x28);
+  write_instr(0x21);
 
   while (1) {
   }

@@ -4,7 +4,7 @@
 #include "gpio.h"
 #include "uart.h"
 
-#define CLK_DIV 120
+#define CLK_DIV 140
 
 #define LCD_CSX 8
 #define LCD_DAT 10
@@ -74,7 +74,7 @@ void write_instr(unsigned int instr) {
     set_gpio(LCD_CLK, 0);
     wait_cycles(CLK_DIV);
   }
-  
+
   set_gpio(LCD_CSX, 1);
   wait_cycles(CLK_DIV);
 }
