@@ -6,5 +6,6 @@
 #include <stdbool.h>
 
 bool checkIfThreeFoldRepetition(GameState *state);
+char* stateStr(GameState *state, char *stateString);
 
 #endif //ARMV8_10_CHECKIFTHREEFOLDREPETITION_H

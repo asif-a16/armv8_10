@@ -8,6 +8,7 @@
 #include <stdbool.h>
 #include "move_execution.h"
 #include "game_end.h"
+#include "checkIfThreeFoldRepetition.h"
 
 #define WHITE 0
 #define BLACK 1
