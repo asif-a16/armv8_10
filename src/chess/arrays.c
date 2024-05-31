@@ -81,19 +81,10 @@ void printArrayMassive(FixedArrayMassive fa) {
     printf("\n");
 }
 
-FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
-    FixedArray mergedArray;
-    initFixedArray(&mergedArray);
-
-    for (int i = 0; i < fa1->size; i++) {
-        addElement(&mergedArray, fa1->array[i]);
-    }
-
+void mergeArrays(FixedArray *fa1, FixedArray *fa2) {
     for (int i = 0; i < fa2->size; i++) {
-        addElement(&mergedArray, fa2->array[i]);
+        addElement(fa1, fa2->array[i]);
     }
-    mergedArray.size = fa1->size + fa2->size;
-    return mergedArray; // will return actual structure
 }
 
 void mergeArraysMassive(FixedArrayMassive *fa1, FixedArray *fa2) {

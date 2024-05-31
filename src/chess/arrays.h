@@ -28,7 +28,7 @@ void initFixedArray(FixedArray *fa);
 void addElement(FixedArray *fa, int element);
 void addElementMassive(FixedArrayMassive *fa, int element);
 bool isInMassiveArray(FixedArrayMassive *fa, int value);
-FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2);
+void mergeArrays(FixedArray *fa1, FixedArray *fa2);
 void mergeArraysMassive(FixedArrayMassive *fa1, FixedArray *fa2);
 FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2);
 FixedArrayMassive arrayUnionMassive(FixedArrayMassive *fa1, FixedArray *fa2);

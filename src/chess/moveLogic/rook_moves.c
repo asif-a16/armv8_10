@@ -4,7 +4,7 @@
 FixedArray allPossibleRookMoves(const piece_t *board, int startPosition, int turn) {
     FixedArray validMoves;
     initFixedArray(&validMoves);
-    dir_t dir = 1;
+    dir_t dir;
     for (int i = 0; i < 64; i ++){
         if (i % 8 == startPosition % 8) {
             if (i > startPosition) { dir = North;} else { dir = South;}
@@ -13,7 +13,9 @@ FixedArray allPossibleRookMoves(const piece_t *board, int startPosition, int tur
         } else {
             continue;
         }
-        if(directionalValidation(board, startPosition, i, dir, turn)) { addElement(&validMoves, i); }
+        if(directionalValidation(board, startPosition, i, dir, turn)) {
+            addElement(&validMoves, i);
+        }
     }
     return validMoves;
 }

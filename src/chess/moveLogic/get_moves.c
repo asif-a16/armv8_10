@@ -53,21 +53,9 @@ FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) 
         if (isEmpty) {
             continue;
         }
-
-        bool isSameColour = false;
-        if (currentPlayer) { //black = 1
-            if (currentPiece&0b1000){
-                isSameColour = true;
-            }
-        }
-        if (!currentPlayer) { //white = 0
-            if (!(currentPiece&0b1000)){
-                isSameColour = true;
-            }
-        }
-        if (isSameColour) {
-            FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
-            mergeArraysMassive(&allMovesPossible,&movesPossibleForCurrentPiece);
+        if ((currentPlayer && (currentPiece&0b1000)) || (!currentPlayer && !(currentPiece&0b1000))) {
+            FixedArray possiblePieceMoves = getPossibleMoves(board, currentPiece, i, prev);
+            mergeArraysMassive(&allMovesPossible,&possiblePieceMoves);
         }
 
     }
@@ -84,18 +72,8 @@ char* getPlayerInput(char *string) {
     return move;
 }
 
-
-
-bool isFileInBoard(char file) {
-    return file >= 'a' && file <= 'h';
-}
-
-bool isRankInBoard(int rank) {
-    return rank >= 1 && rank <= 8;
-}
-
-int check_in_range(char file,char rank) {
-    return !isFileInBoard(file) || !isRankInBoard(rank);
+int check_in_range(int pos) {
+    return (pos > 63 || pos < 0);
 }
 
 int calculatePos(int rank, char file) {
@@ -142,7 +120,7 @@ Move getValidMove(GameState *state) {
         pieceToMove = state->board[strtPos];
 
         //checks if location is in range
-        if (check_in_range(startFile,startRank)) {
+        if (check_in_range(strtPos)) {
             printf("bruh please give valid range\n\n");
             continue;
         }
@@ -210,7 +188,7 @@ Move getValidMove(GameState *state) {
         //------------------------------------------------------
         do {
             print_piece_chosen_Board(state->board, validmoves);
-            //prints all possble moves
+            //prints all possible moves
             printf("valid moves: \n");
             printArray(validmoves);
             printf("\n");
@@ -226,7 +204,7 @@ Move getValidMove(GameState *state) {
             if (end_move[0] == 'x' && end_move[1] == 'x') {
                 restart = true;
                 break;
-            } else if (check_in_range(endFile,endRank)) {
+            } else if (check_in_range(endPos)) {
                 printf("bruh please give valid range\n\n");
                 continue;
             }
