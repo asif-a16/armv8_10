@@ -5,13 +5,12 @@ GameState initializeGameState();
 int main(void) {
     GameState state = initializeGameState();
     printGameState(&state);
-
     while (!hasGameEnded(&state)) {
         Move move = getValidMove(&state);
+        printf("We got here\n");
         executeMove(&state, move);
         printGameState(&state);
     }
-
     evaluateGameTermination(&state);
 
     return 0;

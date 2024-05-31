@@ -23,7 +23,7 @@ int getPawnPromotion() {
 }
 
 void executePawnMove(GameState *state, Move *move) {
-    bool isFileDifferent = move->startFile != move->endFile;
+    bool isFileDifferent = (((move->strtPos) % 8) != ((move->endPos) % 8));
     if (state->currentPlayer == WHITE) {
         if (whitePawnIsOnOriginalRank(move->strtPos)) {
             state->previousMove = move->endPos;

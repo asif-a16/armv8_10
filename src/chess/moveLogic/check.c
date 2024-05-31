@@ -36,7 +36,7 @@ bool hasLegalMoves(GameState state) {
         FixedArray currentPiecePossibleMoves = getPossibleMoves(state.board, currentPiece, i, state.previousMove);
         addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
 
-        if (simulateAndValidateMove(state, board, i, currentPiecePossibleMoves)) return true;
+        if (simulateAndValidateMove(state, board, i, currentPiecePossibleMoves)) { return true; }
     }
     return false;
 }
