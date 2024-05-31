@@ -16,6 +16,9 @@ int main(void) {
 
   write_instr(0x21);
 
+  wait_msec(2000);
+  write_instr(0x20);
+
   while (1) {
   }
   return 0;

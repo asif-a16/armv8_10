@@ -57,7 +57,7 @@ void disp_init() {
   
 }
 
-void init_serial(){
+void init_serial(){ //enters serial mode
   set_gpio(LCD_DCX, 0); // next item will be command
   set_gpio(LCD_CSX, 0); // falling edge on CSX signifies serial interface initialisation
   wait_cycles(CLK_DIV);
@@ -65,7 +65,7 @@ void init_serial(){
 
 void write_instr(unsigned int instr) {
 
-  init_serial();
+  init_serial(); //enter serial mode
 
   for (int i = 0; i < 8; i++) {
 
