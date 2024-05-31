@@ -4,7 +4,7 @@
 #include "gpio.h"
 #include "uart.h"
 
-#define CLK_DIV 140
+#define CLK_DIV 8
 
 #define LCD_CSX 8
 #define LCD_DAT 10
@@ -50,8 +50,8 @@ void disp_init() {
   set_gpio(LCD_CLK, 0);
   set_gpio(LCD_DCX, 0);
   set_gpio(LCD_RST, 0);
-
   wait_cycles(CLK_DIV);
+
   set_gpio(LCD_RST, 1);
   wait_cycles(CLK_DIV); //gives time to reset
   
@@ -65,12 +65,14 @@ void init_serial(){
 
 void write_instr(unsigned int instr) {
 
+  init_serial();
+
   for (int i = 0; i < 8; i++) {
-    set_gpio(LCD_CLK, 1);//alos reads the D/CX on the first time
-    wait_cycles(CLK_DIV);
 
     set_gpio(LCD_DAT, (instr >> (7 - i)) & 1);
-
+    
+    set_gpio(LCD_CLK, 1);//alos reads the D/CX on the first time
+    wait_cycles(CLK_DIV);
     set_gpio(LCD_CLK, 0);
     wait_cycles(CLK_DIV);
   }
