@@ -20,8 +20,7 @@ int main(void) {
 PieceCounts initialisePieceCounts() { // to be used for insufficient material ending
     PieceCounts pieces;
     pieces.total = 32;
-    pieces.knights = 4;
-    pieces.bishops = 4;
+    pieces.knights = pieces.bishops = 4;
     return pieces;
 }
 
