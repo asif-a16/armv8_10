@@ -7,7 +7,6 @@ int main(void) {
     printGameState(&state);
     while (!hasGameEnded(&state)) {
         Move move = getValidMove(&state);
-        printf("We got here\n");
         executeMove(&state, move);
         printGameState(&state);
     }
