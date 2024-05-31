@@ -76,10 +76,6 @@ bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, Fixe
         tempMove.strtPos = startPos;
         tempMove.pieceToMove = board[startPos];
         tempMove.endPos = possibleMoves.array[j];
-        tempMove.startFile = 'x';
-        tempMove.startRank = -2;
-        tempMove.endFile = 'x';
-        tempMove.endRank = -2;
 
         executeMove(&tempState, tempMove);
         switchPlayer(&tempState.currentPlayer);

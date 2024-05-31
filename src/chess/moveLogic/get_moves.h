@@ -36,8 +36,6 @@ typedef struct {
     int strtPos;
     int endPos;
     piece_t pieceToMove;
-    char startFile, endFile;
-    int startRank, endRank;
 } Move;
 
 #include "../arrays.h"

@@ -173,10 +173,6 @@ Move getValidMove(GameState *state) {
             tempState.previousMove = state->previousMove;
             tempMove.strtPos = strtPos;
             tempMove.pieceToMove = pieceToMove;
-            tempMove.startFile = startFile;
-            tempMove.startRank = startRank;
-            tempMove.endFile = 'a' + (possibleMoves.array[i] % 8);
-            tempMove.endRank = (possibleMoves.array[i] / 8) + 1;
             tempMove.endPos = possibleMoves.array[i];
             executeMove(&tempState,tempMove);
             switchPlayer(&tempState.currentPlayer);
@@ -212,10 +208,6 @@ Move getValidMove(GameState *state) {
             
             moveResult.strtPos = strtPos;
             moveResult.pieceToMove = pieceToMove;
-            moveResult.startFile = startFile;
-            moveResult.endFile = endFile;
-            moveResult.startRank = startRank;
-            moveResult.endRank = endRank;
             moveResult.endPos = endPos;
 
             // switch (validateMove(state->board, moveResult.pieceToMove, moveResult.endPos))
