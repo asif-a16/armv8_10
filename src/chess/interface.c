@@ -2,6 +2,20 @@
 
 GameState initializeGameState();
 
+piece_t *init_empty_boardTest() { // this is to be used by us to make custom boards
+    static piece_t board[64] = {
+            16, 16, 16, 16, K, 16, 16, 16,
+            16, P, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, p, 16, 16, 16, 16, 16,
+            16, P, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, p, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, k, 16, 16, 16
+    };
+    return board;
+}
+
 int main(void) {
     GameState state = initializeGameState();
     printGameState(&state);
@@ -29,15 +43,13 @@ GameState initializeGameState() {
     GameState state;
     PieceCounts pieces = initialisePieceCounts();
 
-    state.board = about_to_be_mated_board();
+    state.board = init_empty_boardTest();
     state.currentPlayer = WHITE;
     state.previousMove = -1;
     state.wKingHasMoved = state.bKingHasMoved = false;
     state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
     state.wWBishopCaptured = state.wBBishopCaptured = state.bWBishopCaptured = state.bBBishopCaptured = false;
     state.pieces = pieces;
-    state.wCanEnPassant = state.bCanEnPassant = false;
-    state.whiteEnPassantPos = state.blackEnPassantPos = -1;
     state.counter = 0;
     state.endReason = None;
     return state;

@@ -29,8 +29,6 @@ typedef struct {
     bool wWBishopCaptured, wBBishopCaptured, bWBishopCaptured, bBBishopCaptured;
     PieceCounts pieces;
     int counter;
-    bool wCanEnPassant, bCanEnPassant;
-    int whiteEnPassantPos, blackEnPassantPos;
     GameEnd endReason;
 } GameState;
 
@@ -47,8 +45,8 @@ typedef struct {
 #include "move_execution.h"
 #include "check.h"
 
-FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove, GameState *state);
-FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev, GameState *state);
+FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove);
+FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev);
 // FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev);
 Move getValidMove(GameState *state);
 void copyBoard(piece_t dest[64], const piece_t src[64]);
