@@ -67,11 +67,7 @@ FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) 
         }
         if (isSameColour) {
             FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
-            // printf("yo\n");
-            // printArray(movesPossibleForCurrentPiece);
-            for (int i = 0; i < movesPossibleForCurrentPiece.size; i++){
-                addElementMassive(&allMovesPossible,movesPossibleForCurrentPiece.array[i]);
-            }
+            mergeArraysMassive(&allMovesPossible,&movesPossibleForCurrentPiece);
         }
 
     }

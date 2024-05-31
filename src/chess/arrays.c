@@ -49,6 +49,13 @@ void addElement(FixedArray *fa, int element) {
     }
 }
 
+void addElementLarge(FixedArrayLarge *fa, int element) {
+    if (fa->size < FULL_BOARD_SIZE) {
+        fa->array[fa->size] = element;
+        fa->size++;
+    }
+}
+
 void addElementMassive(FixedArrayMassive *fa, int element) {
     if (fa->size < MAX_MOVES) {
         fa->array[fa->size] = element;
@@ -89,57 +96,10 @@ FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
     return mergedArray; // will return actual structure
 }
 
-FixedArrayMassive mergeArraysMassive(FixedArrayMassive *fa1, FixedArray *fa2) {
-    FixedArrayMassive mergedArray;
-    initFixedArrayMassive(&mergedArray);
-
-    for (int i = 0; i < fa1->size; i++) {
-        addElementMassive(&mergedArray, fa1->array[i]);
-    }
-
+void mergeArraysMassive(FixedArrayMassive *fa1, FixedArray *fa2) {
     for (int i = 0; i < fa2->size; i++) {
-        addElementMassive(&mergedArray, fa2->array[i]);
+        addElementMassive(fa1, fa2->array[i]);
     }
-    mergedArray.size = fa1->size + fa2->size;
-    return mergedArray; // will return actual structure
-}
-
-FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2) {
-    FixedArrayLarge result;
-    initFixedArrayLarge (&result);
-
-    for (int i = 0; i < fa1->size; i++) {
-        if (!isInLargeArray(&result, fa1->array[i])) {
-            result.array[result.size++] = fa1->array[i];
-        }
-    }
-
-    for (int i = 0; i < fa2->size; i++) {
-        if (!isInLargeArray(&result, fa2->array[i])) {
-            result.array[result.size++] = fa2->array[i];
-        }
-    }
-
-    return result;
-}
-
-FixedArrayMassive arrayUnionMassive(FixedArrayMassive *fa1, FixedArray *fa2) {
-    FixedArrayMassive result;
-    initFixedArrayMassive (&result);
-
-    for (int i = 0; i < fa1->size; i++) {
-        if (!isInMassiveArray(&result, fa1->array[i])) {
-            addElementMassive(&result,fa1->array[i]);
-        }
-    }
-
-    for (int i = 0; i < fa2->size; i++) {
-        if (!isInMassiveArray(&result, fa2->array[i])) {
-            addElementMassive(&result,fa2->array[i]);
-        }
-    }
-
-    return result;
 }
 
 /*int compare(const void *a, const void *b) {
