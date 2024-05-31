@@ -1,7 +1,7 @@
 #include "interface.h"
 
 GameState initializeGameState();
-
+//This comment is to test if I can work from my laptop and push accordingly.
 int main(void) {
     GameState state = initializeGameState();
     printGameState(&state);
