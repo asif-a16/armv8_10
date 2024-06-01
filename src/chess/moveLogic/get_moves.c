@@ -43,9 +43,9 @@ FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove
     }
 }
 
-FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) {
-    FixedArrayMassive allMovesPossible;
-    initFixedArrayMassive(&allMovesPossible);
+FixedArrayLarge allPossibleMoves(piece_t *board, int currentPlayer, int prev) {
+    FixedArrayLarge allMovesPossible;
+    initFixedArrayLarge(&allMovesPossible);
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
@@ -54,7 +54,7 @@ FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) 
         }
         if ((currentPlayer && (currentPiece&0b1000)) || (!currentPlayer && !(currentPiece&0b1000))) {
             FixedArray possiblePieceMoves = getPossibleMoves(board, currentPiece, i, prev);
-            mergeArraysMassive(&allMovesPossible,&possiblePieceMoves);
+            unionLarge(&allMovesPossible,&possiblePieceMoves);
         }
 
     }

@@ -10,7 +10,7 @@ bool isInCheck(GameState state) {
     int currentPlayer = state.currentPlayer;
     int enemyPlayer = !(state.currentPlayer);
     piece_t * board = state.board;
-    FixedArrayMassive enemyMoves = allPossibleMoves(board, enemyPlayer, state.previousMove);
+    FixedArrayLarge enemyMoves = allPossibleMoves(board, enemyPlayer, state.previousMove);
     int kingPos = -1;
     for (int i = 0; i < 64; i++){
         if((!currentPlayer) && board[i] == K) {
@@ -20,7 +20,7 @@ bool isInCheck(GameState state) {
             kingPos = i;
         }
     }
-    return isInMassiveArray(&enemyMoves, kingPos);
+    return isInLargeArray(&enemyMoves, kingPos);
 }
 
 bool hasLegalMoves(GameState state) {

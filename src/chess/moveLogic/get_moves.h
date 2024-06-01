@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include "../piece_t.h"
+#include "../arrays.h"
 
 typedef struct {
     int knights;
@@ -38,13 +39,12 @@ typedef struct {
     piece_t pieceToMove;
 } Move;
 
-#include "../arrays.h"
 #include "../board.h"
 #include "move_execution.h"
 #include "check.h"
 
 FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove);
-FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev);
+FixedArrayLarge allPossibleMoves(piece_t *board, int currentPlayer, int prev);
 // FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev);
 Move getValidMove(GameState *state);
 void copyBoard(piece_t dest[64], const piece_t src[64]);
