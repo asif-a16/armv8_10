@@ -107,7 +107,10 @@ Move getValidMove(GameState *state) {
 
         char stateString[96];
         stateString[0] = '\0';
-        printf("Current state: %s\n\n", stateStr(state, stateString));
+        printf("Current state: %s\n", stateStr(state, stateString));
+        printf("History size is %d\n", state->history.size);
+        printf("This state has occurred %d times in history\n\n", countFenOccurrences(&state->history, stateString));
+
 
         bool restart = false;
 

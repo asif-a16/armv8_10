@@ -5,10 +5,52 @@ void addPieceFEN(char *str, GameState *state);
 void addCurrentPlayerFEN(char *strToAddTo, GameState *state);
 void addCastlingFEN(char *strToAddTo, GameState *state);
 void addEnPassantFEN(char *str, GameState *state);
+void addFenPosition(FenHistory *history, const char *fen);
 
 bool checkIfThreeFoldRepetition(GameState *state) {
-    // create hash table, where key is stateString of board, and item is number of times key has been accessed
+    char stateString[96];
+    stateString[0] = '\0';
+    stateStr(state, stateString);
+
+    addFenPosition(&state->history, stateString);
+    int count = countFenOccurrences(&state->history, stateString);
+
+    if (count >= 3) { return true; }
     return false;
+}
+
+void addFenPosition(FenHistory *history, const char *fen) {
+    if (history->size < MAX_HISTORY) {
+        strncpy(history->fenPositions[history->size], fen, MAX_FEN_SIZE - 1);
+        history->fenPositions[history->size][MAX_FEN_SIZE - 1] = '\0';
+        history->size++;
+    }
+}
+
+int countFenOccurrences(const FenHistory *history, const char *fen) {
+    int count = 0;
+    for (int i = 0; i < history->size; i++) {
+        if (strcmp(history->fenPositions[i], fen) == 0) {
+            count++;
+        }
+    }
+    return count;
+}
+
+void resetFenHistory(FenHistory *history) {
+    for (int i = 0; i < history->size; i++) {
+        history->fenPositions[i][0] = '\0';
+    }
+    history->size = 0;
+}
+
+FenHistory initializeFenHistory() {
+    FenHistory history;
+    history.size = 0;
+    for (int i = 0; i < MAX_HISTORY; ++i) {
+        history.fenPositions[i][0] = '\0';
+    }
+    return history;
 }
 
 char* stateStr(GameState *state, char *stateString) {

@@ -19,6 +19,7 @@ void executeMove(GameState *state, Move move) {
         case P:
         case p:
             executePawnMove(state, &move);
+            resetFenHistory(&state->history);
             state->counter = 0;
             break;
         case K:
@@ -67,29 +68,27 @@ void executeMove(GameState *state, Move move) {
 void updateStateForCapturedPieces(GameState *state, Move move) {
     switch (state->board[move.endPos]) {
         case x:
-            state->pieces.total++;
             state->counter++;
-            break;
+            return;
         case B:
             if (move.endPos % 2) { state->wBBishopCaptured = true; }
             else state->wWBishopCaptured = true;
             state->pieces.bishops--;
-            state->counter = 0;
             break;
         case b:
             if (move.endPos % 2) { state->bWBishopCaptured = true; }
             else state->bBBishopCaptured = true;
             state->pieces.bishops--;
-            state->counter = 0;
             break;
         case N:
         case n:
             state->pieces.knights--;
-            state->counter = 0;
+            break;
         default:
-            state->counter = 0;
             break;
     }
 
+    state->counter = 0;
+    resetFenHistory(&state->history);
     state->pieces.total--;
 }

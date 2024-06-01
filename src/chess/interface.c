@@ -22,7 +22,6 @@ PieceCounts initialisePieceCounts() { // to be used for insufficient material en
 
 GameState initializeGameState() {
     GameState state;
-    PieceCounts pieces = initialisePieceCounts();
 
     state.board = initializeBoard();
     state.currentPlayer = WHITE;
@@ -30,9 +29,10 @@ GameState initializeGameState() {
     state.wKingHasMoved = state.bKingHasMoved = false;
     state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
     state.wWBishopCaptured = state.wBBishopCaptured = state.bWBishopCaptured = state.bBBishopCaptured = false;
-    state.pieces = pieces;
+    state.pieces = initialisePieceCounts();
     state.counter = 0;
     state.endReason = None;
     state.isVirtual = false;
+    state.history = initializeFenHistory();
     return state;
 }

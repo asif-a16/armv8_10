@@ -5,6 +5,9 @@
 #include "../piece_t.h"
 #include "../arrays.h"
 
+#define MAX_HISTORY 100
+#define MAX_FEN_SIZE 96
+
 typedef struct {
     int knights;
     int bishops;
@@ -23,6 +26,11 @@ typedef enum {
 } GameEnd;
 
 typedef struct {
+    char fenPositions[MAX_HISTORY][MAX_FEN_SIZE];
+    int size;
+} FenHistory;
+
+typedef struct {
     piece_t *board;
     int currentPlayer;
     int previousMove;
@@ -31,6 +39,7 @@ typedef struct {
     PieceCounts pieces;
     int counter;
     bool isVirtual;
+    FenHistory history;
     GameEnd endReason;
 } GameState;
 
