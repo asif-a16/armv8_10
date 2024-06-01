@@ -63,7 +63,7 @@ void executePawnMove(GameState *state, Move *move) {
                 move->pieceToMove = B;
                 break;
             case 4:
-                move->pieceToMove = K;
+                move->pieceToMove = N;
                 break;
         }
         if (state->currentPlayer == BLACK) {
