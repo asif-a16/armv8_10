@@ -21,7 +21,7 @@ void initFixedArray(FixedArray *fa);
 void addElement(FixedArray *fa, int element);
 void mergeArrays(FixedArray *fa1, FixedArray *fa2);
 void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2);
-void printArray(FixedArray fa);
+void printValidMoves(FixedArray fa);
 bool isInArray(FixedArray *fa, int value);
 bool isInLargeArray(FixedArrayLarge *fa, int value);
 FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2);

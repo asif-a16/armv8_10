@@ -44,8 +44,8 @@ void addElementLarge(FixedArrayLarge *fa, int element) {
     }
 }
 
-void printArray(FixedArray fa) {
-    printf("Array: ");
+void printValidMoves(FixedArray fa) {
+    printf("Valid moves: ");
     for (int i = 0; i < fa.size; i++) {
         printf("%c", (fa.array[i]%8) + 'a');
         printf("%d ", fa.array[i]/8 + 1);

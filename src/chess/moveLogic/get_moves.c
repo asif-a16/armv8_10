@@ -92,7 +92,6 @@ void printCurrentPlayer(GameState *state) {
 
 Move getValidMove(GameState *state) {
     Move moveResult;
-//    Move tempMove;
     int pieceToMove;
     char startFile, endFile;
     char startRank, endRank;
@@ -102,15 +101,15 @@ Move getValidMove(GameState *state) {
 
         printf("=========================================\n\n");
 
+        // ====== DO NOT REMOVE THESE UNTIL WE FULLY PORT TO RASPBERRY PI =================================
         printGameState(state);
         printCurrentPlayer(state);
 
-        char stateString[96];
-        stateString[0] = '\0';
-        printf("Current state: %s\n", stateStr(state, stateString));
-        printf("History size is %d\n", state->history.size);
-        printf("This state has occurred %d times in history\n\n", countFenOccurrences(&state->history, stateString));
-
+        char *stateString = state->history.fenPositions[state->history.size - 1];
+        printf("History size: %d\n", state->history.size);
+        printf("Current state: %s\n", stateString);
+        printf("Number of times occurred in history: %d\n\n", countFenOccurrences(&state->history, stateString));
+        // ============================== DO NOT REMOVE ===================================================
 
         bool restart = false;
 
@@ -167,32 +166,14 @@ Move getValidMove(GameState *state) {
             }
         }
 
-        /*GameState tempState;
-        piece_t tempBoard[64];
-        for (int i = 0; i < possibleMoves.size; i++){
-            tempState = *state;
-            copyBoard(tempBoard,state->board);
-            tempState.board = tempBoard;
-            tempState.previousMove = state->previousMove;
-            tempMove.strtPos = strtPos;
-            tempMove.pieceToMove = pieceToMove;
-            tempMove.endPos = possibleMoves.array[i];
-            executeMove(&tempState,tempMove);
-            switchPlayer(&tempState.currentPlayer);
-            if (!isInCheck(tempState)) {
-                addElement(&validmoves,possibleMoves.array[i]);
-            }
-        }*/
-
         //------------------------------------------------------
         do {
             print_piece_chosen_Board(state->board, validmoves);
             //prints all possible moves
-            printf("valid moves: \n");
-            printArray(validmoves);
+            printValidMoves(validmoves);
             printf("\n");
 
-            char *end_move = getPlayerInput("enter where piece goes(type 'xx' to cancel): ");
+            char *end_move = getPlayerInput("Enter where piece goes (type 'xx' to cancel): ");
             printf("\n");
 
             endFile = end_move[0];
@@ -233,7 +214,7 @@ Move getValidMove(GameState *state) {
         if (restart) {
             continue;
         }
-        //--------------------------------------------------
+
         return moveResult;
     }
 }
