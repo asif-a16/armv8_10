@@ -2,7 +2,7 @@
 
 char* getPromotionPieceFromPlayer() {
     static char move[6];
-    printf("1 = Queen || 2 = Rook || 3 = Bishop || 4 = Knight\n");
+    printf("1 = Queen || 2 = Knight || 3 = Rook || 4 = Bishop\n");
     printf("Enter an int for the piece you want to change to: ");
     scanf("%1s", move);
 
@@ -52,20 +52,7 @@ void executePawnMove(GameState *state, Move *move) {
 
     if (((move->endPos) >= 0 && (move->endPos) < 8) || ((move->endPos) >= 56 && (move->endPos) < 64)) {
         int chosenPiece = getPawnPromotion();
-        switch (chosenPiece) {
-            case 1:
-                move->pieceToMove = Q;
-                break;
-            case 2:
-                move->pieceToMove = R;
-                break;
-            case 3:
-                move->pieceToMove = B;
-                break;
-            case 4:
-                move->pieceToMove = N;
-                break;
-        }
+        move->pieceToMove += chosenPiece;
         if (state->currentPlayer == BLACK) {
             move->pieceToMove += 8;
         }
