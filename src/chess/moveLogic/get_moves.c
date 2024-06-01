@@ -13,10 +13,10 @@ FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove
 
     switch (piece) {
         case P:
-            return allPossibleWhitePawnMoves(board, pos, prevMove);
+//            return allPossibleWhitePawnMoves(board, pos, prevMove);
         case p:
-            return allPossibleBlackPawnMoves(board, pos, prevMove);
-//            return allPossiblePawnMoves(board,pos,prevMove);
+//            return allPossibleBlackPawnMoves(board, pos, prevMove);
+            return allPossiblePawnMoves(board,pos,prevMove);
 
         case Q:
         case q:
@@ -49,8 +49,7 @@ FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) 
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
-        bool isEmpty = currentPiece & 0b10000;
-        if (isEmpty) {
+        if (currentPiece & 0b10000) {
             continue;
         }
         if ((currentPlayer && (currentPiece&0b1000)) || (!currentPlayer && !(currentPiece&0b1000))) {

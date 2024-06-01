@@ -25,7 +25,7 @@ int getPawnPromotion() {
 void executePawnMove(GameState *state, Move *move) {
     bool isFileDifferent = (((move->strtPos) % 8) != ((move->endPos) % 8));
     if (state->currentPlayer == WHITE) {
-        if (whitePawnIsOnOriginalRank(move->strtPos)) {
+        if ((move->strtPos) >= 8 && (move->strtPos) < 16) {
             state->previousMove = move->endPos;
             return;
         }
@@ -37,7 +37,7 @@ void executePawnMove(GameState *state, Move *move) {
         }
 
     } else {
-        if (blackPawnIsOnOriginalRank(move->strtPos)) {
+        if ((move->strtPos) >= 48 && (move->strtPos) < 56) {
             state->previousMove = move->endPos;
             return;
         }
@@ -50,7 +50,7 @@ void executePawnMove(GameState *state, Move *move) {
 
     }
 
-    if (pawnIsOnFinalRank(move->endPos)) {
+    if (((move->endPos) >= 0 && (move->endPos) < 8) || ((move->endPos) >= 56 && (move->endPos) < 64)) {
         int chosenPiece = getPawnPromotion();
         switch (chosenPiece) {
             case 1:
