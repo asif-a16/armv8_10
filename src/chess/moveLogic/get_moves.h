@@ -3,6 +3,10 @@
 
 #include <stdbool.h>
 #include "../piece_t.h"
+#include "../arrays.h"
+
+#define MAX_HISTORY 100
+#define MAX_FEN_SIZE 96
 
 typedef struct {
     int knights;
@@ -22,6 +26,11 @@ typedef enum {
 } GameEnd;
 
 typedef struct {
+    char fenPositions[MAX_HISTORY][MAX_FEN_SIZE];
+    int size;
+} FenHistory;
+
+typedef struct {
     piece_t *board;
     int currentPlayer;
     int previousMove;
@@ -29,6 +38,8 @@ typedef struct {
     bool wWBishopCaptured, wBBishopCaptured, bWBishopCaptured, bBBishopCaptured;
     PieceCounts pieces;
     int counter;
+    bool isVirtual;
+    FenHistory history;
     GameEnd endReason;
 } GameState;
 
@@ -36,20 +47,17 @@ typedef struct {
     int strtPos;
     int endPos;
     piece_t pieceToMove;
-    char startFile, endFile;
-    int startRank, endRank;
 } Move;
 
-#include "../arrays.h"
 #include "../board.h"
 #include "move_execution.h"
 #include "check.h"
 
 FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove);
-FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev);
+FixedArrayLarge allPossibleMoves(piece_t *board, int currentPlayer, int prev);
 // FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev);
 Move getValidMove(GameState *state);
 void copyBoard(piece_t dest[64], const piece_t src[64]);
+int calculatePos(int rank, char file);
 
- int calculatePos(int rank, char file);
 #endif //ARMV8_10_GET_MOVES_H

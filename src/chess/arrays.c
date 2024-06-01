@@ -21,15 +21,6 @@ bool isInLargeArray(FixedArrayLarge *fa, int value) {
     return false;
 }
 
-bool isInMassiveArray(FixedArrayMassive *fa, int value) {
-    for (int i = 0; i < fa->size; i++) {
-        if (fa->array[i] == value) {
-            return true;
-        }
-    }
-    return false;
-}
-
 void initFixedArray(FixedArray *fa) {
     fa->size = 0;
 }
@@ -38,9 +29,6 @@ void initFixedArrayLarge(FixedArrayLarge *fa) {
     fa->size = 0;
 }
 
-void initFixedArrayMassive(FixedArrayMassive *fa) {
-    fa->size = 0;
-}
 
 void addElement(FixedArray *fa, int element) {
     if (fa->size < MAX_SIZE) {
@@ -49,15 +37,15 @@ void addElement(FixedArray *fa, int element) {
     }
 }
 
-void addElementMassive(FixedArrayMassive *fa, int element) {
-    if (fa->size < MAX_MOVES) {
+void addElementLarge(FixedArrayLarge *fa, int element) {
+    if (fa->size < FULL_BOARD_SIZE) {
         fa->array[fa->size] = element;
         fa->size++;
     }
 }
 
-void printArray(FixedArray fa) {
-    printf("Array: ");
+void printValidMoves(FixedArray fa) {
+    printf("Valid moves: ");
     for (int i = 0; i < fa.size; i++) {
         printf("%c", (fa.array[i]%8) + 'a');
         printf("%d ", fa.array[i]/8 + 1);
@@ -65,81 +53,21 @@ void printArray(FixedArray fa) {
     printf("\n");
 }
 
-void printArrayMassive(FixedArrayMassive fa) {
-    printf("Array: ");
-    for (int i = 0; i < fa.size; i++) {
-        printf("%c", (fa.array[i]%8) + 'a');
-        printf("%d ", fa.array[i]/8 + 1);
+
+
+void mergeArrays(FixedArray *fa1, FixedArray *fa2) {
+    for (int i = 0; i < fa2->size; i++) {
+        addElement(fa1, fa2->array[i]);
     }
-    printf("\n");
 }
 
-FixedArray mergeArrays(FixedArray *fa1, FixedArray *fa2) {
-    FixedArray mergedArray;
-    initFixedArray(&mergedArray);
 
-    for (int i = 0; i < fa1->size; i++) {
-        addElement(&mergedArray, fa1->array[i]);
-    }
-
-    for (int i = 0; i < fa2->size; i++) {
-        addElement(&mergedArray, fa2->array[i]);
-    }
-    mergedArray.size = fa1->size + fa2->size;
-    return mergedArray; // will return actual structure
-}
-
-FixedArrayMassive mergeArraysMassive(FixedArrayMassive *fa1, FixedArray *fa2) {
-    FixedArrayMassive mergedArray;
-    initFixedArrayMassive(&mergedArray);
-
-    for (int i = 0; i < fa1->size; i++) {
-        addElementMassive(&mergedArray, fa1->array[i]);
-    }
-
-    for (int i = 0; i < fa2->size; i++) {
-        addElementMassive(&mergedArray, fa2->array[i]);
-    }
-    mergedArray.size = fa1->size + fa2->size;
-    return mergedArray; // will return actual structure
-}
-
-FixedArrayLarge arrayUnion(FixedArrayLarge *fa1, FixedArray *fa2) {
-    FixedArrayLarge result;
-    initFixedArrayLarge (&result);
-
-    for (int i = 0; i < fa1->size; i++) {
-        if (!isInLargeArray(&result, fa1->array[i])) {
-            result.array[result.size++] = fa1->array[i];
+void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2){
+    for (int i = 0; i < fa2->size; i++){
+        if(!isInLargeArray(fa1,fa2->array[i])) {
+            addElementLarge(fa1,fa2->array[i]);
         }
     }
-
-    for (int i = 0; i < fa2->size; i++) {
-        if (!isInLargeArray(&result, fa2->array[i])) {
-            result.array[result.size++] = fa2->array[i];
-        }
-    }
-
-    return result;
-}
-
-FixedArrayMassive arrayUnionMassive(FixedArrayMassive *fa1, FixedArray *fa2) {
-    FixedArrayMassive result;
-    initFixedArrayMassive (&result);
-
-    for (int i = 0; i < fa1->size; i++) {
-        if (!isInMassiveArray(&result, fa1->array[i])) {
-            addElementMassive(&result,fa1->array[i]);
-        }
-    }
-
-    for (int i = 0; i < fa2->size; i++) {
-        if (!isInMassiveArray(&result, fa2->array[i])) {
-            addElementMassive(&result,fa2->array[i]);
-        }
-    }
-
-    return result;
 }
 
 /*int compare(const void *a, const void *b) {

@@ -13,10 +13,10 @@ FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove
 
     switch (piece) {
         case P:
-            return allPossibleWhitePawnMoves(board, pos, prevMove);
-
+//            return allPossibleWhitePawnMoves(board, pos, prevMove);
         case p:
-            return allPossibleBlackPawnMoves(board, pos, prevMove);
+//            return allPossibleBlackPawnMoves(board, pos, prevMove);
+            return allPossiblePawnMoves(board,pos,prevMove);
 
         case Q:
         case q:
@@ -43,35 +43,18 @@ FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove
     }
 }
 
-FixedArrayMassive allPossibleMoves(piece_t *board, int currentPlayer, int prev) {
-    FixedArrayMassive allMovesPossible;
-    initFixedArrayMassive(&allMovesPossible);
+FixedArrayLarge allPossibleMoves(piece_t *board, int currentPlayer, int prev) {
+    FixedArrayLarge allMovesPossible;
+    initFixedArrayLarge(&allMovesPossible);
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
-        bool isEmpty = currentPiece & 0b10000;
-        if (isEmpty) {
+        if (currentPiece & 0b10000) {
             continue;
         }
-
-        bool isSameColour = false;
-        if (currentPlayer) { //black = 1
-            if (currentPiece&0b1000){
-                isSameColour = true;
-            }
-        }
-        if (!currentPlayer) { //white = 0
-            if (!(currentPiece&0b1000)){
-                isSameColour = true;
-            }
-        }
-        if (isSameColour) {
-            FixedArray movesPossibleForCurrentPiece = getPossibleMoves(board, currentPiece, i, prev);
-            // printf("yo\n");
-            // printArray(movesPossibleForCurrentPiece);
-            for (int i = 0; i < movesPossibleForCurrentPiece.size; i++){
-                addElementMassive(&allMovesPossible,movesPossibleForCurrentPiece.array[i]);
-            }
+        if ((currentPlayer && (currentPiece&0b1000)) || (!currentPlayer && !(currentPiece&0b1000))) {
+            FixedArray possiblePieceMoves = getPossibleMoves(board, currentPiece, i, prev);
+            unionLarge(&allMovesPossible,&possiblePieceMoves);
         }
 
     }
@@ -88,18 +71,8 @@ char* getPlayerInput(char *string) {
     return move;
 }
 
-
-
-bool isFileInBoard(char file) {
-    return file >= 'a' && file <= 'h';
-}
-
-bool isRankInBoard(int rank) {
-    return rank >= 1 && rank <= 8;
-}
-
-int check_in_range(char file,char rank) {
-    return !isFileInBoard(file) || !isRankInBoard(rank);
+int check_in_range(int pos) {
+    return (pos > 63 || pos < 0);
 }
 
 int calculatePos(int rank, char file) {
@@ -114,11 +87,11 @@ void copyBoard(piece_t dest[64], const piece_t src[64]){
 
 void printCurrentPlayer(GameState *state) {
     if (state->currentPlayer == WHITE) { printf("Current player is white\n"); }
-    else printf("Current player is black\n\n");
+    else printf("Current player is black\n");
 }
 
 Move getValidMove(GameState *state) {
-    Move moveResult, tempMove;
+    Move moveResult;
     int pieceToMove;
     char startFile, endFile;
     char startRank, endRank;
@@ -126,14 +99,17 @@ Move getValidMove(GameState *state) {
 
     while (true) {
 
-        printf("=========================================\n");
-        printGameState(state);
+        printf("=========================================\n\n");
 
+        // ====== DO NOT REMOVE THESE UNTIL WE FULLY PORT TO RASPBERRY PI =================================
+        printGameState(state);
         printCurrentPlayer(state);
 
-        char stateString[96];
-        stateString[0] = '\0';
-        printf("Current state: %s\n\n", stateStr(state, stateString));
+        char *stateString = state->history.fenPositions[state->history.size - 1];
+        printf("History size: %d\n", state->history.size);
+        printf("Current state: %s\n", stateString);
+        printf("Number of times occurred in history: %d\n\n", countFenOccurrences(&state->history, stateString));
+        // ============================== DO NOT REMOVE ===================================================
 
         bool restart = false;
 
@@ -146,7 +122,7 @@ Move getValidMove(GameState *state) {
         pieceToMove = state->board[strtPos];
 
         //checks if location is in range
-        if (check_in_range(startFile,startRank)) {
+        if (check_in_range(strtPos)) {
             printf("bruh please give valid range\n\n");
             continue;
         }
@@ -183,30 +159,9 @@ Move getValidMove(GameState *state) {
                 break;
         }
 
-        GameState tempState;
-        piece_t tempBoard[64];
-        for (int i = 0; i < possibleMoves.size; i++){
-            copyBoard(tempBoard,state->board);
-            tempState.board = tempBoard;
-            tempState.currentPlayer = state->currentPlayer;
-            tempState.wARookHasMoved = state->wARookHasMoved;
-            tempState.wHRookHasMoved = state->wHRookHasMoved;
-            tempState.wKingHasMoved = state->wKingHasMoved;
-            tempState.bARookHasMoved = state->bARookHasMoved;
-            tempState.bHRookHasMoved = state->bHRookHasMoved;
-            tempState.bKingHasMoved = state->bKingHasMoved;
-            tempState.endReason = state->endReason;
-            tempState.previousMove = state->previousMove;
-            tempMove.strtPos = strtPos;
-            tempMove.pieceToMove = pieceToMove;
-            tempMove.startFile = startFile;
-            tempMove.startRank = startRank;
-            tempMove.endFile = 'a' + (possibleMoves.array[i] % 8);
-            tempMove.endRank = (possibleMoves.array[i] / 8) + 1;
-            tempMove.endPos = possibleMoves.array[i];
-            executeMove(&tempState,tempMove);
-            switchPlayer(&tempState.currentPlayer);
-            if (!isInCheck(tempState)) {
+        // executes all possible moves on virtual board and makes sure they don't leave king in check
+        for (int i = 0; i < possibleMoves.size; i++) {
+            if (simulateAndValidateMove(state, strtPos, possibleMoves)) {
                 addElement(&validmoves,possibleMoves.array[i]);
             }
         }
@@ -214,14 +169,12 @@ Move getValidMove(GameState *state) {
         //------------------------------------------------------
         do {
             print_piece_chosen_Board(state->board, validmoves);
-            //prints all possble moves
-            printf("valid moves: \n");
-            printArray(validmoves);
+            //prints all possible moves
+            printValidMoves(validmoves);
             printf("\n");
 
-            char *end_move = getPlayerInput("enter where piece goes(type 'xx' to cancel): ");
+            char *end_move = getPlayerInput("Enter where piece goes (type 'xx' to cancel): ");
             printf("\n");
-            printf("=========================================\n");
 
             endFile = end_move[0];
             endRank = end_move[1] - '0';
@@ -230,7 +183,7 @@ Move getValidMove(GameState *state) {
             if (end_move[0] == 'x' && end_move[1] == 'x') {
                 restart = true;
                 break;
-            } else if (check_in_range(endFile,endRank)) {
+            } else if (check_in_range(endPos)) {
                 printf("bruh please give valid range\n\n");
                 continue;
             }
@@ -238,10 +191,6 @@ Move getValidMove(GameState *state) {
             
             moveResult.strtPos = strtPos;
             moveResult.pieceToMove = pieceToMove;
-            moveResult.startFile = startFile;
-            moveResult.endFile = endFile;
-            moveResult.startRank = startRank;
-            moveResult.endRank = endRank;
             moveResult.endPos = endPos;
 
             // switch (validateMove(state->board, moveResult.pieceToMove, moveResult.endPos))
@@ -265,7 +214,7 @@ Move getValidMove(GameState *state) {
         if (restart) {
             continue;
         }
-        //--------------------------------------------------
+
         return moveResult;
     }
 }

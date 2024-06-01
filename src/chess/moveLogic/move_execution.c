@@ -19,9 +19,11 @@ void executeMove(GameState *state, Move move) {
         case P:
         case p:
             executePawnMove(state, &move);
+            resetFenHistory(&state->history);
             state->counter = 0;
             break;
         case K:
+            state->previousMove = -1;
             if (move.endPos == 6 && !(state->wKingHasMoved || state->wHRookHasMoved)) {
                 removePiece(state->board, 7);
                 addPiece(state->board, R, 5);
@@ -33,6 +35,7 @@ void executeMove(GameState *state, Move move) {
             state->wKingHasMoved = true;
             break;
         case k:
+            state->previousMove = -1;
             if (move.endPos == 62 && !(state->bKingHasMoved || state->bHRookHasMoved)) {
                 removePiece(state->board, 63);
                 addPiece(state->board, r, 61);
@@ -44,14 +47,17 @@ void executeMove(GameState *state, Move move) {
             state->bKingHasMoved = true;
             break;
         case R:
+            state->previousMove = -1;
             if (move.strtPos == 7 && !state->wHRookHasMoved) { state->wHRookHasMoved = true; }
             if (move.strtPos == 0 && !state->wARookHasMoved) { state->wARookHasMoved = true; }
             break;
         case r:
+            state->previousMove = -1;
             if (move.strtPos == 63 && !state->bHRookHasMoved) { state->bHRookHasMoved = true; }
             if (move.strtPos == 56 && !state->bARookHasMoved) { state->bARookHasMoved = true; }
             break;
         default:
+            state->previousMove = -1;
             break;
     }
 
@@ -62,29 +68,27 @@ void executeMove(GameState *state, Move move) {
 void updateStateForCapturedPieces(GameState *state, Move move) {
     switch (state->board[move.endPos]) {
         case x:
-            state->pieces.total++;
             state->counter++;
-            break;
+            return;
         case B:
             if (move.endPos % 2) { state->wBBishopCaptured = true; }
             else state->wWBishopCaptured = true;
             state->pieces.bishops--;
-            state->counter = 0;
             break;
         case b:
             if (move.endPos % 2) { state->bWBishopCaptured = true; }
             else state->bBBishopCaptured = true;
             state->pieces.bishops--;
-            state->counter = 0;
             break;
         case N:
         case n:
             state->pieces.knights--;
-            state->counter = 0;
+            break;
         default:
-            state->counter = 0;
             break;
     }
 
+    state->counter = 0;
+    resetFenHistory(&state->history);
     state->pieces.total--;
 }

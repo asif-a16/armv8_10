@@ -38,7 +38,7 @@ int validateMove(const piece_t *board, piece_t piece, int endPos) { //Checks if 
 //         }
 
 //         printf("Possible Moves ");
-//         printArray(possibleMoves); // testing
+//         printValidMoves(possibleMoves); // testing
 //         return isInArray(&possibleMoves, move.endPos);
 //     } else return false;
 // }
