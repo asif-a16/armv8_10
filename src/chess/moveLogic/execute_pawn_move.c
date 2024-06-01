@@ -25,11 +25,10 @@ int getPawnPromotion() {
 void executePawnMove(GameState *state, Move *move) {
     bool isFileDifferent = (((move->strtPos) % 8) != ((move->endPos) % 8));
     if (state->currentPlayer == WHITE) {
-        if ((move->strtPos) >= 8 && (move->strtPos) < 16) {
+        if ((move->strtPos) >= 8 && (move->strtPos) < 16 && (move->endPos) >= 24 && (move->endPos) < 32) {
             state->previousMove = move->endPos;
             return;
         }
-        state->previousMove = -1;
         bool isEndPosEmpty = positionIsEmpty(state->board, move->endPos);
 
         if (isFileDifferent && isEndPosEmpty) {
@@ -37,11 +36,10 @@ void executePawnMove(GameState *state, Move *move) {
         }
 
     } else {
-        if ((move->strtPos) >= 48 && (move->strtPos) < 56) {
+        if ((move->strtPos) >= 48 && (move->strtPos) < 56 && (move->endPos) >= 32 && (move->endPos) < 40) {
             state->previousMove = move->endPos;
             return;
         }
-        state->previousMove = -1;
         bool isEndPosEmpty = positionIsEmpty(state->board, move->endPos);
 
         if (isFileDifferent && isEndPosEmpty) {

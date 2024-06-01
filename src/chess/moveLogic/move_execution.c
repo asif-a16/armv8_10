@@ -22,6 +22,7 @@ void executeMove(GameState *state, Move move) {
             state->counter = 0;
             break;
         case K:
+            state->previousMove = -1;
             if (move.endPos == 6 && !(state->wKingHasMoved || state->wHRookHasMoved)) {
                 removePiece(state->board, 7);
                 addPiece(state->board, R, 5);
@@ -33,6 +34,7 @@ void executeMove(GameState *state, Move move) {
             state->wKingHasMoved = true;
             break;
         case k:
+            state->previousMove = -1;
             if (move.endPos == 62 && !(state->bKingHasMoved || state->bHRookHasMoved)) {
                 removePiece(state->board, 63);
                 addPiece(state->board, r, 61);
@@ -44,14 +46,17 @@ void executeMove(GameState *state, Move move) {
             state->bKingHasMoved = true;
             break;
         case R:
+            state->previousMove = -1;
             if (move.strtPos == 7 && !state->wHRookHasMoved) { state->wHRookHasMoved = true; }
             if (move.strtPos == 0 && !state->wARookHasMoved) { state->wARookHasMoved = true; }
             break;
         case r:
+            state->previousMove = -1;
             if (move.strtPos == 63 && !state->bHRookHasMoved) { state->bHRookHasMoved = true; }
             if (move.strtPos == 56 && !state->bARookHasMoved) { state->bARookHasMoved = true; }
             break;
         default:
+            state->previousMove = -1;
             break;
     }
 
