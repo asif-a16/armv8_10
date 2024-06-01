@@ -4,11 +4,9 @@ GameState initializeGameState();
 //This comment is to test if I can work from my laptop and push accordingly.
 int main(void) {
     GameState state = initializeGameState();
-    printGameState(&state);
     while (!hasGameEnded(&state)) {
         Move move = getValidMove(&state);
         executeMove(&state, move);
-        printGameState(&state);
     }
     evaluateGameTermination(&state);
 

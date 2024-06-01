@@ -76,25 +76,10 @@ void addCurrentPlayerFEN(char *strToAddTo, GameState *state) {
 }
 
 void addCastlingFEN(char *strToAddTo, GameState *state) {
-    bool whiteCanCastleS;
-    bool whiteCanCastleL;
-    bool blackCanCastleS;
-    bool blackCanCastleL;
-
-    GameState flip = *state;
-    flip.currentPlayer = !state->currentPlayer;
-
-    if (state->currentPlayer == WHITE) {
-        whiteCanCastleS = whiteCanCastleShort(*state);
-        whiteCanCastleL = whiteCanCastleLong(*state);
-        blackCanCastleS = blackCanCastleShort(flip);
-        blackCanCastleL = blackCanCastleLong(flip);
-    } else {
-        whiteCanCastleS = whiteCanCastleShort(flip);
-        whiteCanCastleL = whiteCanCastleLong(flip);
-        blackCanCastleS = blackCanCastleShort(*state);
-        blackCanCastleL = blackCanCastleLong(*state);
-    }
+    bool whiteCanCastleS = whiteCanCastleShort(*state); // don't remove these because they are evaluated multiple times
+    bool whiteCanCastleL = whiteCanCastleLong(*state);
+    bool blackCanCastleS = blackCanCastleShort(*state);
+    bool blackCanCastleL = blackCanCastleLong(*state);
 
     if (!(whiteCanCastleL || whiteCanCastleS || blackCanCastleL || blackCanCastleS)) {
         char appendDash[2] = {'-', '\0'};

@@ -99,7 +99,7 @@ Move getValidMove(GameState *state) {
 
     while (true) {
 
-        printf("=========================================\n");
+        printf("=========================================\n\n");
         printGameState(state);
 
         printCurrentPlayer(state);
@@ -159,16 +159,9 @@ Move getValidMove(GameState *state) {
         GameState tempState;
         piece_t tempBoard[64];
         for (int i = 0; i < possibleMoves.size; i++){
+            tempState = *state;
             copyBoard(tempBoard,state->board);
             tempState.board = tempBoard;
-            tempState.currentPlayer = state->currentPlayer;
-            tempState.wARookHasMoved = state->wARookHasMoved;
-            tempState.wHRookHasMoved = state->wHRookHasMoved;
-            tempState.wKingHasMoved = state->wKingHasMoved;
-            tempState.bARookHasMoved = state->bARookHasMoved;
-            tempState.bHRookHasMoved = state->bHRookHasMoved;
-            tempState.bKingHasMoved = state->bKingHasMoved;
-            tempState.endReason = state->endReason;
             tempState.previousMove = state->previousMove;
             tempMove.strtPos = strtPos;
             tempMove.pieceToMove = pieceToMove;
@@ -190,7 +183,6 @@ Move getValidMove(GameState *state) {
 
             char *end_move = getPlayerInput("enter where piece goes(type 'xx' to cancel): ");
             printf("\n");
-            printf("=========================================\n");
 
             endFile = end_move[0];
             endRank = end_move[1] - '0';
