@@ -2,7 +2,7 @@
 
 char* getPromotionPieceFromPlayer() {
     static char move[6];
-    printf("1 = Queen || 2 = Rook || 3 = Bishop || 4 = Knight\n");
+    printf("1 = Queen || 2 = Knight || 3 = Rook || 4 = Bishop\n");
     printf("Enter an int for the piece you want to change to: ");
     scanf("%1s", move);
 
@@ -11,7 +11,9 @@ char* getPromotionPieceFromPlayer() {
     return move;
 }
 
-int getPawnPromotion() {
+int getPawnPromotion(GameState *state) {
+    if (state->isVirtual) { return 1; }
+
     while (true) {
         char *move = getPromotionPieceFromPlayer();
         int chosenPiece = *move - '0';
@@ -23,13 +25,12 @@ int getPawnPromotion() {
 }
 
 void executePawnMove(GameState *state, Move *move) {
+    bool isFileDifferent = (((move->strtPos) % 8) != ((move->endPos) % 8));
     if (state->currentPlayer == WHITE) {
-        if (whitePawnIsOnOriginalRank(move->strtPos)) {
+        if ((move->strtPos) >= 8 && (move->strtPos) < 16 && (move->endPos) >= 24 && (move->endPos) < 32) {
             state->previousMove = move->endPos;
             return;
         }
-        state->previousMove = -1;
-        bool isFileDifferent = move->startFile != move->endFile;
         bool isEndPosEmpty = positionIsEmpty(state->board, move->endPos);
 
         if (isFileDifferent && isEndPosEmpty) {
@@ -37,12 +38,10 @@ void executePawnMove(GameState *state, Move *move) {
         }
 
     } else {
-        if (blackPawnIsOnOriginalRank(move->strtPos)) {
+        if ((move->strtPos) >= 48 && (move->strtPos) < 56 && (move->endPos) >= 32 && (move->endPos) < 40) {
             state->previousMove = move->endPos;
             return;
         }
-        state->previousMove = -1;
-        bool isFileDifferent = move->startFile != move->endFile;
         bool isEndPosEmpty = positionIsEmpty(state->board, move->endPos);
 
         if (isFileDifferent && isEndPosEmpty) {
@@ -51,22 +50,9 @@ void executePawnMove(GameState *state, Move *move) {
 
     }
 
-    if (pawnIsOnFinalRank(move->endPos)) {
-        int chosenPiece = getPawnPromotion();
-        switch (chosenPiece) {
-            case 1:
-                move->pieceToMove = Q;
-                break;
-            case 2:
-                move->pieceToMove = R;
-                break;
-            case 3:
-                move->pieceToMove = B;
-                break;
-            case 4:
-                move->pieceToMove = K;
-                break;
-        }
+    if (((move->endPos) >= 0 && (move->endPos) < 8) || ((move->endPos) >= 56 && (move->endPos) < 64)) {
+        int chosenPiece = getPawnPromotion(state);
+        move->pieceToMove += chosenPiece;
         if (state->currentPlayer == BLACK) {
             move->pieceToMove += 8;
         }

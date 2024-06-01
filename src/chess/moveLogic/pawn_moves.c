@@ -2,81 +2,65 @@
 #include <stdbool.h>
 #include "move_validation.h"
 
-bool whitePawnIsOnOriginalRank(int pos) {
-    return pos >= 8 && pos < 16;
-}
+void addPossibleEnPassant(int pos, int prev, FixedArray *possibleMoves, piece_t piece){
+    if (piece&0b1000) {
+        int possibleEPs[] = {pos - 7, pos - 9};
 
-bool pawnIsOnFinalRank(int pos) {
-    return (pos >= 0 && pos < 8) || (pos >= 56 && pos < 64);
-}
+        for (int i = 0; i < 2; i++) {
+            if (possibleEPs[i] >= 16 && possibleEPs[i] < 24 && possibleEPs[i] + 8 == prev) {
+                addElement(possibleMoves, possibleEPs[i]);
+            }
+        }
+    } else {
+        int possibleEPs[] = {pos + 7, pos + 9};
 
-bool blackPawnIsOnOriginalRank(int pos) {
-    return (pos >= 48 && pos < 56);
-}
-
-void addPossibleWhiteEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo) {
-    int possibleCaptures[] = {pos + 7, pos + 9};
-
-    for (int i = 0; i < 2; i++) {
-        if (whiteCanEnPassant(possibleCaptures[i], prev)) {
-            addElement(arrayToAddTo, possibleCaptures[i]);
+        for (int i = 0; i < 2; i++) {
+            if (possibleEPs[i] >= 40 && possibleEPs[i] < 48 && possibleEPs[i] - 8 == prev) {
+                addElement(possibleMoves, possibleEPs[i]);
+            }
         }
     }
 }
 
-void addPossibleBlackEnPassantToArray(int pos, int prev, FixedArray *arrayToAddTo) {
-    int possibleCaptures[] = {pos - 7, pos - 9};
-
-    for (int i = 0; i < 2; i++) {
-        if (blackCanEnPassant(possibleCaptures[i], prev)) {
-            addElement(arrayToAddTo, possibleCaptures[i]);
-        }
-    }
-}
-
-FixedArray allPossibleWhitePawnMoves(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
+FixedArray allPossiblePawnMoves(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
     FixedArray validMoves;
     initFixedArray(&validMoves);
 
     FixedArray possiblePushes;
     initFixedArray(&possiblePushes);
-    addElement(&possiblePushes, pos+8);
 
-    int possibleCaptures[] = {pos+7, pos+9};
-    bool pawnHasNotBeenMoved = pos >= 8 && pos < 16;
-    if (pawnHasNotBeenMoved) {
-        addElement(&possiblePushes, pos+16);
-    }
-    bool isBlocked = false;
-    int squareAheadOfPawn = 0;
-    while (squareAheadOfPawn < possiblePushes.size && !isBlocked){
-        if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
-            addElement(&validMoves, possiblePushes.array[squareAheadOfPawn]);
-            squareAheadOfPawn++;
-        } else {
-            isBlocked = true;
+    FixedArray possibleCaptures;
+    initFixedArray(&possibleCaptures);
+    if (board[pos]&0b1000) { //Checks if the pawn is black
+        addElement(&possiblePushes, pos - 8);
+        switch (pos % 8){
+            case 0: addElement(&possibleCaptures,pos-7); break;
+            case 7: addElement(&possibleCaptures,pos-9); break;
+            default: addElement(&possibleCaptures,pos-7); addElement(&possibleCaptures,pos-9);
         }
-    }
-    for (int i = 0; i < 2; i++){
-        if(pawnCanCapture(board, 0, possibleCaptures[i])) {
-            addElement(&validMoves, possibleCaptures[i]);
+        if (pos >= 48 && pos < 56) { //Checks if the pawn has been moved out of the seventh rank
+            addElement(&possiblePushes, pos - 16);
         }
-    }
-    addPossibleWhiteEnPassantToArray(pos, prev, &validMoves);
-    return validMoves;
-}
-
-FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
-    FixedArray validMoves;
-    initFixedArray(&validMoves);
-
-    FixedArray possiblePushes;
-    initFixedArray(&possiblePushes);
-    addElement(&possiblePushes, pos-8);
-    int possibleCaptures[] = {pos-7, pos-9};
-    int pawnHasNotBeenMoved = pos >= 48 && pos < 56;
-    if (pawnHasNotBeenMoved){
-        addElement(&possiblePushes,pos-16);
+        for (int i = 0; i < possibleCaptures.size; i++){
+            if(pawnCanCapture(board, 8, possibleCaptures.array[i])) {
+                addElement(&validMoves, possibleCaptures.array[i]);
+            }
+        }
+    } else {
+        addElement(&possiblePushes, pos + 8);
+        switch (pos % 8){
+            case 0: addElement(&possibleCaptures,pos+9); break;
+            case 7: addElement(&possibleCaptures,pos+7); break;
+            default: addElement(&possibleCaptures,pos+7); addElement(&possibleCaptures,pos+9);
+        }
+        if (pos >= 8 && pos < 16) { //Checks if the pawn has been moved out of the second rank
+            addElement(&possiblePushes, pos + 16);
+        }
+        for (int i = 0; i < possibleCaptures.size; i++){
+            if(pawnCanCapture(board, 0, possibleCaptures.array[i])) {
+                addElement(&validMoves, possibleCaptures.array[i]);
+            }
+        }
     }
 
     bool isBlocked = false;
@@ -90,11 +74,6 @@ FixedArray allPossibleBlackPawnMoves(const piece_t *board, int pos, int prev) { 
         }
     }
 
-    for (int i = 0; i < 2; i++){
-        if(pawnCanCapture(board, 8, possibleCaptures[i])) {
-            addElement(&validMoves, possibleCaptures[i]);
-        }
-    }
-    addPossibleBlackEnPassantToArray(pos, prev, &validMoves);
+    addPossibleEnPassant(pos,prev,&validMoves,board[pos]);
     return validMoves;
 }
