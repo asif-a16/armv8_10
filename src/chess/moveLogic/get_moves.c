@@ -91,7 +91,8 @@ void printCurrentPlayer(GameState *state) {
 }
 
 Move getValidMove(GameState *state) {
-    Move moveResult, tempMove;
+    Move moveResult;
+//    Move tempMove;
     int pieceToMove;
     char startFile, endFile;
     char startRank, endRank;
@@ -100,8 +101,8 @@ Move getValidMove(GameState *state) {
     while (true) {
 
         printf("=========================================\n\n");
-        printGameState(state);
 
+        printGameState(state);
         printCurrentPlayer(state);
 
         char stateString[96];
@@ -156,7 +157,14 @@ Move getValidMove(GameState *state) {
                 break;
         }
 
-        GameState tempState;
+        // executes all possible moves on virtual board and makes sure they don't leave king in check
+        for (int i = 0; i < possibleMoves.size; i++) {
+            if (simulateAndValidateMove(state, strtPos, possibleMoves)) {
+                addElement(&validmoves,possibleMoves.array[i]);
+            }
+        }
+
+        /*GameState tempState;
         piece_t tempBoard[64];
         for (int i = 0; i < possibleMoves.size; i++){
             tempState = *state;
@@ -171,7 +179,7 @@ Move getValidMove(GameState *state) {
             if (!isInCheck(tempState)) {
                 addElement(&validmoves,possibleMoves.array[i]);
             }
-        }
+        }*/
 
         //------------------------------------------------------
         do {

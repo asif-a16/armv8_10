@@ -4,7 +4,6 @@
 
 bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer);
 void addKingCastlingMoves(GameState state, FixedArray *moves, piece_t piece);
-bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, FixedArray possibleMoves);
 
 bool isInCheck(GameState state) {
     int currentPlayer = state.currentPlayer;
@@ -35,7 +34,7 @@ bool hasLegalMoves(GameState state) {
         if (!isPieceColorMatchingCurrentPlayer(currentPiece, currentPlayer)) continue;
         FixedArray currentPiecePossibleMoves = getPossibleMoves(state.board, currentPiece, i, state.previousMove);
         addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
-        if (simulateAndValidateMove(state, board, i, currentPiecePossibleMoves)) { return true; }
+        if (simulateAndValidateMove(&state, i, currentPiecePossibleMoves)) { return true; }
     }
     return false;
 }
@@ -62,18 +61,19 @@ void addKingCastlingMoves(GameState state, FixedArray *moves, piece_t piece) {
     }
 }
 
-bool simulateAndValidateMove(GameState state, piece_t *board, int startPos, FixedArray possibleMoves) {
+bool simulateAndValidateMove(GameState *state, int startPos, FixedArray possibleMoves) {
     GameState tempState;
     piece_t tempBoard[64];
     Move tempMove;
 
     for (int j = 0; j < possibleMoves.size; j++) {
-        tempState = state;
-        copyBoard(tempBoard, state.board);
+        tempState = *state;
+        copyBoard(tempBoard, state->board);
         tempState.board = tempBoard;
+        tempState.isVirtual = true;
 
         tempMove.strtPos = startPos;
-        tempMove.pieceToMove = board[startPos];
+        tempMove.pieceToMove = state->board[startPos];
         tempMove.endPos = possibleMoves.array[j];
 
         executeMove(&tempState, tempMove);

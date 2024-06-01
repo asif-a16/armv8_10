@@ -11,7 +11,9 @@ char* getPromotionPieceFromPlayer() {
     return move;
 }
 
-int getPawnPromotion() {
+int getPawnPromotion(GameState *state) {
+    if (state->isVirtual) { return 1; }
+
     while (true) {
         char *move = getPromotionPieceFromPlayer();
         int chosenPiece = *move - '0';
@@ -49,7 +51,7 @@ void executePawnMove(GameState *state, Move *move) {
     }
 
     if (((move->endPos) >= 0 && (move->endPos) < 8) || ((move->endPos) >= 56 && (move->endPos) < 64)) {
-        int chosenPiece = getPawnPromotion();
+        int chosenPiece = getPawnPromotion(state);
         move->pieceToMove += chosenPiece;
         if (state->currentPlayer == BLACK) {
             move->pieceToMove += 8;

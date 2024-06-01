@@ -30,6 +30,7 @@ typedef struct {
     bool wWBishopCaptured, wBBishopCaptured, bWBishopCaptured, bBBishopCaptured;
     PieceCounts pieces;
     int counter;
+    bool isVirtual;
     GameEnd endReason;
 } GameState;
 

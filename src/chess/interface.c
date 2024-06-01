@@ -1,7 +1,7 @@
 #include "interface.h"
 
 GameState initializeGameState();
-//This comment is to test if I can work from my laptop and push accordingly.
+
 int main(void) {
     GameState state = initializeGameState();
     while (!hasGameEnded(&state)) {
@@ -33,5 +33,6 @@ GameState initializeGameState() {
     state.pieces = pieces;
     state.counter = 0;
     state.endReason = None;
+    state.isVirtual = false;
     return state;
 }
