@@ -93,6 +93,14 @@ void mergeArraysMassive(FixedArrayMassive *fa1, FixedArray *fa2) {
     }
 }
 
+void unionArrays(FixedArrayLarge *fa1, FixedArray *fa2){
+    for (int i = 0; i < fa2->size; i++){
+        if(!isInLargeArray(fa1,fa2->array[i])) {
+            addElementLarge(fa1,fa2->array[i]);
+        }
+    }
+}
+
 /*int compare(const void *a, const void *b) {
     return (*(int*)a - *(int*)b);
 }
