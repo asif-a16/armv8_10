@@ -13,9 +13,7 @@ FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove
 
     switch (piece) {
         case P:
-//            return allPossibleWhitePawnMoves(board, pos, prevMove);
         case p:
-//            return allPossibleBlackPawnMoves(board, pos, prevMove);
             return allPossiblePawnMoves(board,pos,prevMove);
 
         case Q:

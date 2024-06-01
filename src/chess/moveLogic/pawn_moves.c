@@ -26,20 +26,20 @@ FixedArray allPossiblePawnMoves(const piece_t *board, int pos, int prev) { //Ret
     FixedArray validMoves;
     initFixedArray(&validMoves);
 
-    FixedArray possiblePushes;
-    initFixedArray(&possiblePushes);
+    FixedArrayTiny possiblePushes;
+    initFixedArrayTiny(&possiblePushes);
 
-    FixedArray possibleCaptures;
-    initFixedArray(&possibleCaptures);
+    FixedArrayTiny possibleCaptures;
+    initFixedArrayTiny(&possibleCaptures);
     if (board[pos]&0b1000) { //Checks if the pawn is black
-        addElement(&possiblePushes, pos - 8);
+        addElementT(&possiblePushes, pos - 8);
         switch (pos % 8){
-            case 0: addElement(&possibleCaptures,pos-7); break;
-            case 7: addElement(&possibleCaptures,pos-9); break;
-            default: addElement(&possibleCaptures,pos-7); addElement(&possibleCaptures,pos-9);
+            case 0: addElementT(&possibleCaptures,pos-7); break;
+            case 7: addElementT(&possibleCaptures,pos-9); break;
+            default: addElementT(&possibleCaptures,pos-7); addElementT(&possibleCaptures,pos-9);
         }
         if (pos >= 48 && pos < 56) { //Checks if the pawn has been moved out of the seventh rank
-            addElement(&possiblePushes, pos - 16);
+            addElementT(&possiblePushes, pos - 16);
         }
         for (int i = 0; i < possibleCaptures.size; i++){
             if(pawnCanCapture(board, 8, possibleCaptures.array[i])) {
@@ -47,14 +47,14 @@ FixedArray allPossiblePawnMoves(const piece_t *board, int pos, int prev) { //Ret
             }
         }
     } else {
-        addElement(&possiblePushes, pos + 8);
+        addElementT(&possiblePushes, pos + 8);
         switch (pos % 8){
-            case 0: addElement(&possibleCaptures,pos+9); break;
-            case 7: addElement(&possibleCaptures,pos+7); break;
-            default: addElement(&possibleCaptures,pos+7); addElement(&possibleCaptures,pos+9);
+            case 0: addElementT(&possibleCaptures,pos+9); break;
+            case 7: addElementT(&possibleCaptures,pos+7); break;
+            default: addElementT(&possibleCaptures,pos+7); addElementT(&possibleCaptures,pos+9);
         }
         if (pos >= 8 && pos < 16) { //Checks if the pawn has been moved out of the second rank
-            addElement(&possiblePushes, pos + 16);
+            addElementT(&possiblePushes, pos + 16);
         }
         for (int i = 0; i < possibleCaptures.size; i++){
             if(pawnCanCapture(board, 0, possibleCaptures.array[i])) {

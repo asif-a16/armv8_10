@@ -29,19 +29,27 @@ void initFixedArrayLarge(FixedArrayLarge *fa) {
     fa->size = 0;
 }
 
+void initFixedArrayTiny(FixedArrayTiny *fa){
+    fa->size = 0;
+}
+
+void initFixedArrayMedium(FixedArrayMedium *fa){
+    fa->size = 0;
+}
+
+void addElementT(FixedArrayTiny *fa, int element){
+    fa->array[fa->size] = element;
+    fa->size++;
+}
 
 void addElement(FixedArray *fa, int element) {
-    if (fa->size < MAX_SIZE) {
-        fa->array[fa->size] = element;
-        fa->size++;
-    }
+    fa->array[fa->size] = element;
+    fa->size++;
 }
 
 void addElementLarge(FixedArrayLarge *fa, int element) {
-    if (fa->size < FULL_BOARD_SIZE) {
-        fa->array[fa->size] = element;
-        fa->size++;
-    }
+    fa->array[fa->size] = element;
+    fa->size++;
 }
 
 void printValidMoves(FixedArray fa) {

@@ -1,13 +1,25 @@
 #ifndef ARRAYS_H
 #define ARRAYS_H
 
-#define MAX_SIZE 28
+#define MAX_MOVES_PAWN 4
+#define MAX_MOVES_BNRK 14
+#define MAX_MOVES 28
 #define FULL_BOARD_SIZE 64
-#define MAX_MOVES 448
 #include <stdbool.h>
 
+
 typedef struct {
-    int array[MAX_SIZE];
+    int array[MAX_MOVES_PAWN];
+    int size;
+} FixedArrayTiny;
+
+typedef struct {
+    int array[MAX_MOVES_BNRK];
+    int size;
+} FixedArrayMedium;
+
+typedef struct {
+    int array[MAX_MOVES];
     int size;
 } FixedArray;
 
@@ -18,7 +30,10 @@ typedef struct {
 
 void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
+void initFixedArrayMedium(FixedArrayMedium *fa);
+void initFixedArrayTiny(FixedArrayTiny *fa);
 void addElement(FixedArray *fa, int element);
+void addElementT(FixedArrayTiny *fa, int element);
 void mergeArrays(FixedArray *fa1, FixedArray *fa2);
 void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2);
 void printValidMoves(FixedArray fa);
