@@ -15,6 +15,9 @@ bool hasGameEnded(GameState *state) {
 }
 
 void evaluateGameTermination(GameState *state) {
+    printBoard(state->board);
+    printf("\n");
+
     switch (state->endReason) {
         case Checkmate:
             printf("Game ended by checkmate\n");
@@ -34,6 +37,7 @@ void evaluateGameTermination(GameState *state) {
         default:
             break;
     }
+    printf("\n");
 }
 
 bool checkIfInsufficientMaterial(GameState *state) {
