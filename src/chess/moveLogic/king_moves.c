@@ -13,7 +13,7 @@ bool whiteCanCastleShort(GameState state) {
 bool whiteCanCastleLong(GameState state) {
     piece_t * board = state.board;
     FixedArrayLarge enemyMoves = allPossibleMoves(board, BLACK, state.previousMove);
-    if (!isInLargeArray(&enemyMoves,4) && !isInLargeArray(&enemyMoves,5) && !isInLargeArray(&enemyMoves,6) && !state.wKingHasMoved && !state.wARookHasMoved && board[0] == R) {
+    if (!isInLargeArray(&enemyMoves,2) && !isInLargeArray(&enemyMoves,3) && !isInLargeArray(&enemyMoves,4) && !state.wKingHasMoved && !state.wARookHasMoved && board[0] == R) {
         return (board[1] == x && board[2] == x && board[3] == x);
     } else return false;
 }
