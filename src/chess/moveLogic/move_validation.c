@@ -205,19 +205,22 @@ void directionalEndpoint(const piece_t *board, int pos, dir_t dir, FixedArraySma
             } break;
         default: break;
     }
+    int endpoint = -1;
     for (int i = 0; i < 7; i++) {
         if (directionPositions[i] == -1) {
-            addElementSmall(endpoints,directionPositions[i-1]);
-            return;
+            break;
         }
-        if (!(board[directionPositions[i]]&0b10000)) {
+        if (board[directionPositions[i]]&0b10000) {
+            endpoint = directionPositions[i];
+        } else {
             if ((board[pos]&0b1000 && !(board[directionPositions[i]]&0b1000)) ||
                 (!(board[pos]&0b1000) && board[directionPositions[i]]&0b1000)) {
-                addElementSmall(endpoints,directionPositions[i]);
-                return;
+                endpoint = directionPositions[i];
+                break;
+            } else {
+                break;
             }
-        } else {
-            continue;
         }
     }
+    addElementSmall(endpoints,endpoint);
 }
