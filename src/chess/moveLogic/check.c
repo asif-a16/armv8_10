@@ -5,11 +5,11 @@
 bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer);
 void addKingCastlingMoves(GameState state, FixedArray *moves, piece_t piece);
 
-bool isInCheck(GameState state) {
-    int currentPlayer = state.currentPlayer;
-    int enemyPlayer = !(state.currentPlayer);
-    piece_t * board = state.board;
-    FixedArrayLarge enemyMoves = allEndpoints(board, enemyPlayer, state.previousMove);
+bool isInCheck(GameState *state) {
+    int currentPlayer = state->currentPlayer;
+    int enemyPlayer = !(state->currentPlayer);
+    piece_t * board = state->board;
+    FixedArrayLarge enemyMoves = allEndpoints(board, enemyPlayer, state->previousMove);
     int kingPos = -1;
     for (int i = 0; i < 64; i++){
         if((!currentPlayer) && board[i] == K) {
@@ -19,7 +19,6 @@ bool isInCheck(GameState state) {
             kingPos = i;
         }
     }
-    printArrayLarge(&enemyMoves);
     return isInLargeArray(&enemyMoves, kingPos);
 }
 
@@ -80,7 +79,7 @@ bool simulateAndValidateMove(GameState *state, int startPos, FixedArray possible
         executeMove(&tempState, tempMove);
         switchPlayer(&tempState.currentPlayer);
 
-        if (!isInCheck(tempState)) {
+        if (!isInCheck(&tempState)) {
             return true;
         }
 
@@ -90,6 +89,6 @@ bool simulateAndValidateMove(GameState *state, int startPos, FixedArray possible
 
 void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state) {
     if(hasLegalMoves(*state)) return;
-    if (isInCheck(*state)) { state->endReason++; }
+    if (isInCheck(state)) { state->endReason++; }
     state->endReason++;
 }

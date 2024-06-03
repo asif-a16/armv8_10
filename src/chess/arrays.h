@@ -37,6 +37,7 @@ void addElement(FixedArray *fa, int element);
 void addElementSmall(FixedArraySmall *fa, int element);
 void mergeArrays(FixedArray *fa1, FixedArray *fa2);
 void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2);
+void printArraySmall(FixedArraySmall *fa);
 void printArray(FixedArray *fa);
 void printArrayLarge(FixedArrayLarge *fa);
 void printValidMoves(FixedArray fa);
@@ -44,7 +45,7 @@ bool isInArray(FixedArray *fa, int value);
 bool isInLargeArray(FixedArrayLarge *fa, int value);
 void cast(FixedArray *fa1, FixedArraySmall *fa2);
 void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2);
-FixedArray mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2);
+void mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2);
 FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2);
 
 #endif

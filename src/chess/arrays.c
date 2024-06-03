@@ -61,6 +61,14 @@ void printValidMoves(FixedArray fa) {
     printf("\n");
 }
 
+void printArraySmall(FixedArraySmall *fa){
+    printf("Array: ");
+    for (int i = 0; i < fa->size; i++){
+        printf("%d ",fa->array[i]);
+    }
+    printf("\n");
+}
+
 void printArray(FixedArray *fa){
     printf("Array: ");
     for (int i = 0; i < fa->size; i++){
@@ -99,14 +107,10 @@ void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2){
     }
 }
 
-FixedArray mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2) {
-    FixedArray result;
-    initFixedArray(&result);
-    cast(&result,fa1);
+void mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2) {
     for (int i = 0; i < fa2->size; i++){
-        addElement(&result,fa2->array[i]);
+        addElementSmall(fa1,fa2->array[i]);
     }
-    return result;
 }
 
 void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2){
