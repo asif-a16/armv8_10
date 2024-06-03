@@ -29,7 +29,7 @@ void initFixedArrayLarge(FixedArrayLarge *fa) {
     fa->size = 0;
 }
 
-void initFixedArrayTiny(FixedArrayTiny *fa){
+void initFixedArraySmall(FixedArraySmall *fa){
     fa->size = 0;
 }
 
@@ -37,7 +37,7 @@ void initFixedArrayMedium(FixedArrayMedium *fa){
     fa->size = 0;
 }
 
-void addElementT(FixedArrayTiny *fa, int element){
+void addElementSmall(FixedArraySmall *fa, int element){
     fa->array[fa->size] = element;
     fa->size++;
 }
@@ -61,11 +61,32 @@ void printValidMoves(FixedArray fa) {
     printf("\n");
 }
 
+void printArray(FixedArray *fa){
+    printf("Array: ");
+    for (int i = 0; i < fa->size; i++){
+        printf("%d ",fa->array[i]);
+    }
+    printf("\n");
+}
+
+void printArrayLarge(FixedArrayLarge *fa){
+    printf("Array: ");
+    for (int i = 0; i < fa->size; i++){
+        printf("%d ",fa->array[i]);
+    }
+    printf("\n");
+}
 
 
 void mergeArrays(FixedArray *fa1, FixedArray *fa2) {
     for (int i = 0; i < fa2->size; i++) {
         addElement(fa1, fa2->array[i]);
+    }
+}
+
+void cast(FixedArray *fa1, FixedArraySmall *fa2){
+    for (int i = 0; i < fa2->size; i++){
+        addElement(fa1,fa2->array[i]);
     }
 }
 
@@ -75,6 +96,22 @@ void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2){
         if(!isInLargeArray(fa1,fa2->array[i])) {
             addElementLarge(fa1,fa2->array[i]);
         }
+    }
+}
+
+FixedArray mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2) {
+    FixedArray result;
+    initFixedArray(&result);
+    cast(&result,fa1);
+    for (int i = 0; i < fa2->size; i++){
+        addElement(&result,fa2->array[i]);
+    }
+    return result;
+}
+
+void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2){
+    for(int i = 0; i < fa2->size; i++){
+        addElementLarge(fa1,fa2->array[i]);
     }
 }
 

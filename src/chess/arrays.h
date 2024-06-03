@@ -1,17 +1,18 @@
 #ifndef ARRAYS_H
 #define ARRAYS_H
 
-#define MAX_MOVES_PAWN 4
+#define MAX_ENDPOINTS 8
 #define MAX_MOVES_BNRK 14
 #define MAX_MOVES 28
 #define FULL_BOARD_SIZE 64
+#define MAX 112
 #include <stdbool.h>
 
 
 typedef struct {
-    int array[MAX_MOVES_PAWN];
+    int array[MAX_ENDPOINTS];
     int size;
-} FixedArrayTiny;
+} FixedArraySmall;
 
 typedef struct {
     int array[MAX_MOVES_BNRK];
@@ -24,21 +25,26 @@ typedef struct {
 } FixedArray;
 
 typedef struct {
-    int array[FULL_BOARD_SIZE];
+    int array[MAX];
     int size;
 } FixedArrayLarge;
 
 void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
 void initFixedArrayMedium(FixedArrayMedium *fa);
-void initFixedArrayTiny(FixedArrayTiny *fa);
+void initFixedArraySmall(FixedArraySmall *fa);
 void addElement(FixedArray *fa, int element);
-void addElementT(FixedArrayTiny *fa, int element);
+void addElementSmall(FixedArraySmall *fa, int element);
 void mergeArrays(FixedArray *fa1, FixedArray *fa2);
 void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2);
+void printArray(FixedArray *fa);
+void printArrayLarge(FixedArrayLarge *fa);
 void printValidMoves(FixedArray fa);
 bool isInArray(FixedArray *fa, int value);
 bool isInLargeArray(FixedArrayLarge *fa, int value);
+void cast(FixedArray *fa1, FixedArraySmall *fa2);
+void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2);
+FixedArray mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2);
 FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2);
 
 #endif

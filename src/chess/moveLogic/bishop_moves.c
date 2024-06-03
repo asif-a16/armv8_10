@@ -2,21 +2,22 @@
 #include "move_validation.h"
 #include <stdlib.h>
 
-FixedArray allPossibleBishopMoves(const piece_t *board, int startpos, int turn) {
+FixedArray bMoves(const piece_t *board, int pos) {
     FixedArray validMoves;
     initFixedArray(&validMoves);
-    dir_t dir = 1;
-    for (int i = 0; i < 64; i ++){
-        if ((i % 8 == startpos % 8) && (i / 8 == startpos / 8)) {
-            continue;
-        } else {
-            if (i % 8 < startpos % 8)  {
-                if (i > startpos) {dir = NorthWest;} else {dir = SouthWest;}
-            } else {
-                if (i > startpos) {dir = NorthEast;} else {dir = SouthEast;}
-            }
-        }
-        if(directionalValidation(board,startpos,i,dir,turn)) { addElement(&validMoves, i); }
-    }
+    directionalValidation(board, pos, NorthEast, &validMoves);
+    directionalValidation(board, pos, SouthEast, &validMoves);
+    directionalValidation(board, pos, SouthWest, &validMoves);
+    directionalValidation(board, pos, NorthWest, &validMoves);
     return validMoves;
+}
+
+FixedArraySmall bEndpoints(const piece_t *board, int pos) {
+    FixedArraySmall endpoints;
+    initFixedArraySmall(&endpoints);
+    directionalEndpoint(board,pos,NorthEast,&endpoints);
+    directionalEndpoint(board,pos,SouthEast,&endpoints);
+    directionalEndpoint(board,pos,SouthWest,&endpoints);
+    directionalEndpoint(board,pos,NorthWest,&endpoints);
+    return endpoints;
 }

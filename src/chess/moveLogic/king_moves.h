@@ -5,7 +5,8 @@
 #include "../board.h"
 #include "get_moves.h"
 
-FixedArray allPossibleKingMoves(piece_t *board, piece_t king, int pos);
+FixedArray kMoves(piece_t *board, int pos);
+FixedArraySmall kEndpoints(piece_t *board, int pos);
 bool whiteCanCastleShort(GameState state);
 bool whiteCanCastleLong(GameState state);
 bool blackCanCastleShort(GameState state);
