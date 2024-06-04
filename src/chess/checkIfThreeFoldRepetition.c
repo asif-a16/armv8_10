@@ -158,16 +158,13 @@ void addEnPassantFEN(char *str, GameState *state) {
 
     if (state->currentPlayer == WHITE) {
         bool whitePawnSurround = state->board[prev - 1] == P || state->board[prev + 1] == P;
-        if (whitePawnSurround && state->board[prev + 8] == x) {
+        if (whitePawnSurround && state->board[prev + 8] == x && state->board[prev + 16] == x) {
             rankOffset = 2;
             canEnPassant = true;
         }
     }
-    else if (blackPawnSurround && state->board[prev - 8] == x) {
+    else if (blackPawnSurround && state->board[prev - 8] == x && state->board[prev - 16] == x) {
         canEnPassant = true;
-    } else {
-        strcat(str, "-");
-        return;
     }
 
     if (canEnPassant) {
@@ -176,5 +173,7 @@ void addEnPassantFEN(char *str, GameState *state) {
         char rankChar = '0' + rank;
         char appendSquare[3] = {file, rankChar , '\0'};
         strcat(str, appendSquare);
+    } else {
+        strcat(str, "-");
     }
 }
