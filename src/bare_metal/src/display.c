@@ -2,101 +2,18 @@
 #include <stdint.h>
 
 #include "delays.h"
-#include "uart.h"
+#include "spi.h"
+#include "gpio.h"
 
-// Define memory-mapped registers
-#define BCM2837_PERI_BASE 0x3F000000
-#define GPIO_BASE (BCM2837_PERI_BASE + 0x200000)
-#define SPI0_BASE (BCM2837_PERI_BASE + 0x204000)
 
-// GPIO registers
-#define GPFSEL0 ((volatile uint32_t *)(GPIO_BASE + 0x00))
-#define GPFSEL1 ((volatile uint32_t *)(GPIO_BASE + 0x04))
-#define GPFSEL2 ((volatile uint32_t *)(GPIO_BASE + 0x08))
-#define GPSET0 ((volatile uint32_t *)(GPIO_BASE + 0x1C))
-#define GPCLR0 ((volatile uint32_t *)(GPIO_BASE + 0x28))
-
-// SPI registers
-#define SPI0_CS ((volatile uint32_t *)(SPI0_BASE + 0x00))
-#define SPI0_FIFO ((volatile uint32_t *)(SPI0_BASE + 0x04))
-#define SPI0_CLK ((volatile uint32_t *)(SPI0_BASE + 0x08))
-#define SPI0_DLEN ((volatile uint32_t *)(SPI0_BASE + 0x0C))
-#define SPI0_LTOH ((volatile uint32_t *)(SPI0_BASE + 0x10))
-#define SPI0_DC ((volatile uint32_t *)(SPI0_BASE + 0x14))
-
-// GPIO pins
-#define DC_PIN 24
-#define RESET_PIN 25
-#define CS_PIN 8
-
-// SPI constants
-#define SPI_CS_CLEAR_RX 0x00000020
-#define SPI_CS_CLEAR_TX 0x00000010
-#define SPI_CS_TA 0x00000080
-#define SPI_CS_DONE 0x00010000
-#define SPI_CS_CS0 0x00000000
-#define SPI_CS_CS1 0x00000001
-
-#define DELAY 300
-
-void gpio_set_function(int pin, int function) {
-  int reg = pin / 10;
-  int shift = (pin % 10) * 3;
-  volatile uint32_t *fsel = (reg == 0) ? GPFSEL0 : (reg == 1) ? GPFSEL1
-                                                              : GPFSEL2;
-  *fsel = (*fsel & ~(0b111 << shift)) | (function << shift);
-}
-
-void gpio_write(int pin, bool value) {
-  if (value) {
-    *GPSET0 = (1 << pin);
-  } else {
-    *GPCLR0 = (1 << pin);
-  }
-}
-
-void spi_init() {
-  // Clear FIFOs and set clock
-  *SPI0_CS = SPI_CS_CLEAR_RX | SPI_CS_CLEAR_TX;
-  *SPI0_CLK = 32;  // Set SPI clock (adjust as needed)
-}
-
-void spi_transfer(uint8_t data) {
-  *SPI0_FIFO = data;
-  while (!(*SPI0_CS & SPI_CS_DONE)) {
-    // Wait for the transfer to complete
-  }
-}
-
-void send_command(uint8_t cmd) {
-  gpio_write(CS_PIN, 0);  // Select the SPI device
-  gpio_write(DC_PIN, 0);  // Command mode
-  *SPI0_CS |= SPI_CS_TA;
-  spi_transfer(cmd);
-  *SPI0_CS &= ~SPI_CS_TA;
-  gpio_write(CS_PIN, 1);  // Deselect the SPI device
-}
-
-void send_data(uint8_t data) {
-  gpio_write(CS_PIN, 0);  // Select the SPI device
-  gpio_write(DC_PIN, 1);  // Data mode
-  *SPI0_CS |= SPI_CS_TA;
-  spi_transfer(data);
-  *SPI0_CS &= ~SPI_CS_TA;
-  gpio_write(CS_PIN, 1);  // Deselect the SPI device
-}
 void init_display() {
-  gpio_set_function(RESET_PIN, 1);  // Set RESET_PIN as output
-  gpio_set_function(DC_PIN, 1);     // Set DC_PIN as output
-  gpio_set_function(CS_PIN, 1);
+  gpio_set_function(25, 1);
 
   // Reset the display
-  gpio_write(RESET_PIN, 0);
+  gpio_write(25, 0);
   wait_cycles(100000);
-  gpio_write(RESET_PIN, 1);
+  gpio_write(25, 1);
   wait_cycles(100000);
-
-  uart_puts("Display initialized\n");
 
   // Start initialization sequence
 
