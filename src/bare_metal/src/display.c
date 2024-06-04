@@ -5,14 +5,32 @@
 #include "spi.h"
 #include "gpio.h"
 
+void send_command(uint16_t command) {
+  set_gpio(24, 0);
+  wait_msec(100);
+  uint8_t cmd[2];
+  cmd[0] = command >> 8;
+  cmd[1] = command & 0xFF;
+  spi_send(0, cmd, 2);
+}
 
-void init_display() {
-  gpio_set_function(25, 1);
+void send_data(uint16_t data) {
+  set_gpio(24, 1);
+  wait_msec(100);
+  uint8_t dat[2];
+  dat[0] = data >> 8;
+  dat[1] = data & 0xFF;
+  spi_send(0, dat, 2);
+}
+
+void disp_init() {
+  set_pin_function(25, 1);
+  set_pin_function(24, 1);
 
   // Reset the display
-  gpio_write(25, 0);
+  set_gpio(25, 0);
   wait_cycles(100000);
-  gpio_write(25, 1);
+  set_gpio(25, 1);
   wait_cycles(100000);
 
   // Start initialization sequence
@@ -195,13 +213,13 @@ void init_display() {
   send_command(0x29);  // Display ON
   wait_msec(10000);
 
-  send_command(0x2A);  // Column Address Set
+  send_command(0x2B);  // Column Address Set
   send_data(0x00);
   send_data(0x00);
   send_data(0x01);
   send_data(0x3F);
 
-  send_command(0x2B);  // Page Address Set
+  send_command(0x2A);  // Page Address Set
   send_data(0x00);
   send_data(0x00);
   send_data(0x01);

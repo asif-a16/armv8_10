@@ -18,7 +18,7 @@ void spi_init(void) {
 
   // Reset the SPI0 registers
   *SPI0_CS = SPI0_CS_CLEAR_RX | SPI0_CS_CLEAR_TX;
-  *SPI0_CLK = 240;  // Set clock divider
+  *SPI0_CLK = 8;  // Set clock divider
 
   // Set SPI0_CS register: Chip Select 0, Chip Select Polarity low
   *SPI0_CS = SPI0_CS_CS_01;
