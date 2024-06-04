@@ -4,6 +4,7 @@
 #include "../arrays.h"
 #include "../board.h"
 
-FixedArray allPossibleKnightMoves(const piece_t *board, piece_t knight, int pos);
+FixedArray nMoves(const piece_t *board, int pos);
+FixedArraySmall nEndpoints(const piece_t *board, int pos);
 
 #endif //ARMV8_10_KNIGHT_MOVES_H

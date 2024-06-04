@@ -5,7 +5,7 @@
 #include "../board.h"
 #include "get_moves.h"
 
-bool isInCheck(GameState state);
+bool isInCheck(GameState *state);
 bool hasLegalMoves(GameState state);
 void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state);
 bool simulateAndValidateMove(GameState *state, int startPos, FixedArray possibleMoves);

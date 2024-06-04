@@ -13,7 +13,7 @@ int main(void) {
     return 0;
 }
 
-PieceCounts initialisePieceCounts() { // to be used for insufficient material ending
+PieceCounts initialisePieceCounts() {
     PieceCounts pieces;
     pieces.total = 32;
     pieces.knights = pieces.bishops = 4;

@@ -16,8 +16,9 @@ typedef enum {
     NorthWest = 7
 } dir_t;
 
-int validateMove(const piece_t *board, piece_t piece, int endPos);
-bool directionalValidation(const piece_t *board, int startpos, int endpos, dir_t direction, int turn);
+int validateMove(const piece_t *board, int startpos, int endpos);
+void directionalValidation(const piece_t *board, int startpos, dir_t direction, FixedArray *moves);
+void directionalEndpoint(const piece_t *board, int pos, dir_t dir, FixedArraySmall *endpoints);
 bool isPawnNotBlocked(const piece_t *board, int pos);
 int pawnCanCapture(const piece_t *board, piece_t pawn, int potentialEnemyPos);
 int whiteCanEnPassant(int posAfterEnPassanting, int prev);

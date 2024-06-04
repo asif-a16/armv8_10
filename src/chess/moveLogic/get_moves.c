@@ -7,45 +7,75 @@
 #include "king_moves.h"
 
 
-FixedArray getPossibleMoves(piece_t *board, piece_t piece, int pos, int prevMove) {
+FixedArray getPossibleMoves(piece_t *board, int pos, int prevMove) {
     FixedArray emptyArray = { .size = 0 };
-    int currentPlayer = (int) (piece & 0b1000);
 
-    switch (piece) {
+    switch (board[pos]) {
         case P:
-//            return allPossibleWhitePawnMoves(board, pos, prevMove);
         case p:
-//            return allPossibleBlackPawnMoves(board, pos, prevMove);
-            return allPossiblePawnMoves(board,pos,prevMove);
+            return pMoves(board,pos,prevMove);
 
         case Q:
         case q:
-            return allPossibleQueenMoves(board, pos, currentPlayer);
+            return qMoves(board, pos);
 
         case N:
         case n:
-            return allPossibleKnightMoves(board, piece, pos);
+            return nMoves(board, pos);
 
         case R:
         case r:
-            return allPossibleRookMoves(board, pos, currentPlayer);
+            return rMoves(board, pos);
 
         case B:
         case b:
-            return allPossibleBishopMoves(board, pos, currentPlayer);
+            return bMoves(board, pos);
 
         case K:
         case k:
-            return allPossibleKingMoves(board, piece, pos);
+            return kMoves(board, pos);
 
         default:
             return emptyArray;
     }
 }
 
-FixedArrayLarge allPossibleMoves(piece_t *board, int currentPlayer, int prev) {
-    FixedArrayLarge allMovesPossible;
-    initFixedArrayLarge(&allMovesPossible);
+FixedArraySmall getEndpoints(piece_t *board, int pos, int prevMove){
+    FixedArraySmall emptyArray = { .size = 0 };
+
+    switch (board[pos]) {
+        case P:
+        case p:
+            return pEndpoints(board,pos,prevMove);
+
+        case Q:
+        case q:
+            return qEndpoints(board, pos);
+
+        case N:
+        case n:
+            return nEndpoints(board, pos);
+
+        case R:
+        case r:
+            return rEndpoints(board, pos);
+
+        case B:
+        case b:
+            return bEndpoints(board, pos);
+
+        case K:
+        case k:
+            return kEndpoints(board, pos);
+
+        default:
+            return emptyArray;
+    }
+}
+
+FixedArrayLarge allEndpoints(piece_t *board, int currentPlayer, int prev) {
+    FixedArrayLarge endpoints;
+    initFixedArrayLarge(&endpoints);
 
     for (int i = 0; i < FULL_BOARD_SIZE; i++) {
         int currentPiece = board[i];
@@ -53,12 +83,11 @@ FixedArrayLarge allPossibleMoves(piece_t *board, int currentPlayer, int prev) {
             continue;
         }
         if ((currentPlayer && (currentPiece&0b1000)) || (!currentPlayer && !(currentPiece&0b1000))) {
-            FixedArray possiblePieceMoves = getPossibleMoves(board, currentPiece, i, prev);
-            unionLarge(&allMovesPossible,&possiblePieceMoves);
+            FixedArraySmall possiblePieceMoves = getEndpoints(board, i, prev);
+            mergeEndpoints(&endpoints,&possiblePieceMoves);
         }
-
     }
-    return allMovesPossible;
+    return endpoints;
 }
 
 char* getPlayerInput(char *string) {
@@ -92,7 +121,6 @@ void printCurrentPlayer(GameState *state) {
 
 Move getValidMove(GameState *state) {
     Move moveResult;
-    int pieceToMove;
     char startFile, endFile;
     char startRank, endRank;
     int strtPos,endPos;
@@ -119,7 +147,6 @@ Move getValidMove(GameState *state) {
         startFile = start_move[0];
         startRank = start_move[1] - '0';
         strtPos = calculatePos(startRank, startFile);
-        pieceToMove = state->board[strtPos];
 
         //checks if location is in range
         if (check_in_range(strtPos)) {
@@ -128,23 +155,23 @@ Move getValidMove(GameState *state) {
         }
 
         // checks if there actually is a piece at location
-        if (pieceToMove & 0b10000) { 
+        if ((state->board[strtPos]) & 0b10000) {
             printf("bro theres nothing there to move\n\n");
             continue;
         }
 
         //checks colour is correct
-        bool isBlack = (pieceToMove & 0b1000) != 0;
+        bool isBlack = (state->board[strtPos] & 0b1000) != 0;
         bool isSameColour = isBlack == state->currentPlayer;
         if (!isSameColour) {
             printf("bruh that's not your colour bro...\n\n");
             continue;
         }
-        FixedArray possibleMoves = getPossibleMoves(state->board, pieceToMove, strtPos, state->previousMove);
+        FixedArray possibleMoves = getPossibleMoves(state->board, strtPos, state->previousMove);
         FixedArray validmoves;
         initFixedArray(&validmoves);
 
-        switch (pieceToMove) {
+        switch (state->board[strtPos]) {
             case K: {
                 if (whiteCanCastleShort(*state)) { addElement(&possibleMoves, 6); }
                 if (whiteCanCastleLong(*state)) { addElement(&possibleMoves, 2); }
@@ -190,7 +217,7 @@ Move getValidMove(GameState *state) {
             
             
             moveResult.strtPos = strtPos;
-            moveResult.pieceToMove = pieceToMove;
+            moveResult.pieceToMove = state->board[strtPos];
             moveResult.endPos = endPos;
 
             // switch (validateMove(state->board, moveResult.pieceToMove, moveResult.endPos))

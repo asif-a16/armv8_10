@@ -4,6 +4,7 @@
 #include "../board.h"
 #include "../arrays.h"
 
-FixedArray allPossibleBishopMoves(const piece_t *board, int startpos, int turn);
+FixedArray bMoves(const piece_t *board, int pos);
+FixedArraySmall bEndpoints(const piece_t *board, int pos);
 
 #endif //ARMV8_10_BISHOP_MOVES_H

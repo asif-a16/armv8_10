@@ -29,19 +29,27 @@ void initFixedArrayLarge(FixedArrayLarge *fa) {
     fa->size = 0;
 }
 
+void initFixedArraySmall(FixedArraySmall *fa){
+    fa->size = 0;
+}
+
+void initFixedArrayMedium(FixedArrayMedium *fa){
+    fa->size = 0;
+}
+
+void addElementSmall(FixedArraySmall *fa, int element){
+    fa->array[fa->size] = element;
+    fa->size++;
+}
 
 void addElement(FixedArray *fa, int element) {
-    if (fa->size < MAX_SIZE) {
-        fa->array[fa->size] = element;
-        fa->size++;
-    }
+    fa->array[fa->size] = element;
+    fa->size++;
 }
 
 void addElementLarge(FixedArrayLarge *fa, int element) {
-    if (fa->size < FULL_BOARD_SIZE) {
-        fa->array[fa->size] = element;
-        fa->size++;
-    }
+    fa->array[fa->size] = element;
+    fa->size++;
 }
 
 void printValidMoves(FixedArray fa) {
@@ -53,11 +61,40 @@ void printValidMoves(FixedArray fa) {
     printf("\n");
 }
 
+void printArraySmall(FixedArraySmall *fa){
+    printf("Array: ");
+    for (int i = 0; i < fa->size; i++){
+        printf("%d ",fa->array[i]);
+    }
+    printf("\n");
+}
+
+void printArray(FixedArray *fa){
+    printf("Array: ");
+    for (int i = 0; i < fa->size; i++){
+        printf("%d ",fa->array[i]);
+    }
+    printf("\n");
+}
+
+void printArrayLarge(FixedArrayLarge *fa){
+    printf("Array: ");
+    for (int i = 0; i < fa->size; i++){
+        printf("%d ",fa->array[i]);
+    }
+    printf("\n");
+}
 
 
 void mergeArrays(FixedArray *fa1, FixedArray *fa2) {
     for (int i = 0; i < fa2->size; i++) {
         addElement(fa1, fa2->array[i]);
+    }
+}
+
+void cast(FixedArray *fa1, FixedArraySmall *fa2){
+    for (int i = 0; i < fa2->size; i++){
+        addElement(fa1,fa2->array[i]);
     }
 }
 
@@ -67,6 +104,18 @@ void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2){
         if(!isInLargeArray(fa1,fa2->array[i])) {
             addElementLarge(fa1,fa2->array[i]);
         }
+    }
+}
+
+void mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2) {
+    for (int i = 0; i < fa2->size; i++){
+        addElementSmall(fa1,fa2->array[i]);
+    }
+}
+
+void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2){
+    for(int i = 0; i < fa2->size; i++){
+        addElementLarge(fa1,fa2->array[i]);
     }
 }
 

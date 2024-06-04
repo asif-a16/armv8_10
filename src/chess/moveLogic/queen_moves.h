@@ -7,6 +7,7 @@
 #include "rook_moves.h"
 #include "bishop_moves.h"
 
-FixedArray allPossibleQueenMoves(const piece_t *board, int startpos, int turn);
+FixedArray qMoves(const piece_t *board, int pos);
+FixedArraySmall qEndpoints(const piece_t *board, int pos);
 
 #endif //ARMV8_10_QUEEN_MOVES_H
