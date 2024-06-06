@@ -11,20 +11,25 @@
 
 \section{Group Organisation}
 
-Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-culpa qui officia deserunt mollit anim id est laborum.
+Our group had decided for Harry and Tom to focus on the parts I to III. We have a very ambitious goal and decided that it would be best for Thames and Asif to begin part IV early to achieve this, although Thames and Asif were infact involved in the optimisation and refining process as them being unfamiliar to the code allows new ideas to be sprouted from them.
+All four of the group program together onsite. This allowed a strong communicatoin between the groupthat allows organising work better.
+
+
+\section{reflection and evaluation}
+
+The group is working really well, everyone knows exactly what their tasks are. the efficiency is very good. Despite working on different part of the program, everyone is kept on track with the progress of everyone else.
+In the future, however, where we will need to make programs that need to communicate with each other more, for example part 4, we will need to start to actully use branch in git to prevent merge disaster.
+
+\section{emulator structure}
+
+The specification kindly split the program up into nice chuncks for us to implement. We have a main file with the main function that reads the input and runs the main loop that processes through the entire file. We split up the emulator into the different types of functions as explained in the specification, which are DPI immediate, DPI register, Branching and SDTI. These programs that are designed to process different sorts of instructions are chosen via a switch case structure when analysing the instruction.
+
+The registers of the emulator is in the form of a struct, which makes accessing the registers very easy. The specific registers have their specific names in the struct, whereas the general purpose registers are in the form of a chunk of memory, initialised by malloc.
 
 \section{Implementation Strategies}
 
-Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-culpa qui officia deserunt mollit anim id est laborum.
+It will likely be hard to optimise the program as nice as possible. We have already completed part 1 by the time of this report, but we have been having lectures on C whilst we were developing this. There are many places where we can optimise the program futher, such as the use of unions and macros, which we were unaware of previously. That said, the current implementation is not bad, so adding in these updates hopefully will not be too difficult.
+
+
 
 \end{document}
