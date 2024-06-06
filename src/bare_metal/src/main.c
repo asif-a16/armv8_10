@@ -1,16 +1,14 @@
-#if defined(SDL)
-#include "sdl.h"
-#elif defined(QEMU)
-#include "qemu.h"
-#elif defined(PITFT)
-#include "pitft.h"
-#elif defined(FB)
-#include "fb.h"
-#else 
-#include "fb.h"
-#endif
+#include "delays.h"
+#include "led.h"
+#include "spi.h"
+#include "display.h"
 
-int main(void)
-{
-	return run();
+int main() {
+  spi_init();
+  disp_init();
+
+  while (1) {
+  }
+
+  return 0;
 }

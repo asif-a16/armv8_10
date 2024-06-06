@@ -1,8 +1,0 @@
-{
-    "files.associations": {
-        "board.h": "c",
-        "stdlib.h": "c",
-        "stdbool.h": "c",
-        "move_validation.h": "c"
-    }
-}

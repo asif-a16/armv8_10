@@ -1,3 +1,6 @@
+#ifndef GPIO_H
+#define GPIO_H
+
 #define MMIO_BASE 0x3F000000
 
 #define GPFSEL0 ((volatile unsigned int*)(MMIO_BASE + 0x00200000))
@@ -23,3 +26,6 @@
 void set_pin_function(unsigned int pin, unsigned int function);
 void set_gpio(unsigned int pin, unsigned int value);
 int get_gpio(unsigned int pin);
+void gpio_pin_enable(int pin);
+
+#endif

@@ -54,19 +54,18 @@ FenHistory initializeFenHistory() {
 }
 
 char* stateStr(GameState *state, char *stateString) {
-    char sep[2] = {'|', '\0'};
 
     addPieceFEN(stateString, state);
-    strcat(stateString, sep);
+    strcat(stateString, "|");
 
     addCurrentPlayerFEN(stateString, state);
-    strcat(stateString, sep);
+    strcat(stateString, "|");
 
     addCastlingFEN(stateString, state);
-    strcat(stateString, sep);
+    strcat(stateString, "|");
 
     addEnPassantFEN(stateString, state);
-    strcat(stateString, sep);
+    strcat(stateString, "|");
 
     return stateString;
 }
@@ -81,7 +80,7 @@ void addRow(char *strToAddTo, GameState *state, int row) {
             continue;
         }
         if (empty > 0) {
-            char emptyCount = (char)('0' + empty);
+            char emptyCount = '0' + empty;
             char appendCharEmpty[2] = {emptyCount, '\0'};
             strcat(strToAddTo, appendCharEmpty);
             empty = 0;
@@ -91,29 +90,26 @@ void addRow(char *strToAddTo, GameState *state, int row) {
         strcat(strToAddTo, appendPieceChar);
     }
     if (empty > 0) {
-        char emptyCount = (char)('0' + empty);
+        char emptyCount = '0' + empty;
         char appendCharEmpty[2] = {emptyCount, '\0'};
         strcat(strToAddTo, appendCharEmpty);
     }
 }
 
 void addPieceFEN(char *str, GameState *state) {
-    char appendChar[2] = {'|', '\0'};
     for (int row = 1; row <= 8; ++row) {
         if (row != 1) {
-            strcat(str, appendChar);
+            strcat(str, "|");
         }
         addRow(str, state, row);
     }
 }
 
 void addCurrentPlayerFEN(char *strToAddTo, GameState *state) {
-    char appendB[2] = {'b', '\0'};
-    char appendW[2] = {'w', '\0'};
     if (state->currentPlayer) {
-        strcat(strToAddTo, appendB);
+        strcat(strToAddTo, "b");
     } else {
-        strcat(strToAddTo, appendW);
+        strcat(strToAddTo, "w");
     }
 }
 
@@ -148,39 +144,32 @@ void addCastlingFEN(char *strToAddTo, GameState *state) {
 void addEnPassantFEN(char *str, GameState *state) {
     int prev = state->previousMove;
     if (prev == -1) {
-        char appendDash[2] = {'-', '\0'};
-        strcat(str, appendDash);
+        strcat(str, "-");
         return;
     }
 
-    // VERY UNOPTIMISED CODE and yucky
     bool blackPawnSurround = state->board[prev - 1] == p || state->board[prev + 1] == p;
+    int rankOffset = 0;
+    bool canEnPassant = false;
 
     if (state->currentPlayer == WHITE) {
         bool whitePawnSurround = state->board[prev - 1] == P || state->board[prev + 1] == P;
-        if (whitePawnSurround && state->board[prev + 8] == x) {
-            int rank = prev / 8 + 2;
-            char file = 'a' + prev % 8;
-            char rankChar = '0' + rank;
-            char appendFile[2] = {file, '\0'};
-            char appendRank[2] = {rankChar, '\0'};
-            strcat(str, appendFile);
-            strcat(str, appendRank);
-        } else {
-            char appendDash[2] = {'-', '\0'};
-            strcat(str, appendDash);
+        if (whitePawnSurround && state->board[prev + 8] == x && state->board[prev + 16] == x) {
+            rankOffset = 2;
+            canEnPassant = true;
         }
     }
-    else if (blackPawnSurround && state->board[prev - 8] == x) {// code can be optimised
-        int rank = prev / 8 ;
+    else if (blackPawnSurround && state->board[prev - 8] == x && state->board[prev - 16] == x) {
+        canEnPassant = true;
+    }
+
+    if (canEnPassant) {
+        int rank = prev / 8 + rankOffset ;
         char file = 'a' + prev % 8;
         char rankChar = '0' + rank;
-        char appendFile[2] = {file, '\0'};
-        char appendRank[2] = {rankChar, '\0'};
-        strcat(str, appendFile);
-        strcat(str, appendRank);
+        char appendSquare[3] = {file, rankChar , '\0'};
+        strcat(str, appendSquare);
     } else {
-        char appendDash[2] = {'-', '\0'};
-        strcat(str, appendDash);
+        strcat(str, "-");
     }
 }
