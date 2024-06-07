@@ -220,15 +220,6 @@ Move getValidMove(GameState *state) {
             moveResult.pieceToMove = state->board[strtPos];
             moveResult.endPos = endPos;
 
-            // switch (validateMove(state->board, moveResult.pieceToMove, moveResult.endPos))
-            // {
-            // case 0:
-            //     printf("bruh thats your piece bro");
-            //     continue;
-            
-            // default:
-            //     break;
-            // } 
             if (!isInArray(&validmoves,endPos)) {
                 printf("bruh you cant move like that bro\n\n");
                 continue;
@@ -241,6 +232,87 @@ Move getValidMove(GameState *state) {
         if (restart) {
             continue;
         }
+
+        return moveResult;
+    }
+}
+
+Move getValidMoveForTest(GameState *state, const char *startSquare, const char *endSquare) {
+    Move moveResult;
+    char startFile, endFile;
+    char startRank, endRank;
+    int strtPos,endPos;
+
+    while (true) {
+
+        startFile = startSquare[0];
+        startRank = startSquare[1] - '0';
+        strtPos = calculatePos(startRank, startFile);
+
+        //checks if location is in range
+        if (check_in_range(strtPos)) {
+            printf("Not in range\n\n");
+            continue;
+        }
+
+        // checks if there actually is a piece at location
+        if ((state->board[strtPos]) & 0b10000) {
+            printf("Nothing there to move from %d\n\n", strtPos);
+            continue;
+        }
+
+        //checks colour is correct
+        bool isBlack = (state->board[strtPos] & 0b1000) != 0;
+        bool isSameColour = isBlack == state->currentPlayer;
+        if (!isSameColour) {
+            printf("Piece to move not matching current player\n\n");
+            continue;
+        }
+        FixedArray possibleMoves = getPossibleMoves(state->board, strtPos, state->previousMove);
+        FixedArray validmoves;
+        initFixedArray(&validmoves);
+
+        switch (state->board[strtPos]) {
+            case K: {
+                if (whiteCanCastleShort(*state)) { addElement(&possibleMoves, 6); }
+                if (whiteCanCastleLong(*state)) { addElement(&possibleMoves, 2); }
+                break;
+            }
+            case k: {
+                if (blackCanCastleShort(*state)) { addElement(&possibleMoves, 62); }
+                if (blackCanCastleLong(*state)) { addElement(&possibleMoves, 58); }
+                break;
+            }
+            default:
+                break;
+        }
+
+        // executes all possible moves on virtual board and makes sure they don't leave king in check
+        for (int i = 0; i < possibleMoves.size; i++) {
+            if (simulateAndValidateMove(state, strtPos, possibleMoves)) {
+                addElement(&validmoves,possibleMoves.array[i]);
+            }
+        }
+
+        //------------------------------------------------------
+        do {
+
+            endFile = endSquare[0];
+            endRank = endSquare[1] - '0';
+            endPos = calculatePos(endRank, endFile);
+
+            moveResult.strtPos = strtPos;
+            moveResult.pieceToMove = state->board[strtPos];
+            moveResult.endPos = endPos;
+
+            if (!isInArray(&validmoves,endPos)) {
+                printf("The end position is not in the array of possible moves\n\n");
+                continue;
+            } else {
+                break;
+            }
+
+        } while (true);
 
         return moveResult;
     }
