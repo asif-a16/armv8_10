@@ -1,10 +1,4 @@
-#include <stdio.h>
-#include <string.h>
-#include "./interface.h"
-#include <assert.h>
-#include "test_utils.h"
-#include <stdlib.h>
-#include <string.h>
+#include "test.h"
 
 GameState initializeGameStateTest();
 void executeAllMovesTest(GameState *state, const char* moves[], size_t num_moves);

@@ -1,12 +1,12 @@
 #ifndef ARMV8_10_INTERFACE_H
 #define ARMV8_10_INTERFACE_H
 
-#include "move_validation.h"
-#include "get_moves.h"
-#include "check.h"
+#include "moveLogic/move_validation.h"
+#include "moveLogic/get_moves.h"
+#include "moveLogic/check.h"
 #include "board.h"
 #include <stdbool.h>
-#include "move_execution.h"
+#include "moveLogic/move_execution.h"
 #include "game_end.h"
 #include "checkIfThreeFoldRepetition.h"
 
