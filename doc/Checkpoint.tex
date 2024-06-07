@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 
 \usepackage{fullpage}
+\usepackage{forest}
 
 \begin{document}
 	
@@ -18,19 +19,56 @@ After each team completed their tasks (Harry and Tom completing the emulator and
 Since both sub-teams worked on seperate projects, and only in person, we decided against the use of branches for this phase of the project, and just kept the code on the same repository, but in seperate folders. This allowed us to build strong communication skills during this phase of the project, coordinating with our teammates on exactly what we have pushed to the master branch.
 
 
-\section{reflection and evaluation}
+\section{Reflection \& Evaluation}
 
-The group is working really well, everyone knows exactly what their tasks are. the efficiency is very good. Despite working on different part of the program, everyone is kept on track with the progress of everyone else.
-In the future, however, where we will need to make programs that need to communicate with each other more, for example part 4, we will need to start to actully use branch in git to prevent merge disaster.
+So far, the group has been working very efficiently, with each member knowing exactly what section of the codebase to work on. Despite the devision in tasks, both sides of the project are communicating their progress and keeping the entire team up to date.
 
-\section{emulator structure}
+In the future, we will be employing further techniques such as branching and abstracting in order to bring together the two parts of our program, and preventing merge disaster.
 
-The specification kindly split the program up into nice chuncks for us to implement. We have a main file with the main function that reads the input and runs the main loop that processes through the entire file. We split up the emulator into the different types of functions as explained in the specification, which are DPI immediate, DPI register, Branching and SDTI. These programs that are designed to process different sorts of instructions are chosen via a switch case structure when analysing the instruction.
+\section{Emulator Structure}
 
-The registers of the emulator is in the form of a struct, which makes accessing the registers very easy. The specific registers have their specific names in the struct, whereas the general purpose registers are in the form of a chunk of memory, initialised by malloc.
+We split up our emulator code following the structure of the specification. 
+
+\begin{forest}
+	for tree={
+		font=\small\ttfamily,
+		grow'=0,
+		child anchor=west,
+		parent anchor=south,
+		anchor=west,
+		calign=first,
+		inner xsep=2pt,
+		edge path={
+			\noexpand\path [draw, \forestoption{edge}]
+			(!u.south west) +(7.5pt,0) |- (.child anchor) \forestoption{edge label};
+		},
+		before typesetting nodes={
+			if n=1
+			{insert before={[,phantom]}}
+			{}
+		},
+		fit=band,
+		before computing xy={l=15pt},
+		s sep=0pt,
+	}  
+	[src/
+	[emulate.\lbrack ch\rbrack\phantom{a}:  \textrm{Processes command line args, reads from input file, and prints result.}]
+	[emulator/
+	[execute.\lbrack ch\rbrack\phantom{a}:  \textrm{Executes the asm line-by-line, delagating execution based on instruction type.}]
+	[imm\_arithmetic.\lbrack ch\rbrack\phantom{a}:  \textrm{Executes immediate arithmetic instructions.}]
+	[reg\_arithmetic.\lbrack ch\rbrack\phantom{a}:  \textrm{Executes register arithmetic instructions.}]
+	[sdt.\lbrack ch\rbrack\phantom{a}:  \textrm{Executes instructions to do with memory access.}]
+	[branch.\lbrack ch\rbrack\phantom{a}:  \textrm{Executes instructions to do with branching.}]
+	[utils.\lbrack ch\rbrack\phantom{a}:  \textrm{Various useful common functions.}]
+	]
+	]\end{forest}
+
+The processor state is stored as a struct containing all of the registers, including special purpose registers such as the program counter. The memory is allocated seperately, creating a \texttt{void *} that may be cast to retrieve various datatypes.
 
 \section{Implementation Strategies}
 
-It will likely be hard to optimise the program as nice as possible. We have already completed part 1 by the time of this report, but we have been having lectures on C whilst we were developing this. There are many places where we can optimise the program futher, such as the use of unions and macros, which we were unaware of previously. That said, the current implementation is not bad, so adding in these updates hopefully will not be too difficult.
-	
+For the assembler, we will be reusing the parts of the code corresponding to file IO, and various common functions from the \texttt{utils.\lbrack ch\rbrack} file.
+
+As we have completed the emulator before the conclusion of the C lectures, there are many areas of the source code which may be improved using techniques learned in the later parts of the course. This includes language features such as unions and macros, which we were previously unaware of.
+
 \end{document}
