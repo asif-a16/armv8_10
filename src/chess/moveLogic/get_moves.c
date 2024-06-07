@@ -253,13 +253,13 @@ Move getValidMoveForTest(GameState *state, const char *startSquare, const char *
         //checks if location is in range
         if (check_in_range(strtPos)) {
             printf("Not in range\n\n");
-            exit(-1);
+            exit(EXIT_FAILURE);
         }
 
         // checks if there actually is a piece at location
         if ((state->board[strtPos]) & 0b10000) {
             printf("Nothing there to move from %d\n\n", strtPos);
-            exit(-1);
+            exit(EXIT_FAILURE);
         }
 
         //checks colour is correct
@@ -267,7 +267,7 @@ Move getValidMoveForTest(GameState *state, const char *startSquare, const char *
         bool isSameColour = isBlack == state->currentPlayer;
         if (!isSameColour) {
             printf("Piece to move not matching current player\n\n");
-            exit(-1);
+            exit(EXIT_FAILURE);
         }
         FixedArray possibleMoves = getPossibleMoves(state->board, strtPos, state->previousMove);
         FixedArray validmoves;
@@ -308,7 +308,7 @@ Move getValidMoveForTest(GameState *state, const char *startSquare, const char *
 
             if (!isInArray(&validmoves,endPos)) {
                 printf("The end position is not in the array of possible moves\n\n");
-                exit(-1);
+                exit(EXIT_FAILURE);
             } else {
                 break;
             }
