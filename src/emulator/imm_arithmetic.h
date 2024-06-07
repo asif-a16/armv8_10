@@ -20,6 +20,8 @@
 #define dpi_imm_sh_shift 12
 #define dp_wide_hw_shift 16
 
+#define _64_bit_reg_size 63
+
 char imm_arithmetic(int instruction, state_t *state);
 
 char wide_move(int instruction, state_t *state);
