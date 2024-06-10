@@ -1,5 +1,6 @@
 #include "../emulate.h"
 
+//define values(so no magic numbers)
 #define opc_start 29
 #define opc_end 30
 #define rn_start 5
