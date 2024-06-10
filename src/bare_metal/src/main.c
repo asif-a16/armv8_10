@@ -1,11 +1,11 @@
 #include "delays.h"
 #include "led.h"
 #include "spi.h"
-#include "display.h"
+#include "graphics.h"
 
 int main() {
   spi_init();
-  disp_init();
+  graphics_init();
 
   while (1) {
   }
