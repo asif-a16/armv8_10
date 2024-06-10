@@ -11,6 +11,7 @@
 
 #define _64_bit_reg_size 64
 #define _32_bit_reg_size 32
+#define clock_skip 4 //how much PC increments each cycle
 
 
 #define NEG 0x8
