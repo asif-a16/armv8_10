@@ -38,7 +38,7 @@ void draw_chess_board() {
       uint8_t color = ((x + y) % 2 == 0) ? 255 : 0;
 
       // blit each square
-      blit(start_x + x * square_size, start_y + y * square_size, square_size, square_size, color, color, color);
+      rect(start_x + x * square_size, start_y + y * square_size, square_size, square_size, color, color, color);
     }
   }
 }

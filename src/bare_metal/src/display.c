@@ -68,18 +68,6 @@ void disp_init() {
 
   send_command(0x29);  // Display ON
   wait_msec(10000);
-
-  send_command(0x2A);  // Column Address Set
-  send_data(0x00);
-  send_data(0x00);
-  send_data(0x01);
-  send_data(0xE0);
-
-  send_command(0x2B);  // Page Address Set
-  send_data(0x00);
-  send_data(0x00);
-  send_data(0x01);
-  send_data(0x40);
 }
 
 void update(uint8_t *pixels) {
@@ -87,12 +75,9 @@ void update(uint8_t *pixels) {
 }
 
 void update_region(uint8_t *pixels, int x, int y, int w, int h) {
-  // Check precond
+  // Round up the width to ensure we can send two pixels at a time.
   if (w % 2 != 0) {
     w++;
-  }
-  if (h % 2 != 0) {
-    h++;
   }
 
   // Set start and end column
@@ -109,6 +94,7 @@ void update_region(uint8_t *pixels, int x, int y, int w, int h) {
   send_data((y + h - 1) >> 8);
   send_data((y + h - 1) & 0xFF);
 
+  // Send the data!
   uint8_t buffer[2];
   send_command(0x2C);
   set_gpio(24, 1);
