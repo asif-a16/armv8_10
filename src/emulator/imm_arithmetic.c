@@ -9,16 +9,16 @@
 // magic numbers needs fixing
 
 char imm_arithmetic(int instr, state_t *state) {
-  int opc = select_bits(instr, 29, 30);
-  int rn = select_bits(instr, 5, 9);
-  long imm12 = select_bits(instr, 10, 21);
-  int sh = select_bits(instr, 22, 22);
-  int rd = select_bits(instr, 0, 4);
-  int sf = select_bits(instr, 31, 31);
+  int opc = select_bits(instr, opc_start, opc_end);
+  int rn = select_bits(instr, rn_start, rn_end);
+  long imm12 = select_bits(instr, imm12_start, imm12_end);
+  int sh = select_bits(instr, sh_start, sh_end);
+  int rd = select_bits(instr, rd_start, rd_end);
+  int sf = select_bits(instr, dp_sf_start, dp_sf_end);
   long result;
 
   if (sh == 1) {  // shifting immediate flag
-    imm12 <<= 12;
+    imm12 <<= dpi_imm_sh_shift;
   }
 
   long rnval = *select_reg(rn, state);
@@ -52,19 +52,19 @@ char imm_arithmetic(int instr, state_t *state) {
 }
 
 char wide_move(int instr, state_t *state) {
-  int opc = select_bits(instr, 29, 30);
-  int hw = select_bits(instr, 21, 22);
-  long imm16 = select_bits(instr, 5, 20);
-  int rd = select_bits(instr, 0, 4);
-  int sf = select_bits(instr, 31, 31);
+  int opc = select_bits(instr, opc_start, opc_end);
+  int hw = select_bits(instr, hw_start, hw_end);
+  long imm16 = select_bits(instr, imm16_start, imm16_end);
+  int rd = select_bits(instr, rd_start, rd_end);
+  int sf = select_bits(instr, dp_sf_start, dp_sf_end);
   int shift;
 
   if (sf == 0x1) {
-    shift = hw * 16;
+    shift = hw * dp_wide_hw_shift;
     imm16 <<= shift;
   } else {
     if (hw == 0x1) {
-      shift = 16;
+      shift = dp_wide_hw_shift;
       imm16 <<= shift;
     }
   }
@@ -77,8 +77,8 @@ char wide_move(int instr, state_t *state) {
       *select_reg(rd, state) = imm16;
       break;
     case 3:
-      long first_part = select_bits_long(*select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
-      long second_part = select_bits_long(*select_reg(rd, state), 0, hw * 16 - 1);
+      long first_part = select_bits_long(*select_reg(rd, state), hw * dp_wide_hw_shift + dp_wide_hw_shift, _64_bit_reg_size) << (hw * dp_wide_hw_shift + dp_wide_hw_shift);  // sign may cause problem?
+      long second_part = select_bits_long(*select_reg(rd, state), 0, hw * dp_wide_hw_shift - 1);
       *select_reg(rd, state) = first_part + imm16 + second_part;
       break;
   }

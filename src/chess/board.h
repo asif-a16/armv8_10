@@ -11,7 +11,7 @@ N is used for knights and K for kings (just like in normal chess notation)
 #include <stdio.h>
 #include "piece_t.h"
 #include "interface.h"
-#include "get_moves.h"
+#include "moveLogic/get_moves.h"
 #include "arrays.h"
 
 /*#define newBoard {          \
