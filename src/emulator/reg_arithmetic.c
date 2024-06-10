@@ -1,7 +1,5 @@
 #include "reg_arithmetic.h"
-
 #include <stdio.h>
-
 #include "emulate.h"
 #include "utils.h"
 
@@ -21,7 +19,7 @@ long asr(int sf, long value, int num) { //arithmetic shift right
 }
 
 long ror(int sf, long value, int num) { //rotate right
-  int width = sf ? 64 : 32; //different mode depending on 32/64 bit mode
+  int width = sf ? _64_bit_reg_size : _32_bit_reg_size; //different mode depending on 32/64 bit mode
   int shift = num % width;
   if (shift <= 0) {//no change if shift 0 or negative
     return value;
@@ -34,11 +32,11 @@ long ror(int sf, long value, int num) { //rotate right
 long al_shift(int instr, state_t *state) {  //arithmetic shift operations
   // does not include bitwise negated in logical
   //seperating the binary number into its parts
-  int sf = select_bits(instr, 31, 31);
-  int al = select_bits(instr, 24, 24);
-  int shift = select_bits(instr, 22, 23);
-  int rm = select_bits(instr, 16, 20);
-  int operand = select_bits(instr, 10, 15);
+  int sf = select_bits(instr, sf_start, sf_end);
+  int al = select_bits(instr, al_start, al_end);
+  int shift = select_bits(instr, shift_start, shift_end);
+  int rm = select_bits(instr, rm_start, rm_end);
+  int operand = select_bits(instr, operand_start, operand_end);
   long result = 0;
   if (rm != 0x1F) {
     switch (shift) { //chooses which shift to act on, view spec
@@ -63,10 +61,10 @@ long al_shift(int instr, state_t *state) {  //arithmetic shift operations
 }
 
 char reg_arithmetic(int instr, state_t *state) { //DPI register
-  int sf = select_bits(instr, 31, 31);
-  int opc = select_bits(instr, 29, 30);
-  int rn = select_bits(instr, 5, 9);
-  int rd = select_bits(instr, 0, 4);
+  int sf = select_bits(instr, sf_start, sf_end);
+  int opc = select_bits(instr, opc_start, opc_end);
+  int rn = select_bits(instr, rn_start, rn_end);
+  int rd = select_bits(instr, rd_start, rd_end);
   long shifted = 0;
 
   shifted = al_shift(instr, state);  // retruns the shifted value from register (value in register remains unchanged)
@@ -106,11 +104,11 @@ char reg_arithmetic(int instr, state_t *state) { //DPI register
 }
 
 char reg_logical(int instr, state_t *state) {  // need to include the fact that 11111 encodes zero register
-  int opc = select_bits(instr, 29, 30);
-  int n = select_bits(instr, 21, 21);
-  int rn = select_bits(instr, 5, 9);
-  int rd = select_bits(instr, 0, 4);
-  char sf = select_bits(instr, 31, 31);
+  int opc = select_bits(instr, opc_start, opc_end);
+  int n = select_bits(instr, n_start, n_end);
+  int rn = select_bits(instr, rn_start, rn_end);
+  int rd = select_bits(instr, rd_start, rd_end);
+  char sf = select_bits(instr, sf_start, sf_end);
   // al_shift should be able to just be called in the wswitch (optional?)
   long shifted = al_shift(instr, state);  // retruns the shifted value from register (value in register remains unchanged)
   if (n) { //view spec, if n = 1, NOT the shifted
@@ -150,12 +148,12 @@ char reg_logical(int instr, state_t *state) {  // need to include the fact that 
 }
 
 char reg_multiply(int instr, state_t *state) { //DPI register multiplication
-  char sf = select_bits(instr, 31, 31);
-  int x = select_bits(instr, 15, 15);
-  int rm = select_bits(instr, 16, 20);
-  int ra = select_bits(instr, 10, 14);
-  int rn = select_bits(instr, 5, 9);
-  int rd = select_bits(instr, 0, 4);
+  char sf = select_bits(instr, sf_start, sf_end);
+  int x = select_bits(instr, x_start, x_end);
+  int rm = select_bits(instr, rm_start, rm_end);
+  int ra = select_bits(instr, ra_start, ra_end);
+  int rn = select_bits(instr, rn_start, rn_end);
+  int rd = select_bits(instr, rd_start, rd_end);
 
   long value = *select_reg(rn, state) * *select_reg(rm, state);
   if (sf == 0) { //32-bit mode masking

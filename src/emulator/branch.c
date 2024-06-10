@@ -1,5 +1,4 @@
 #include "branch.h"
-
 #include "emulate.h"
 #include "utils.h"
 
