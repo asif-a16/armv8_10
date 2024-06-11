@@ -37,16 +37,13 @@ void disp_init() {
   send_command(0x01);  // Software Reset
   wait_msec(10000);
 
-  send_command(0xC0);  // Power Control 1
-  send_data(0x21);     // VRH[5:0]
-  wait_msec(10000);
-
   send_command(0xC1);  // Power Control 2
-  send_data(0x11);     // SAP[2:0]; BT[3:0]
+  send_data(0x70);     // SAP[2:0]; BT[3:0]
+  send_data(0x01);
   wait_msec(10000);
 
   send_command(0xC5);  // VCOM Control 1
-  send_data(0x3D);     // Contrast
+  send_data(0x00);     // Contrast
   send_data(0x20);
   wait_msec(10000);
 
@@ -63,36 +60,58 @@ void disp_init() {
   send_data(0x1E);
   wait_msec(10000);
 
+  // Positive Gamma Correction
+  send_command(0xE0);
+  send_data(0x0F);
+  send_data(0x31);
+  send_data(0x2B);
+  send_data(0x0C);
+  send_data(0x0E);
+  send_data(0x08);
+  send_data(0x4E);
+  send_data(0xF1);
+  send_data(0x37);
+  send_data(0x07);
+  send_data(0x10);
+  send_data(0x03);
+  send_data(0x0E);
+  send_data(0x09);
+  send_data(0x00);
+  wait_msec(10000);
+
+  // Negative Gamma Correction
+  send_command(0xE1);
+  send_data(0x00);
+  send_data(0x0E);
+  send_data(0x14);
+  send_data(0x03);
+  send_data(0x11);
+  send_data(0x07);
+  send_data(0x31);
+  send_data(0xC1);
+  send_data(0x48);
+  send_data(0x08);
+  send_data(0x0F);
+  send_data(0x0C);
+  send_data(0x31);
+  send_data(0x36);
+  send_data(0x0F);
+  wait_msec(10000);
+
+  send_command(0xB4);
+  send_data(0x01);
+
   send_command(0x11);  // Exit Sleep
   wait_cycles(120000);
 
   send_command(0x29);  // Display ON
   wait_msec(10000);
+} 
 
-  send_command(0x2A);  // Column Address Set
-  send_data(0x00);
-  send_data(0x00);
-  send_data(0x01);
-  send_data(0xE0);
-
-  send_command(0x2B);  // Page Address Set
-  send_data(0x00);
-  send_data(0x00);
-  send_data(0x01);
-  send_data(0x40);
-}
-
-void update(uint8_t *pixels) {
-  update_region(pixels, 0, 0, WIDTH, HEIGHT);
-}
-
-void update_region(uint8_t *pixels, int x, int y, int w, int h) {
-  // Check precond
+void update(uint8_t *pixels, int x, int y, int w, int h) {
+  // Round up the width to ensure we can send two pixels at a time.
   if (w % 2 != 0) {
     w++;
-  }
-  if (h % 2 != 0) {
-    h++;
   }
 
   // Set start and end column
@@ -109,6 +128,7 @@ void update_region(uint8_t *pixels, int x, int y, int w, int h) {
   send_data((y + h - 1) >> 8);
   send_data((y + h - 1) & 0xFF);
 
+  // Send the data!
   uint8_t buffer[2];
   send_command(0x2C);
   set_gpio(24, 1);

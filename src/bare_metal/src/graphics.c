@@ -6,7 +6,11 @@
 
 uint8_t BUFFER[3 * WIDTH * HEIGHT];
 
-void rect(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b) {
+void rect(int x, int y, int w, int h, int color) {
+  uint8_t r = RED(color);
+  uint8_t g = GREEN(color);
+  uint8_t b = BLUE(color);
+
   for (int sy = 0; sy < h; sy++) {
     for (int sx = 0; sx < w; sx++) {
       int px = x + sx;
@@ -19,7 +23,6 @@ void rect(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b) {
       BUFFER[pixel_index + 2] = b;  // Blue
     }
   }
-  update_region(BUFFER, x, y, w, h);
 }
 
 void draw_chess_board() {
@@ -35,10 +38,10 @@ void draw_chess_board() {
   for (int y = 0; y < 8; y++) {
     for (int x = 0; x < 8; x++) {
       // determine color of the square (black or white)
-      uint8_t color = ((x + y) % 2 == 0) ? 255 : 0;
+      int color = ((x + y) % 2 == 0) ? CHESS_BOARD_WHITE : CHESS_BOARD_BLACK;
 
       // blit each square
-      blit(start_x + x * square_size, start_y + y * square_size, square_size, square_size, color, color, color);
+      rect(start_x + x * square_size, start_y + y * square_size, square_size, square_size, color);
     }
   }
 }
@@ -46,6 +49,7 @@ void draw_chess_board() {
 void graphics_init() {
   disp_init();
 
-  rect(0, 0, WIDTH, HEIGHT, 0, 0, 0);
+  rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
   draw_chess_board();
+  update(BUFFER, 0, 0, WIDTH, HEIGHT);
 }
