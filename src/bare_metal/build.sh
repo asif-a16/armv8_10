@@ -1,3 +1,8 @@
+if [ -z "$(lsblk /dev/sda | tail -n 1 | awk '{print $4}' | grep G)" ]; then
+    echo "Please insert an SD card into the SD card reader."
+    exit 1
+fi
+
 echo "Building kernel8.img..."
 make clean > /dev/null
 make > /dev/null
