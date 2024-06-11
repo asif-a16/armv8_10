@@ -21,10 +21,10 @@ char imm_arithmetic(int instr, state_t *state) {
     imm12 <<= dpi_imm_sh_shift;
   }
 
-  long rnval = *select_reg(rn, state); 
-  result = rnval + (opc >> 1 ? -imm12 : imm12);//read spec for why?
+  long rnval = *select_reg(rn, state);
+  result = rnval + (opc >> 1 ? -imm12 : imm12);
 
-  if (sf == 0) { //32 bit mode
+  if (sf == 0) {
     result = (int)result;
   }
 
@@ -32,8 +32,6 @@ char imm_arithmetic(int instr, state_t *state) {
     state->pstate = 0;
     state->pstate += ZRO * (result == 0);
     state->pstate += NEG * find_sign(sf, result);
-
-    //flag settings, kinda copmlicated? works, probably cant be simplified? try anyway tho.
     if (opc >> 1) {
       // Sub
       state->pstate += CAR * ((unsigned long)rnval >= (unsigned long)imm12);
@@ -45,48 +43,48 @@ char imm_arithmetic(int instr, state_t *state) {
     }
   }
 
-  if (sf == 0) { //masking
+  if (sf == 0) {
     result &= thirty_two_bit_mask;
   }
 
-  *select_reg(rd, state) = result; //placing result
+  *select_reg(rd, state) = result;
   return 0;
 }
 
 char wide_move(int instr, state_t *state) {
-  int opc = select_bits(instr, 29, 30);
-  int hw = select_bits(instr, 21, 22);
-  long imm16 = select_bits(instr, 5, 20);
-  int rd = select_bits(instr, 0, 4);
-  int sf = select_bits(instr, 31, 31);
+  int opc = select_bits(instr, opc_start, opc_end);
+  int hw = select_bits(instr, hw_start, hw_end);
+  long imm16 = select_bits(instr, imm16_start, imm16_end);
+  int rd = select_bits(instr, rd_start, rd_end);
+  int sf = select_bits(instr, dp_sf_start, dp_sf_end);
   int shift;
 
   if (sf == 0x1) {
-    shift = hw * 16;
+    shift = hw * dp_wide_hw_shift;
     imm16 <<= shift;
   } else {
-    if (hw == 0x1) {
+    if (hw == 0x1) { //view spec
       shift = dp_wide_hw_shift;
       imm16 <<= shift;
     }
   }
 
-  switch (opc) { //read spec for why
+  switch (opc) {
     case 0:
-      *select_reg(rd, state) = ~imm16; //NOT mask
+      *select_reg(rd, state) = ~imm16;
       break;
     case 2:
-      *select_reg(rd, state) = imm16;
+      *select_reg(rd, state) = imm16; //use immediate value
       break;
     case 3:
-      long first_part = select_bits_long(*select_reg(rd, state), hw * 16 + 16, 63) << (hw * 16 + 16);  // sign may cause problem?
-      long second_part = select_bits_long(*select_reg(rd, state), 0, hw * 16 - 1);
+      long first_part = select_bits_long(*select_reg(rd, state), hw * dp_wide_hw_shift + dp_wide_hw_shift, _64_bit_reg_size) << (hw * dp_wide_hw_shift + dp_wide_hw_shift);  // sign may cause problem?
+      long second_part = select_bits_long(*select_reg(rd, state), 0, hw * dp_wide_hw_shift - 1);
       *select_reg(rd, state) = first_part + imm16 + second_part;
       break;
   }
 
-  if (sf == 0x0) { //32 bit mode
+  if (sf == 0x0) {
     *select_reg(rd, state) &= thirty_two_bit_mask;
   }
-  return 0;
+  return 0;//no errors, return 0
 }

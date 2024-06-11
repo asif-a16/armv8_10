@@ -1,10 +1,10 @@
 #include "branch.h"
-
 #include "emulate.h"
 #include "utils.h"
 
 char matches_condition(int instr, state_t *state) {
-  switch (select_bits(instr, 1, 3)) {
+  int cond = select_bits(instr, cond_start, cond_end);
+  switch (cond) { //selects correct conditions, view spec
     case 0:
       return state->pstate & ZRO;
     case 5:
@@ -17,24 +17,29 @@ char matches_condition(int instr, state_t *state) {
 }
 
 char branch(int instr, state_t *state) {
-  switch (select_bits(instr, 30, 31)) {
+  int br = select_bits(instr, br_start, br_end);
+  switch (br) {
     case 0:  // Unconditional
-      state->pc += sign_extend(select_bits(instr, 0, 25), 26) * 4;
+      int simm26 = select_bits(instr, simm26_start, simm26_end);
+      state->pc += sign_extend(simm26, 26) * clock_skip;
       return 0;
     case 1:  // Conditional
+      int simm19 = select_bits(instr, simm19_start, simm19_end)
       if ((matches_condition(instr, state) > 0) ^ (instr % 2)) {
-        state->pc += sign_extend(select_bits(instr, 5, 23), 19) * 4;
+        state->pc += sign_extend(simm19, 19) * clock_skip;
       } else {
         state->pc += 4;
       }
       return 0;
     case 3:  // Register
+
       if (select_bits(instr, 0, 4)) {
         // nop
-        state->pc += 4;
+        state->pc += clock_skip;
         return 0;
       }
-      state->pc = *select_reg(select_bits(instr, 5, 9), state);
+      int xn = select_bits(instr, xn_start, xn_end);
+      state->pc = *select_reg(xn, state);
       return 0;
   }
   return 1;
