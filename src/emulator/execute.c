@@ -8,34 +8,37 @@
 #include "sdt.h"
 #include "utils.h"
 
-int fetch(state_t *state, char *mem) {
+int fetch(state_t *state, char *mem) { //getting instruction from memory aka, fetching
   return *((int *)(mem + state->pc));
 }
 
-char dec_exe_int(int instr, state_t *state, char *mem) {
-  switch (select_bits(instr, 26, 28)) {
+char dec_exe_int(int instr, state_t *state, char *mem) { // decode execute stage (choose correct operation)
+  int op0 = select_bits(instr, op0_start, op0_end);
+  switch (op0) { //matches correct operations
     case 4:
-      switch (select_bits(instr, 23, 25)) {
+      int opi = select_bits(instr, opi_start, opi_end);
+      switch (opi) {
         case 2:
           return imm_arithmetic(instr, state);
         case 5:
           return wide_move(instr, state);
         default:
-          return 1;
+          return 1; //error returns 1, no matches
       }
       break;
     case 5:
       int ret = branch(instr, state);
-      state->pc -= 4;
+      state->pc -= clock_skip; //revert clock when branching
       return ret;
     default:
-      switch (select_bits(instr, 25, 27)) {
+      int op0two = select_bits(instr, op0two_start, op0two_end); //uses last 3 bits of OP0 to further select bits
+      switch (op0two) {
         case 5:
           if ((instr >> 28) & 1) {
             if (select_bits(instr, 21, 24) == 8) {
               return reg_multiply(instr, state);
             }
-            return 1;
+            return 1; //no matches, return 1
           } else {
             if ((instr >> 24) & 1) {
               if ((instr >> 21) & 1) {
@@ -53,20 +56,19 @@ char dec_exe_int(int instr, state_t *state, char *mem) {
   return 1;
 }
 
-char dec_exe(int instr, state_t *state, char *mem) {
-  if (instr == HALT_INSTR) return 1;
-  char ret = dec_exe_int(instr, state, mem);
-  state->pc += 4;
+char dec_exe(int instr, state_t *state, char *mem) {//decode and execute
+  if (instr == HALT_INSTR) return 1;//HLT, so stop
+  char ret = dec_exe_int(instr, state, mem);//choose operation
+  state->pc += clock_skip;//update clock
   state->zero = 0;
   if (ret) {
-    fprintf(stderr, "CRASHED! With instr: %x\n", instr);
+    fprintf(stderr, "CRASHED! With instr: %x\n", instr); //error if not HLT but returns 1
   }
   return ret;
 }
 
 state_t execute(char *mem) {
   state_t state = {.pstate = 0x4};  // Zero flag is set initially
-  while (!dec_exe(fetch(&state, mem), &state, mem)) {
-  }
+  while (!dec_exe(fetch(&state, mem), &state, mem)) {}
   return state;
 }
