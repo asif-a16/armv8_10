@@ -27,22 +27,20 @@ char sdt(int instr, state_t *state, char *mem) {
       printf("B: %x\n", sf);
       loc = xn + select_bits(instr, 10, 21) * (sf ? 8 : 4);
       printf("%lx\n", loc);
+    } else if (instr & 1 << 21) {
+      // Register Offset
+      loc = xn + *select_reg(select_bits(instr, 16, 20), state);
     } else {
-      if (instr & 1 << 21) {
-        // Register Offset
-        loc = xn + *select_reg(select_bits(instr, 16, 20), state);
+      // IMPORTANT! I am adding it before applying the actual load / store here.
+      // This is not what it says in the spec, but I dont think it matters. I may be wrong - tom.
+      int simm9 = sign_extend(select_bits(instr, 12, 20), 9);
+      *select_reg(select_bits(instr, 5, 9), state) += simm9;
+      if (instr & 1 << 11) {
+        // Pre-Index
+        loc = xn + simm9;
       } else {
-        // IMPORTANT! I am adding it before applying the actual load / store here.
-        // This is not what it says in the spec, but I dont think it matters. I may be wrong - tom.
-        int simm9 = sign_extend(select_bits(instr, 12, 20), 9);
-        *select_reg(select_bits(instr, 5, 9), state) += simm9;
-        if (instr & 1 << 11) {
-          // Pre-Index
-          loc = xn + simm9;
-        } else {
-          // Post Index
-          loc = xn;
-        }
+        // Post Index
+        loc = xn;
       }
     }
     if (load) {
@@ -53,7 +51,6 @@ char sdt(int instr, state_t *state, char *mem) {
   } else {
     // Load Literal
     long loc = state->pc + sign_extend(select_bits(instr, 5, 23), 19) * 4;
-
     state->reg[rt] = get_at_mem(mem, loc);
   }
   return 0;

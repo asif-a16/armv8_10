@@ -60,5 +60,6 @@ FixedArrayLarge allEndpoints(piece_t *board, int currentPlayer, int prev);
 Move getValidMove(GameState *state);
 void copyBoard(piece_t dest[64], const piece_t src[64]);
 int calculatePos(int rank, char file);
+Move getValidMoveForTest(GameState *state, const char *startSquare, const char *endSquare);
 
 #endif //ARMV8_10_GET_MOVES_H

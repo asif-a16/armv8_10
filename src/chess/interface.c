@@ -9,6 +9,8 @@ int main(void) {
         executeMove(&state, move);
     }
     evaluateGameTermination(&state);
+    char *stateString = state.history.fenPositions[state.history.size - 1];
+    printf("\nCurrent state: %s\n", stateString);
 
     return 0;
 }

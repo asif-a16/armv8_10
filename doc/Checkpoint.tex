@@ -3,28 +3,34 @@
 \usepackage{fullpage}
 
 \begin{document}
-
-\title{ARM Checkpoint... }
-\author{TODO}
+	
+\title{C Project Checkpoint}
+\author{Harry Su, Tom Shtasel, Thames Chinpongpaiboon, Asif Chowdhury}
 
 \maketitle
 
 \section{Group Organisation}
 
-Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-culpa qui officia deserunt mollit anim id est laborum.
+Following an internal discussion, and the fact that we decided on an ambitious part 4, we decided to split our efforts, with Harry and Tom working on parts 1-3 and Thames and Asif to begin part 4 early with the construction of the chess board and move validation.
+
+After each team completed their tasks (Harry and Tom completing the emulator and assembler and Thames and Asif completing the chess game), the teams swapped codebases to review, bugfix and optimise the code. This was carried out in the hopes that a fresh perspective would allow for a better written final program.
+
+Since both sub-teams worked on seperate projects, and only in person, we decided against the use of branches for this phase of the project, and just kept the code on the same repository, but in seperate folders. This allowed us to build strong communication skills during this phase of the project, coordinating with our teammates on exactly what we have pushed to the master branch.
+
+
+\section{reflection and evaluation}
+
+The group is working really well, everyone knows exactly what their tasks are. the efficiency is very good. Despite working on different part of the program, everyone is kept on track with the progress of everyone else.
+In the future, however, where we will need to make programs that need to communicate with each other more, for example part 4, we will need to start to actully use branch in git to prevent merge disaster.
+
+\section{emulator structure}
+
+The specification kindly split the program up into nice chuncks for us to implement. We have a main file with the main function that reads the input and runs the main loop that processes through the entire file. We split up the emulator into the different types of functions as explained in the specification, which are DPI immediate, DPI register, Branching and SDTI. These programs that are designed to process different sorts of instructions are chosen via a switch case structure when analysing the instruction.
+
+The registers of the emulator is in the form of a struct, which makes accessing the registers very easy. The specific registers have their specific names in the struct, whereas the general purpose registers are in the form of a chunk of memory, initialised by malloc.
 
 \section{Implementation Strategies}
 
-Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-culpa qui officia deserunt mollit anim id est laborum.
-
+It will likely be hard to optimise the program as nice as possible. We have already completed part 1 by the time of this report, but we have been having lectures on C whilst we were developing this. There are many places where we can optimise the program futher, such as the use of unions and macros, which we were unaware of previously. That said, the current implementation is not bad, so adding in these updates hopefully will not be too difficult.
+	
 \end{document}
