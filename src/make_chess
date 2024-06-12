@@ -1,0 +1,76 @@
+CROSS_COMPILE = aarch64-none-elf-
+CC = $(CROSS_COMPILE)gcc
+OBJCOPY = $(CROSS_COMPILE)objcopy
+
+# Include STD lib
+CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mcpu=cortex-a53 -fpic -Iemulator -I. -Ichess -Ichess/moveLogic -Iassembler
+
+.SUFFIXES: .c .o
+
+.PHONY: all clean
+
+all: chess
+
+CHESS_OBJS = chess/arrays.o chess/board.o chess/piece_t.o chess/game_end.o \
+	chess/moveLogic/get_moves.o chess/moveLogic/move_validation.o chess/moveLogic/check.o \
+	chess/moveLogic/bishop_moves.o chess/moveLogic/pawn_moves.o chess/moveLogic/rook_moves.o \
+	chess/moveLogic/queen_moves.o chess/moveLogic/knight_moves.o chess/moveLogic/king_moves.o \
+	chess/moveLogic/move_execution.o chess/moveLogic/execute_pawn_move.o chess/checkIfThreeFoldRepetition.o \
+	bare_metal/libc.a
+
+chess: $(CHESS_OBJS) chess/interface.o
+	$(CC) $^ $(LDFLAGS) -o chesslib.a
+
+chess/interface.o: chess/interface.c chess/board.h chess/moveLogic/get_moves.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/arrays.o: chess/arrays.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/board.o: chess/board.c chess/piece_t.h chess/arrays.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/piece_t.o: chess/piece_t.c chess/arrays.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/game_end.o: chess/game_end.c chess/moveLogic/move_execution.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/move_validation.o: chess/moveLogic/move_validation.c chess/arrays.h chess/board.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/get_moves.o: chess/moveLogic/get_moves.c chess/arrays.h chess/board.h chess/moveLogic/bishop_moves.h chess/moveLogic/pawn_moves.h chess/moveLogic/rook_moves.h chess/moveLogic/queen_moves.h chess/moveLogic/knight_moves.h chess/moveLogic/king_moves.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/move_execution.o: chess/moveLogic/move_execution.c chess/moveLogic/get_moves.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/execute_pawn_move.o: chess/moveLogic/execute_pawn_move.c chess/moveLogic/move_execution.h chess/moveLogic/pawn_moves.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/bishop_moves.o: chess/moveLogic/bishop_moves.c chess/arrays.h chess/board.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/pawn_moves.o: chess/moveLogic/pawn_moves.c chess/arrays.h chess/board.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/rook_moves.o: chess/moveLogic/rook_moves.c chess/arrays.h chess/board.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/queen_moves.o: chess/moveLogic/queen_moves.c chess/arrays.h chess/board.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/knight_moves.o: chess/moveLogic/knight_moves.c chess/arrays.h chess/board.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/king_moves.o: chess/moveLogic/king_moves.c chess/arrays.h chess/board.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/moveLogic/check.o: chess/moveLogic/check.c chess/arrays.h chess/board.h chess/moveLogic/get_moves.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+chess/checkIfThreeFoldRepetition.o: chess/checkIfThreeFoldRepetition.c chess/arrays.h chess/board.h chess/moveLogic/get_moves.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	$(RM) chess/*.o chesslib.a
