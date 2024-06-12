@@ -63,7 +63,7 @@ char wide_move(int instr, state_t *state) {
     shift = hw * dp_wide_hw_shift;
     imm16 <<= shift;
   } else {
-    if (hw == 0x1) {
+    if (hw == 0x1) { //view spec
       shift = dp_wide_hw_shift;
       imm16 <<= shift;
     }
@@ -74,7 +74,7 @@ char wide_move(int instr, state_t *state) {
       *select_reg(rd, state) = ~imm16;
       break;
     case 2:
-      *select_reg(rd, state) = imm16;
+      *select_reg(rd, state) = imm16; //use immediate value
       break;
     case 3:
       long first_part = select_bits_long(*select_reg(rd, state), hw * dp_wide_hw_shift + dp_wide_hw_shift, _64_bit_reg_size) << (hw * dp_wide_hw_shift + dp_wide_hw_shift);  // sign may cause problem?
@@ -86,5 +86,5 @@ char wide_move(int instr, state_t *state) {
   if (sf == 0x0) {
     *select_reg(rd, state) &= thirty_two_bit_mask;
   }
-  return 0;
+  return 0;//no errors, return 0
 }

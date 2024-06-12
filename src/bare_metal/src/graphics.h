@@ -1,0 +1,13 @@
+#define BLACK 0x000000
+#define WHITE 0xFFFFFF
+
+#define CHESS_BOARD_BLACK 0x8B4513
+#define CHESS_BOARD_WHITE 0x95e8da
+#define BACKGROUND BLACK
+
+#define RED(rgb) ((((rgb >> 16) & 0xFF) >> 2) << 2)
+#define GREEN(rgb) ((((rgb >> 8) & 0xFF) >> 2) << 2)
+#define BLUE(rgb) (((rgb & 0xFF) >> 2) << 2)
+
+void graphics_init();
+void graphics_refresh();
