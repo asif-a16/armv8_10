@@ -2,8 +2,8 @@ CROSS_COMPILE = aarch64-none-elf-
 CC = $(CROSS_COMPILE)gcc
 OBJCOPY = $(CROSS_COMPILE)objcopy
 
-# Include STD lib
 CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mcpu=cortex-a53 -fpic
+IGNORE_WARNINGS = -fcompare-debug-second -Wno-array-bounds
 LDFLAGS = -T linker.ld -Wl,--no-warn-rwx-segment
 
 OBJ = src/start.o src/gpio.o src/uart.o src/mbox.o src/lfb.o src/delays.o src/spi.o src/graphics.o src/display.o src/led.o src/main.o src/syscalls.o libc.a
@@ -11,7 +11,7 @@ OBJ = src/start.o src/gpio.o src/uart.o src/mbox.o src/lfb.o src/delays.o src/sp
 all: clean kernel8.img
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(IGNORE_WARNINGS) -c $< -o $@
 
 %.o: %.s
 	$(CC) $(CFLAGS) -c $< -o $@

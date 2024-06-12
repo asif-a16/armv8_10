@@ -65,14 +65,26 @@ typedef struct {
   unsigned int cmap_offs;
 } __attribute__((packed)) sfn_t;
 
-void lfb_proprint(int x, int y, char *s, int color) {
+typedef struct string_builder {
+  char buffer[256];
+  int length;
+  int color;
+  int x;
+  int y;
+} string_builder_t;
+
+void print_string(string_builder_t *sb) {
+  char *s = sb->buffer;
+  int x = sb->x;
+  int y = sb->y;
+
   sfn_t *font = (sfn_t *)&_binary_src_font_sfn_start;
   unsigned char *ptr, *chr, *frg;
   unsigned int c;
   unsigned long o, p;
   int i, j, k, l, m, n;
 
-  while (*s) {
+  while (sb->length-- > 0) {
     // UTF-8 to UNICODE code point
     if ((*s & 128) != 0) {
       if (!(*s & 32)) {
@@ -91,15 +103,13 @@ void lfb_proprint(int x, int y, char *s, int color) {
     s++;
     // handle carrige return
     if (c == '\r') {
-      x = 0;
+      x = sb->x;
       continue;
-    } else
-      // new line
-      if (c == '\n') {
-        x = 0;
-        y += font->height;
-        continue;
-      }
+    } else if (c == '\n' || x >= WIDTH - font->width) {
+      x = sb->x;
+      y += font->height;
+      continue;
+    }
     // find glyph, look up "c" in Character Table
     for (ptr = (unsigned char *)font + font->characters_offs, chr = 0, i = 0; i < 0x110000; i++) {
       if (ptr[0] == 0xFF) {
@@ -141,9 +151,9 @@ void lfb_proprint(int x, int y, char *s, int color) {
             m = 1;
           }
           if (*frg & m) {
-            ((unsigned char *)p)[0] = (color >> 16) & 0xFF;  // Red
-            ((unsigned char *)p)[1] = (color >> 8) & 0xFF;   // Green
-            ((unsigned char *)p)[2] = color & 0xFF;          // Blue
+            ((unsigned char *)p)[0] = (sb->color >> 16) & 0b11111100;  // Red
+            ((unsigned char *)p)[1] = (sb->color >> 8) & 0b11111100;   // Green
+            ((unsigned char *)p)[2] = sb->color & 0b11111100;          // Blue
           }
         }
       }
@@ -154,15 +164,58 @@ void lfb_proprint(int x, int y, char *s, int color) {
   }
 }
 
+void string_builder_init(string_builder_t *sb, int x, int y, int color) {
+  sb->length = 0;
+  sb->color = color;
+  sb->x = x;
+  sb->y = y;
+}
+
+void string_builder_append(string_builder_t *sb, char *s) {
+  int i = 0;
+  while (s[i] != '\0') {
+    sb->buffer[sb->length++] = s[i++];
+  }
+}
+
+void string_builder_append_int(string_builder_t *sb, int n) {
+  char buffer[16];
+  int i = 0;
+  while (n > 0) {
+    buffer[i++] = n % 10 + '0';
+    n /= 10;
+  }
+  while (i > 0) {
+    sb->buffer[sb->length++] = buffer[--i];
+  }
+}
+
 void draw_terminal() {
-  int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT; 
+  int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
-  
-  lfb_proprint(board_size + 10, 10, "Current chess game", WHITE);
+
+  string_builder_t sb;
+  string_builder_init(&sb, board_size + 10, 10, WHITE);
+  string_builder_append(&sb, "Current game:\nBoard size:");
+  string_builder_append_int(&sb, board_size);
+  // Example chess game move list
+  string_builder_append(&sb, "\nMove List:");
+  string_builder_append(&sb, "\n1. e4 e5");
+  string_builder_append(&sb, "\n2. Nf3 Nc6");
+  string_builder_append(&sb, "\n3. Bb5 a6");
+  string_builder_append(&sb, "\n4. Ba4 Nf6");
+  string_builder_append(&sb, "\n5. O-O Be7");
+  string_builder_append(&sb, "\n6. Re1 b5");
+  string_builder_append(&sb, "\n7. Bb3 d6");
+  string_builder_append(&sb, "\n8. c3 O-O");
+  string_builder_append(&sb, "\n9. d4 Bg4");
+  string_builder_append(&sb, "\n10. d5 Na5");
+  print_string(&sb);
 }
 
 void graphics_init() {
   disp_init();
+  uart_init();
 
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
   draw_chess_board();
