@@ -30,7 +30,7 @@ void addFenPosition(FenHistory *history, const char *fen) {
 int countFenOccurrences(const FenHistory *history, const char *fen) {
     int count = 0;
     for (int i = 0; i < history->size; i++) {
-        if (strcmp(history->fenPositions[i], fen) == 0) {
+        if (!strcmp(history->fenPositions[i], fen)) {
             count++;
         }
     }
