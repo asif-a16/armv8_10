@@ -21,18 +21,18 @@ char imm_arithmetic(int instr, state_t *state) {
     imm12 <<= dpi_imm_sh_shift;
   }
 
-  long rnval = *select_reg(rn, state); // gets correct register to place results in
-  result = rnval + (opc >> 1 ? -imm12 : imm12); //selects correct option
+  long rnval = *select_reg(rn, state);
+  result = rnval + (opc >> 1 ? -imm12 : imm12);
 
   if (sf == 0) {
-    result = (int)result; //32 bit masking
+    result = (int)result;
   }
 
   if (opc & 0x1) {  // set flag command
     state->pstate = 0;
     state->pstate += ZRO * (result == 0);
     state->pstate += NEG * find_sign(sf, result);
-    if (opc >> 1) { //setting the flags
+    if (opc >> 1) {
       // Sub
       state->pstate += CAR * ((unsigned long)rnval >= (unsigned long)imm12);
       state->pstate += OVF * ((!find_sign(sf, rnval) && find_sign(sf, imm12) && find_sign(sf, result)) || (find_sign(sf, rnval) && !find_sign(sf, imm12) && !find_sign(sf, result)));
@@ -43,15 +43,15 @@ char imm_arithmetic(int instr, state_t *state) {
     }
   }
 
-  if (sf == 0) { // 32 bit mode, masking
+  if (sf == 0) {
     result &= thirty_two_bit_mask;
   }
 
-  *select_reg(rd, state) = result; //puts results in register
-  return 0; //no errors, return 0
+  *select_reg(rd, state) = result;
+  return 0;
 }
 
-char wide_move(int instr, state_t *state) { //wide moves operation
+char wide_move(int instr, state_t *state) {
   int opc = select_bits(instr, opc_start, opc_end);
   int hw = select_bits(instr, hw_start, hw_end);
   long imm16 = select_bits(instr, imm16_start, imm16_end);
@@ -59,7 +59,7 @@ char wide_move(int instr, state_t *state) { //wide moves operation
   int sf = select_bits(instr, dp_sf_start, dp_sf_end);
   int shift;
 
-  if (sf == 0x1) { //view spec
+  if (sf == 0x1) {
     shift = hw * dp_wide_hw_shift;
     imm16 <<= shift;
   } else {
@@ -69,22 +69,22 @@ char wide_move(int instr, state_t *state) { //wide moves operation
     }
   }
 
-  switch (opc) { //chooses mode, ivew spec
+  switch (opc) {
     case 0:
-      *select_reg(rd, state) = ~imm16; //NOT immediate value
+      *select_reg(rd, state) = ~imm16;
       break;
     case 2:
       *select_reg(rd, state) = imm16; //use immediate value
       break;
     case 3:
-      long first_part = select_bits_long(*select_reg(rd, state), hw * dp_wide_hw_shift + dp_wide_hw_shift, _64_bit_reg_size-1) << (hw * dp_wide_hw_shift + dp_wide_hw_shift);  // sign may cause problem?
+      long first_part = select_bits_long(*select_reg(rd, state), hw * dp_wide_hw_shift + dp_wide_hw_shift, _64_bit_reg_size) << (hw * dp_wide_hw_shift + dp_wide_hw_shift);  // sign may cause problem?
       long second_part = select_bits_long(*select_reg(rd, state), 0, hw * dp_wide_hw_shift - 1);
-      *select_reg(rd, state) = first_part + imm16 + second_part; //switches 2 slices of the binary string around.
+      *select_reg(rd, state) = first_part + imm16 + second_part;
       break;
   }
 
   if (sf == 0x0) {
-    *select_reg(rd, state) &= thirty_two_bit_mask; // 32 bit mode, masking
+    *select_reg(rd, state) &= thirty_two_bit_mask;
   }
   return 0;//no errors, return 0
 }

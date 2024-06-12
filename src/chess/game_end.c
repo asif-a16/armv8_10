@@ -20,19 +20,27 @@ void evaluateGameTermination(GameState *state) {
 
     switch (state->endReason) {
         case Checkmate:
-            printf("Game ended by checkmate\n");
+            printf("Game ended in checkmate - ");
+            if(state->currentPlayer) { printf("White wins!"); } else { printf("Black wins!"); }
             break;
         case Stalemate:
-            printf("Game ended by stalemate\n");
+            printf("Game ended in a draw - Stalemate");
             break;
         case InsufficientMaterial:
-            printf("Game ended by insufficient material\n");
+            printf("Game ended in a draw - Insufficient Material");
             break;
         case FiftyMoveRule:
-            printf("Game ended by fifty move rule\n");
+            printf("Game ended in a draw - Fifty Move Rule");
             break;
         case ThreeFoldRepetition:
-            printf("Game ended by three fold repetition\n");
+            printf("Game ended in a draw - Threefold Repetition");
+            break;
+        case Draw:
+            printf("Game ended in a draw - Diplomacy");
+            break;
+        case Resignation:
+            printf("Game ended by resignation - ");
+            if(state->currentPlayer) { printf("White wins!"); } else { printf("Black wins!"); }
             break;
         default:
             break;

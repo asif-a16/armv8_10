@@ -116,8 +116,8 @@ void copyBoard(piece_t dest[64], const piece_t src[64]){
 }
 
 void printCurrentPlayer(GameState *state) {
-    if (state->currentPlayer == WHITE) { printf("Current player is white\n"); }
-    else printf("Current player is black\n");
+    if (state->currentPlayer) { printf("Current player is black\n"); }
+    else printf("Current player is white\n");
 }
 
 Move getValidMove(GameState *state) {
@@ -142,8 +142,25 @@ Move getValidMove(GameState *state) {
 
         bool restart = false;
 
-        char *start_move = getPlayerInput("enter start piece location: ");
+        char *start_move = getPlayerInput("Enter piece's board position, or type '0' to request a draw, or '1' to resign: ");
         printf("\n");
+
+        if (start_move[0] == '0') {
+            char *draw_offer = getPlayerInput("Opponent, do you agree to a draw? '0' for no, '1' for yes: ");
+            printf("\n");
+            if(draw_offer[0] == '1'){
+                state->endReason = Draw;
+                evaluateGameTermination(state);
+                exit(EXIT_SUCCESS);
+            } else {
+                printf("Draw offer declined.\n");
+                continue;
+            }
+        } else if (start_move[0] == '1') {
+            state->endReason = Resignation;
+            evaluateGameTermination(state);
+            exit(EXIT_SUCCESS);
+        }
 
         startFile = start_move[0];
         startRank = start_move[1] - '0';
