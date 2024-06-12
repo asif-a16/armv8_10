@@ -150,14 +150,16 @@ Move getValidMove(GameState *state) {
             printf("\n");
             if(draw_offer[0] == '1'){
                 state->endReason = Draw;
-                return moveResult;
+                evaluateGameTermination(state);
+                exit(EXIT_SUCCESS);
             } else {
                 printf("Draw offer declined.\n");
                 continue;
             }
         } else if (start_move[0] == '1') {
             state->endReason = Resignation;
-            return moveResult;
+            evaluateGameTermination(state);
+            exit(EXIT_SUCCESS);
         }
 
         startFile = start_move[0];

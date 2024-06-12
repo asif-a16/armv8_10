@@ -6,7 +6,6 @@ int main(void) {
     GameState state = initializeGameState();
     while (!hasGameEnded(&state)) {
         Move move = getValidMove(&state);
-        if (hasGameEnded(&state)) { break; }
         executeMove(&state, move);
     }
     evaluateGameTermination(&state);
