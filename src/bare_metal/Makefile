@@ -3,12 +3,12 @@ CC = $(CROSS_COMPILE)gcc
 OBJCOPY = $(CROSS_COMPILE)objcopy
 
 # Include STD lib
-CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mcpu=cortex-a53
+CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mcpu=cortex-a53 -fpic
 LDFLAGS = -T linker.ld -Wl,--no-warn-rwx-segment
 
-OBJ = src/start.o src/gpio.o src/uart.o src/mbox.o src/lfb.o src/delays.o src/spi.o src/graphics.o src/display.o src/led.o src/main.o src/syscalls.o libc.a 
+OBJ = src/start.o src/gpio.o src/uart.o src/mbox.o src/lfb.o src/delays.o src/spi.o src/graphics.o src/display.o src/led.o src/main.o src/syscalls.o libc.a
 
-all: kernel8.img
+all: clean kernel8.img
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -16,8 +16,11 @@ all: kernel8.img
 %.o: %.s
 	$(CC) $(CFLAGS) -c $< -o $@
 
-kernel8.img: $(OBJ)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o kernel8.elf $(OBJ)
+src/font_sfn.o: src/font.sfn
+	$(CROSS_COMPILE)ld -r -b binary -o src/font_sfn.o src/font.sfn
+
+kernel8.img: src/font_sfn.o $(OBJ)
+	$(CC) $(CFLAGS) $(LDFLAGS) -o kernel8.elf src/font_sfn.o $(OBJ)
 	$(OBJCOPY) kernel8.elf -O binary kernel8.img
 
 clean:

@@ -10,6 +10,8 @@
 #define simm9_end 20
 #define rt_start 0
 #define rt_end 4
+#define simm19_start 5
+#define simm19_end 23
 
 
 char sdt(int instruction, state_t *state, char *mem);

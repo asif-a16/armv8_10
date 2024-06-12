@@ -1,7 +1,8 @@
 .global _start
 
 _start:
-    mov sp, 0x200000
+    ldr x1, =stack_top
+    mov sp, x1
     bl main
 .:
     b .

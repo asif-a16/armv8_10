@@ -1,7 +1,8 @@
 #include "delays.h"
+#include "graphics.h"
 #include "led.h"
 #include "spi.h"
-#include "graphics.h"
+#include "uart.h"
 
 int main() {
   spi_init();
