@@ -15,28 +15,21 @@ typedef struct {
 } FixedArraySmall;
 
 typedef struct {
-    int array[MAX_MOVES_BNRK];
-    int size;
-} FixedArrayMedium;
-
-typedef struct {
     int array[MAX_MOVES];
     int size;
 } FixedArray;
 
 typedef struct {
-    int array[MAX];
+    int array[FULL_BOARD_SIZE];
     int size;
 } FixedArrayLarge;
 
 void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
-void initFixedArrayMedium(FixedArrayMedium *fa);
 void initFixedArraySmall(FixedArraySmall *fa);
 void addElement(FixedArray *fa, int element);
 void addElementSmall(FixedArraySmall *fa, int element);
 void mergeArrays(FixedArray *fa1, FixedArray *fa2);
-void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2);
 void printArraySmall(FixedArraySmall *fa);
 void printArray(FixedArray *fa);
 void printArrayLarge(FixedArrayLarge *fa);

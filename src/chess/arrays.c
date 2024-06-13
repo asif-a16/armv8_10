@@ -13,12 +13,7 @@ bool isInArray(FixedArray *fa, int value) {
 }
 
 bool isInLargeArray(FixedArrayLarge *fa, int value) {
-    for (int i = 0; i < fa->size; i++) {
-        if (fa->array[i] == value) {
-            return true;
-        }
-    }
-    return false;
+    return fa->array[value];
 }
 
 void initFixedArray(FixedArray *fa) {
@@ -26,14 +21,13 @@ void initFixedArray(FixedArray *fa) {
 }
 
 void initFixedArrayLarge(FixedArrayLarge *fa) {
-    fa->size = 0;
+    fa->size = 64;
+    for (int i = 0; i < fa->size; i++){
+        fa->array[i] = 0;
+    }
 }
 
 void initFixedArraySmall(FixedArraySmall *fa){
-    fa->size = 0;
-}
-
-void initFixedArrayMedium(FixedArrayMedium *fa){
     fa->size = 0;
 }
 
@@ -48,8 +42,7 @@ void addElement(FixedArray *fa, int element) {
 }
 
 void addElementLarge(FixedArrayLarge *fa, int element) {
-    fa->array[fa->size] = element;
-    fa->size++;
+    fa->array[element] = 1;
 }
 
 void printValidMoves(FixedArray fa) {
@@ -95,15 +88,6 @@ void mergeArrays(FixedArray *fa1, FixedArray *fa2) {
 void cast(FixedArray *fa1, FixedArraySmall *fa2){
     for (int i = 0; i < fa2->size; i++){
         addElement(fa1,fa2->array[i]);
-    }
-}
-
-
-void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2){
-    for (int i = 0; i < fa2->size; i++){
-        if(!isInLargeArray(fa1,fa2->array[i])) {
-            addElementLarge(fa1,fa2->array[i]);
-        }
     }
 }
 
