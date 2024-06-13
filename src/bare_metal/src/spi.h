@@ -16,15 +16,6 @@
 #define SPI0_LTOH ((volatile uint32_t *)(SPI0_BASE + 0x10))
 #define SPI0_DC ((volatile uint32_t *)(SPI0_BASE + 0x14))
 
-// GPIO addresses and macros
-// #define GPIO_BASE (PERIPHERAL_BASE + 0x200000)
-
-// #define GPFSEL1 ((volatile uint32_t *)(GPIO_BASE + 0x04))
-// #define GPFSEL2 ((volatile uint32_t *)(GPIO_BASE + 0x08))
-// #define GPSET0  ((volatile uint32_t *)(GPIO_BASE + 0x1C))
-// #define GPCLR0  ((volatile uint32_t *)(GPIO_BASE + 0x28))
-// #define GPLEV0  ((volatile uint32_t *)(GPIO_BASE + 0x34))
-
 // GPIO pin functions for SPI
 #define GPIO_ALT0 4
 

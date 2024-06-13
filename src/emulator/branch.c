@@ -24,7 +24,7 @@ char branch(int instr, state_t *state) {
       state->pc += sign_extend(simm26, 26) * clock_skip;
       return 0;
     case 1:  // Conditional
-      int simm19 = select_bits(instr, simm19_start, simm19_end)
+      int simm19 = select_bits(instr, simm19_start, simm19_end);
       if ((matches_condition(instr, state) > 0) ^ (instr % 2)) {
         state->pc += sign_extend(simm19, 19) * clock_skip;
       } else {
