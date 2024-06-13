@@ -36,7 +36,7 @@ char sdt(int instr, state_t *state, char *mem) {
     } else {
       // IMPORTANT! I am adding it before applying the actual load / store here.
       // This is not what it says in the spec, but I dont think it matters. I may be wrong - tom.
-      int simm9 = sign_extend(select_bits(instr, simm19_start, simm19_end), 9);
+      int simm9 = sign_extend(select_bits(instr, simm9_start, simm9_end), 9);
       *select_reg(select_bits(instr, xn_bits_start, xn_bits_end), state) += simm9;
       if (instr & (1 << 11)) {
         // Pre-Index
