@@ -19,8 +19,11 @@ all: clean kernel8.img
 src/font_sfn.o: src/font.sfn
 	$(CROSS_COMPILE)ld -r -b binary -o src/font_sfn.o src/font.sfn
 
-kernel8.img: src/font_sfn.o $(OBJ)
-	$(CC) $(CFLAGS) $(LDFLAGS) -o kernel8.elf src/font_sfn.o $(OBJ)
+src/chess_sfn.o: src/chess.sfn
+	$(CROSS_COMPILE)ld -r -b binary -o src/chess_sfn.o src/chess.sfn
+
+kernel8.img: $(OBJ) src/font_sfn.o src/chess_sfn.o
+	$(CC) $(CFLAGS) $(LDFLAGS) -o kernel8.elf $(OBJ) src/font_sfn.o src/chess_sfn.o
 	$(OBJCOPY) kernel8.elf -O binary kernel8.img
 
 clean:

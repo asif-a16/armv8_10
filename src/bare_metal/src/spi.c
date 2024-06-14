@@ -24,15 +24,15 @@ void spi_init(void) {
   *SPI0_CS = SPI0_CS_CS_01;
 }
 
-void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint32_t size) {
-  *SPI0_DLEN = size;
+void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint32_t size_w, uint32_t size_r) {
+  *SPI0_DLEN = size_w;
   *SPI0_CS = (*SPI0_CS & ~SPI0_CS_CS_10 & ~SPI0_CS_CS_01) | chip_select |
              SPI0_CS_CLEAR_RX | SPI0_CS_CLEAR_TX | SPI0_CS_TA;
 
   uint32_t read_count = 0;
   uint32_t write_count = 0;
 
-  while (write_count < size && (*SPI0_CS & SPI0_CS_TXD)) {
+  while (write_count < size_w && (*SPI0_CS & SPI0_CS_TXD)) {
     if (sbuffer) {
       *SPI0_FIFO = *sbuffer++;
     } else {
@@ -41,7 +41,9 @@ void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint
     write_count++;
   }
 
-  while (read_count < size && (*SPI0_CS & SPI0_CS_RXD)) {
+  *SPI0_DLEN = size_r;
+
+  while (read_count < size_r && (*SPI0_CS & SPI0_CS_RXD)) {
     uint32_t data = *SPI0_FIFO;
     if (rbuffer) {
       *rbuffer++ = data;
@@ -53,5 +55,5 @@ void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint
 }
 
 void spi_send(uint8_t chip_select, uint8_t *data, uint32_t size) {
-  spi_send_recv(chip_select, data, 0, size);
+  spi_send_recv(chip_select, data, 0, size, 0);
 }

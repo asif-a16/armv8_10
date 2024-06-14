@@ -3,5 +3,15 @@
 
 #include <stdint.h>
 
+#define LCD_CS 0
+#define TP_CS 1
+
+typedef struct coord_t {
+  uint16_t x;
+  uint16_t y;
+} coord_t;
+
 void disp_init();
 void update(uint8_t *pixels, int x, int y, int w, int h);
+char is_touching();
+coord_t get_touch_pos();

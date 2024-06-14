@@ -12,7 +12,7 @@ void send_command(uint16_t command) {
   uint8_t cmd[2];
   cmd[0] = command >> 8;
   cmd[1] = command & 0xFF;
-  spi_send(0, cmd, 2);
+  spi_send(LCD_CS, cmd, 2);
 }
 
 void send_data(uint16_t data) {
@@ -20,12 +20,13 @@ void send_data(uint16_t data) {
   uint8_t dat[2];
   dat[0] = data >> 8;
   dat[1] = data & 0xFF;
-  spi_send(0, dat, 2);
+  spi_send(LCD_CS, dat, 2);
 }
 
 void disp_init() {
   set_pin_function(25, 1);
   set_pin_function(24, 1);
+  set_pin_function(17, 0);
 
   // Reset the display
   set_gpio(25, 0);
@@ -106,7 +107,7 @@ void disp_init() {
 
   send_command(0x29);  // Display ON
   wait_msec(10000);
-} 
+}
 
 void update(uint8_t *pixels, int x, int y, int w, int h) {
   // Round up the width to ensure we can send two pixels at a time.
@@ -139,13 +140,35 @@ void update(uint8_t *pixels, int x, int y, int w, int h) {
       int pixel_index = (py * WIDTH + px) * 3;
       buffer[0] = pixels[pixel_index + 0];
       buffer[1] = pixels[pixel_index + 1];
-      spi_send(0, buffer, 2);
+      spi_send(LCD_CS, buffer, 2);
       buffer[0] = pixels[pixel_index + 2];
       buffer[1] = pixels[pixel_index + 3];
-      spi_send(0, buffer, 2);
+      spi_send(LCD_CS, buffer, 2);
       buffer[0] = pixels[pixel_index + 4];
       buffer[1] = pixels[pixel_index + 5];
-      spi_send(0, buffer, 2);
+      spi_send(LCD_CS, buffer, 2);
     }
   }
+}
+
+char is_touching() {
+  return !get_gpio(17);
+}
+
+uint16_t read_touch_position(uint8_t command) {
+  uint8_t data[2];
+  spi_send_recv(TP_CS, &command, data, 1, 2);
+  return 1023 - ((data[0] << 2) | (data[1] >> 6));
+  // return 1023 - ((data[0] << 4) | (data[1] >> 4));
+}
+
+#define TP_READ_X 0b10010000  // 0x90
+#define TP_READ_Y 0b11010000  // 0xD0
+
+coord_t get_touch_pos() {
+  coord_t pos;
+  pos.x = read_touch_position(TP_READ_X);
+  wait_cycles(1000);
+  pos.y = read_touch_position(TP_READ_Y);
+  return pos;
 }

@@ -14,7 +14,8 @@
 // This is the font file.
 // It may be found by executing the following command:
 // aarch64-none-elf-readelf -s src/font_sfn.o -W | grep start
-extern unsigned char _binary_src_font_sfn_start;
+extern volatile unsigned char _binary_src_font_sfn_start;
+extern volatile unsigned char _binary_src_chess_sfn_start;
 
 void graphics_init();
 void graphics_refresh();

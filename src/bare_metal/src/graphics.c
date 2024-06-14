@@ -73,12 +73,43 @@ typedef struct string_builder {
   int y;
 } string_builder_t;
 
-void print_string(string_builder_t *sb) {
+void print_string(string_builder_t *sb, int chess) {
   char *s = sb->buffer;
   int x = sb->x;
   int y = sb->y;
 
-  sfn_t *font = (sfn_t *)&_binary_src_font_sfn_start;
+  sfn_t *font = chess ? (sfn_t *)&_binary_src_chess_sfn_start : (sfn_t *)&_binary_src_font_sfn_start;
+  // sfn_t *font = (sfn_t *)&_binary_src_chess_sfn_start;
+  uart_hex((unsigned long int)font);
+  uart_puts("\n");
+  // DEBUG FONT USING uart_puts and uart_hex
+  uart_puts("Font magic: ");
+  uart_hex(font->magic[0]);
+  uart_hex(font->magic[1]);
+  uart_hex(font->magic[2]);
+  uart_hex(font->magic[3]);
+  uart_puts("\n");
+
+  uart_puts("Font charoff: ");
+  uart_hex(font->characters_offs);
+  uart_puts("\n");
+
+  uart_puts("Font type: ");
+  uart_hex(font->type);
+  uart_puts("\n");
+
+  uart_puts("Font features: ");
+  uart_hex(font->features);
+  uart_puts("\n");
+
+  uart_puts("Font width: ");
+  uart_hex(font->width);
+  uart_puts("\n");
+
+  uart_puts("Font height: ");
+  uart_hex(font->height);
+  uart_puts("\n");
+
   unsigned char *ptr, *chr, *frg;
   unsigned int c;
   unsigned long o, p;
@@ -131,6 +162,7 @@ void print_string(string_builder_t *sb) {
         ptr += 6 + ptr[1] * (ptr[0] & 0x40 ? 6 : 5);
       }
     }
+
     if (!chr) continue;
     // uncompress and display fragments
     ptr = chr + 6;
@@ -190,6 +222,14 @@ void string_builder_append_int(string_builder_t *sb, int n) {
   }
 }
 
+void print_piece(int x, int y, int color, char piece) {
+  char *string = "ooo";
+  string_builder_t sb;
+  string_builder_init(&sb, x, y, color);
+  string_builder_append(&sb, string);
+  print_string(&sb, 1);
+}
+
 void draw_terminal() {
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
@@ -210,7 +250,27 @@ void draw_terminal() {
   string_builder_append(&sb, "\n8. c3 O-O");
   string_builder_append(&sb, "\n9. d4 Bg4");
   string_builder_append(&sb, "\n10. d5 Na5");
-  print_string(&sb);
+  print_string(&sb, 0);
+
+  // uart_puts("Printing piece\n");
+  // print_piece(10, 10, WHITE, 0x6F);
+  // uart_puts("Piece printed\n");
+  // uart_puts("Piece printed\n");
+}
+
+void draw_coord(coord_t coord) {
+  int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
+  rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
+
+  string_builder_t sb;
+  string_builder_init(&sb, board_size + 10, 10, WHITE);
+  string_builder_append(&sb, "X:");
+  string_builder_append_int(&sb, coord.x);
+  string_builder_append(&sb, "\nY:");
+  string_builder_append_int(&sb, coord.y);
+
+  print_string(&sb, 0);
+  update(BUFFER, board_size, 0, WIDTH - board_size, 50);
 }
 
 void graphics_init() {
@@ -219,6 +279,13 @@ void graphics_init() {
 
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
   draw_chess_board();
-  draw_terminal();
+  // draw_terminal();
   update(BUFFER, 0, 0, WIDTH, HEIGHT);
+
+  while (1) {
+    // if (is_touching()) {
+      coord_t pos = get_touch_pos();
+      draw_coord(pos);
+    // }
+  }
 }
