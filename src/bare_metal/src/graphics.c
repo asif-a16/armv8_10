@@ -211,6 +211,10 @@ void string_builder_append(string_builder_t *sb, char *s) {
 }
 
 void string_builder_append_int(string_builder_t *sb, int n) {
+  if (n == 0) {
+    sb->buffer[sb->length++] = '0';
+    return;
+  }
   char buffer[16];
   int i = 0;
   while (n > 0) {
@@ -264,7 +268,7 @@ void draw_coord(coord_t coord) {
   string_builder_append_int(&sb, coord.y);
 
   print_string(&sb, 0);
-  update(BUFFER, board_size, 0, WIDTH - board_size, 50);
+  update(BUFFER, board_size, 0, WIDTH - board_size, 70);
 }
 
 void graphics_init() {
@@ -273,7 +277,7 @@ void graphics_init() {
 
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
   draw_chess_board();
-  draw_terminal();
+  // draw_terminal();
   // print_piece(200, 200, WHITE, 0);
   update(BUFFER, 0, 0, WIDTH, HEIGHT);
 
@@ -282,4 +286,5 @@ void graphics_init() {
       coord_t pos = get_touch_pos();
       draw_coord(pos);
     }
-  }
+  // }
+}
