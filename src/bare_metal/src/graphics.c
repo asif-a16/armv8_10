@@ -50,19 +50,19 @@ void draw_chess_board() {
 }
 
 typedef struct {
-  unsigned char magic[4];
-  unsigned int size;
-  unsigned char type;
-  unsigned char features;
-  unsigned char width;
-  unsigned char height;
-  unsigned char baseline;
-  unsigned char underline;
-  unsigned short fragments_offs;
-  unsigned int characters_offs;
-  unsigned int ligature_offs;
-  unsigned int kerning_offs;
-  unsigned int cmap_offs;
+  uint8_t magic[4];         /* SSFN magic bytes */
+  uint32_t size;            /* total size in bytes */
+  uint8_t type;             /* font family and style */
+  uint8_t features;         /* format features and revision */
+  uint8_t width;            /* overall width of the font */
+  uint8_t height;           /* overall height of the font */
+  uint8_t baseline;         /* horizontal baseline in grid pixels */
+  uint8_t underline;        /* position of under line in grid pixels */
+  uint16_t fragments_offs;  /* offset of fragments table */
+  uint32_t characters_offs; /* characters table offset */
+  uint32_t ligature_offs;   /* ligatures table offset */
+  uint32_t kerning_offs;    /* kerning table offset */
+  uint32_t cmap_offs;       /* color map offset */
 } __attribute__((packed)) sfn_t;
 
 typedef struct string_builder {
@@ -236,20 +236,14 @@ void draw_terminal() {
 
   string_builder_t sb;
   string_builder_init(&sb, board_size + 10, 10, WHITE);
-  string_builder_append(&sb, "Current game:\nBoard size:");
-  string_builder_append_int(&sb, board_size);
-  // Example chess game move list
-  string_builder_append(&sb, "\nMove List:");
-  string_builder_append(&sb, "\n1. e4 e5");
-  string_builder_append(&sb, "\n2. Nf3 Nc6");
-  string_builder_append(&sb, "\n3. Bb5 a6");
-  string_builder_append(&sb, "\n4. Ba4 Nf6");
-  string_builder_append(&sb, "\n5. O-O Be7");
-  string_builder_append(&sb, "\n6. Re1 b5");
-  string_builder_append(&sb, "\n7. Bb3 d6");
-  string_builder_append(&sb, "\n8. c3 O-O");
-  string_builder_append(&sb, "\n9. d4 Bg4");
-  string_builder_append(&sb, "\n10. d5 Na5");
+  // string_builder_append(&sb, "Current game:\nBoard size:");
+  string_builder_append_int(&sb, (unsigned long int)&_binary_src_font_sfn_start);
+  string_builder_append(&sb, "\n");
+  uart_puts("Font sfn character offset: ");
+  uart_hex(((sfn_t *)&_binary_src_font_sfn_start)->characters_offs);
+  string_builder_append_int(&sb, ((sfn_t *)&_binary_src_spacing_sfn_start)->characters_offs);
+  string_builder_append(&sb, "\n");
+  string_builder_append_int(&sb, (unsigned long int)&_binary_src_chess_sfn_start);
   print_string(&sb, 0);
 
   // uart_puts("Printing piece\n");
@@ -279,13 +273,14 @@ void graphics_init() {
 
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
   draw_chess_board();
-  // draw_terminal();
+  draw_terminal();
+  // print_piece(200, 200, WHITE, 0);
   update(BUFFER, 0, 0, WIDTH, HEIGHT);
 
   while (1) {
     // if (is_touching()) {
-      coord_t pos = get_touch_pos();
-      draw_coord(pos);
+    // coord_t pos = get_touch_pos();
+    // draw_coord(pos);
     // }
   }
 }

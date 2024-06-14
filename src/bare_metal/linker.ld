@@ -43,4 +43,5 @@ SECTIONS
     __heap_end = .;
     . = . + 0x10000;
     stack_top = .;
+    __end = .;
 }
