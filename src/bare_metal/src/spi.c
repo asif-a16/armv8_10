@@ -44,7 +44,7 @@ void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint
   *SPI0_DLEN = size_r;
 
   while (read_count < size_r && (*SPI0_CS & SPI0_CS_RXD)) {
-    uint32_t data = *SPI0_FIFO;
+    uint16_t data = *SPI0_FIFO;
     if (rbuffer) {
       *rbuffer++ = data;
     }

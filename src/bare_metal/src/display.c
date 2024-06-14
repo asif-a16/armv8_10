@@ -158,17 +158,19 @@ char is_touching() {
 uint16_t read_touch_position(uint8_t command) {
   uint8_t data[2];
   spi_send_recv(TP_CS, &command, data, 1, 2);
-  return 1023 - ((data[0] << 2) | (data[1] >> 6));
-  // return 1023 - ((data[0] << 4) | (data[1] >> 4));
+  return ((((uint16_t)data[0]) << 8) | (((uint16_t) data[1])));
+  // return data[1];
+  // return 1023 - ((data[0] << 2) | (data[1] >> 6));
+  // return ((data[0] << 4) | (data[1] >> 4));
 }
 
-#define TP_READ_X 0b10010000  // 0x90
-#define TP_READ_Y 0b11010000  // 0xD0
+#define TP_READ_Y 0b10010000  // 0x90
+#define TP_READ_X 0b11010000  // 0xD0
 
 coord_t get_touch_pos() {
   coord_t pos;
   pos.x = read_touch_position(TP_READ_X);
-  wait_cycles(1000);
+  wait_cycles(1700);
   pos.y = read_touch_position(TP_READ_Y);
   return pos;
 }

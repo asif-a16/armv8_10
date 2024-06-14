@@ -214,8 +214,8 @@ void string_builder_append_int(string_builder_t *sb, int n) {
   char buffer[16];
   int i = 0;
   while (n > 0) {
-    buffer[i++] = n % 10 + '0';
-    n /= 10;
+    buffer[i++] = n % 2 + '0';
+    n /= 2;
   }
   while (i > 0) {
     sb->buffer[sb->length++] = buffer[--i];
@@ -286,6 +286,5 @@ void graphics_init() {
     // if (is_touching()) {
       coord_t pos = get_touch_pos();
       draw_coord(pos);
-    // }
+    }
   }
-}
