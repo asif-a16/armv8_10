@@ -206,16 +206,16 @@ void print_piece(int x, int y, const int *piece) {
       int px = x + sx;
       int py = y + sy;
       int pixel_index = (py * WIDTH + px) * 3;
-      int piece_index = (sy * 40 + sx) * 3;
+      int piece_index = sy * 40 + sx;
 
       if (piece[piece_index] < BUFFER[pixel_index]) {
         BUFFER[pixel_index] = piece[piece_index];
       }
-      if (piece[piece_index + 1] < BUFFER[pixel_index + 1]) {
-        BUFFER[pixel_index + 1] = piece[piece_index + 1];
+      if (piece[piece_index] < BUFFER[pixel_index + 1]) {
+        BUFFER[pixel_index + 1] = piece[piece_index];
       }
-      if (piece[piece_index + 2] < BUFFER[pixel_index + 2]) {
-        BUFFER[pixel_index + 2] = piece[piece_index + 2];
+      if (piece[piece_index] < BUFFER[pixel_index + 2]) {
+        BUFFER[pixel_index + 2] = piece[piece_index];
       }
     }
   }

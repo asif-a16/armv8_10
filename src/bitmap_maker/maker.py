@@ -13,8 +13,6 @@ def make_bitmap():
       for row in img:
         for pixel in row:
           pixels.append(pixel[0])
-          pixels.append(pixel[1])
-          pixels.append(pixel[2])
       file.write("const static int " + piece.split(".")[0] + "[] = {" + ", ".join(map(str, pixels)) + "};\n")
         
 make_bitmap()
