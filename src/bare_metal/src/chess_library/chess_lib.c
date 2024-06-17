@@ -1,0 +1,201 @@
+#include "chess_lib.h"
+
+void initializeBoard(piece_t array[64]) {
+    int initValues[64] = {
+            3,  2,  4,  1,   5,  4,  2,  3,
+            0,  0,  0,  0,   0,  0,  0,  0,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            16, 16, 16, 16, 16, 16, 16, 16,
+            8,  8,  8,  8,  8,  8,  8,  8,
+            11, 10, 12,  9, 13, 12, 10, 11
+    };
+
+    for (int i = 0; i < 64; i++) {
+        array[i] = initValues[i];
+    }
+}
+
+PieceCounts initialisePieceCounts() {
+    PieceCounts pieces;
+    pieces.total = 32;
+    pieces.knights = pieces.bishops = 4;
+    return pieces;
+}
+
+GameState initializeGameState() {
+    GameState state;
+    piece_t board_array[64];
+    initializeBoard(board_array);
+
+    state.board = board_array;
+    state.currentPlayer = WHITE;
+    state.previousMove = -1;
+    state.wKingHasMoved = state.bKingHasMoved = false;
+    state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
+    state.wWBishopCaptured = state.wBBishopCaptured = state.bWBishopCaptured = state.bBBishopCaptured = false;
+    state.pieces = initialisePieceCounts();
+    state.counter = 0;
+    state.endReason = None;
+    state.isVirtual = false;
+    state.history = initializeFenHistory();
+    state.pieceIsSelected = state.promotePawn = false;
+    state.pieceSelectedPos = -1;
+    return state;
+}
+
+FixedArray get_moves(int pos, GameState *state) {
+
+    FixedArray validmoves;
+    initFixedArray(&validmoves);
+
+    if ((state->board[pos]) & 0b10000) {
+        return validmoves;
+    }
+
+    bool isBlack = (state->board[pos] & 0b1000) != 0;
+    bool isSameColour = isBlack == state->currentPlayer;
+    if (!isSameColour) {
+        return validmoves;
+    }
+
+    FixedArray possibleMoves = getPossibleMoves(state->board, pos, state->previousMove);
+
+    switch (state->board[pos]) {
+        case K: {
+            if (whiteCanCastleShort(state)) { addElement(&possibleMoves, 6); }
+            if (whiteCanCastleLong(state)) { addElement(&possibleMoves, 2); }
+            break;
+        }
+        case k: {
+            if (blackCanCastleShort(state)) { addElement(&possibleMoves, 62); }
+            if (blackCanCastleLong(state)) { addElement(&possibleMoves, 58); }
+            break;
+        }
+        default:
+            break;
+    }
+
+    // executes all possible moves on virtual board and makes sure they don't leave king in check
+    for (int i = 0; i < possibleMoves.size; i++) {
+        if (simulateAndValidateMove(state, pos, possibleMoves)) {
+            addElement(&validmoves,possibleMoves.array[i]);
+        }
+    }
+
+    state->pieceIsSelected = true;
+    state->pieceSelectedPos = pos;
+
+    return validmoves;
+
+}
+
+void updateStateForCapturedPieces(GameState *state, Move move) {
+    switch (state->board[move.endPos]) {
+        case x:
+            state->counter++;
+            return;
+        case B:
+            if (move.endPos % 2) { state->wBBishopCaptured = true; }
+            else state->wWBishopCaptured = true;
+            state->pieces.bishops--;
+            break;
+        case b:
+            if (move.endPos % 2) { state->bWBishopCaptured = true; }
+            else state->bBBishopCaptured = true;
+            state->pieces.bishops--;
+            break;
+        case N:
+        case n:
+            state->pieces.knights--;
+            break;
+        default:
+            break;
+    }
+
+    state->counter = 0;
+    resetFenHistory(&state->history);
+    state->pieces.total--;
+}
+
+void switchPlayer(int *currentPlayer) {
+    *currentPlayer = !(*currentPlayer);
+}
+
+void movePiece(piece_t *board, Move move) {
+    addPiece(board, move.pieceToMove, move.endPos);
+    removePiece(board, move.strtPos);
+}
+
+void resetBoardState(GameState *state) {
+    state->previousMove = -1;
+    state->pieceIsSelected = false;
+}
+
+void executeMove(int endPos, GameState *state, FixedArray *validmoves) {
+
+    if (!isInArray(validmoves,endPos)) {
+        resetBoardState(state);
+        return;
+    }
+
+    Move move;
+    move.endPos = endPos;
+    move.strtPos = state->pieceSelectedPos;
+    move.pieceToMove = state->board[state->pieceSelectedPos];
+
+    updateStateForCapturedPieces(state, move);
+
+    switch (move.pieceToMove) {
+        case P:
+        case p:
+            executePawnMove(state, &move);
+            resetFenHistory(&state->history);
+            state->counter = 0;
+            break;
+        case K:
+            state->previousMove = -1;
+            if (move.endPos == 6 && !(state->wKingHasMoved || state->wHRookHasMoved)) {
+                removePiece(state->board, 7);
+                addPiece(state->board, R, 5);
+            }
+            if (move.endPos == 2 && !(state->wKingHasMoved || state->wARookHasMoved)) {
+                removePiece(state->board, 0);
+                addPiece(state->board, R, 3);
+            }
+            state->wKingHasMoved = true;
+            break;
+        case k:
+            state->previousMove = -1;
+            if (move.endPos == 62 && !(state->bKingHasMoved || state->bHRookHasMoved)) {
+                removePiece(state->board, 63);
+                addPiece(state->board, r, 61);
+            }
+            if (move.endPos == 58 && !(state->bKingHasMoved || state->bARookHasMoved)) {
+                removePiece(state->board, 56);
+                addPiece(state->board, r, 59);
+            }
+            state->bKingHasMoved = true;
+            break;
+        case R:
+            state->previousMove = -1;
+            if (move.strtPos == 7 && !state->wHRookHasMoved) { state->wHRookHasMoved = true; }
+            if (move.strtPos == 0 && !state->wARookHasMoved) { state->wARookHasMoved = true; }
+            break;
+        case r:
+            state->previousMove = -1;
+            if (move.strtPos == 63 && !state->bHRookHasMoved) { state->bHRookHasMoved = true; }
+            if (move.strtPos == 56 && !state->bARookHasMoved) { state->bARookHasMoved = true; }
+            break;
+        default:
+            state->previousMove = -1;
+            break;
+    }
+
+    movePiece(state->board, move);
+    switchPlayer(&(state->currentPlayer));
+    resetBoardState(state);
+}
+
+
