@@ -182,7 +182,6 @@ void string_builder_append(string_builder_t *sb, char *s) {
 }
 
 void string_builder_append_int(string_builder_t *sb, int n) {
-  int base = 2;
   if (n == 0) {
     sb->buffer[sb->length++] = '0';
     return;
@@ -228,7 +227,7 @@ void draw_terminal() {
   // uart_puts("Piece printed\n");
 }
 
-void draw_coord(coord_t coord) {
+void draw_coord(coord_t coord, int* counter) {
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
 

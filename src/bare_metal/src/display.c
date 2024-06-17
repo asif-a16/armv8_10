@@ -29,7 +29,6 @@ void ili9486_read(uint8_t *rbuffer, uint32_t size_r) {
     cmd[1] = 0x0C;
     set_gpio(24, 0);
     spi_send_recv(0, cmd, 0, 2, 0);
-    wait_cycles(100000);
     spi_send_recv(0, 0, rbuffer, 0, size_r);
 }
 
