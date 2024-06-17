@@ -24,9 +24,8 @@ PieceCounts initialisePieceCounts() {
     return pieces;
 }
 
-GameState initializeGameState() {
+GameState initializeGameState(piece_t board_array[64]) {
     GameState state;
-    piece_t board_array[64];
     initializeBoard(board_array);
 
     state.board = board_array;
@@ -150,7 +149,7 @@ void executeMove(int endPos, GameState *state, FixedArray *validmoves) {
     switch (move.pieceToMove) {
         case P:
         case p:
-            executePawnMove(state, &move);
+            executePawnMove(state, &move); // adjust for GUI TODO
             resetFenHistory(&state->history);
             state->counter = 0;
             break;
