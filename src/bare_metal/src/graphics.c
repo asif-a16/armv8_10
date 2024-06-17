@@ -4,6 +4,7 @@
 
 #include "display.h"
 #include "uart.h"
+#include "delays.h"
 
 uint8_t BUFFER[3 * WIDTH * HEIGHT];
 
@@ -79,36 +80,6 @@ void print_string(string_builder_t *sb, int chess) {
   int y = sb->y;
 
   sfn_t *font = chess ? (sfn_t *)&_binary_src_chess_sfn_start : (sfn_t *)&_binary_src_font_sfn_start;
-  // sfn_t *font = (sfn_t *)&_binary_src_chess_sfn_start;
-  uart_hex((unsigned long int)font);
-  uart_puts("\n");
-  // DEBUG FONT USING uart_puts and uart_hex
-  uart_puts("Font magic: ");
-  uart_hex(font->magic[0]);
-  uart_hex(font->magic[1]);
-  uart_hex(font->magic[2]);
-  uart_hex(font->magic[3]);
-  uart_puts("\n");
-
-  uart_puts("Font charoff: ");
-  uart_hex(font->characters_offs);
-  uart_puts("\n");
-
-  uart_puts("Font type: ");
-  uart_hex(font->type);
-  uart_puts("\n");
-
-  uart_puts("Font features: ");
-  uart_hex(font->features);
-  uart_puts("\n");
-
-  uart_puts("Font width: ");
-  uart_hex(font->width);
-  uart_puts("\n");
-
-  uart_puts("Font height: ");
-  uart_hex(font->height);
-  uart_puts("\n");
 
   unsigned char *ptr, *chr, *frg;
   unsigned int c;
@@ -211,6 +182,7 @@ void string_builder_append(string_builder_t *sb, char *s) {
 }
 
 void string_builder_append_int(string_builder_t *sb, int n) {
+  int base = 2;
   if (n == 0) {
     sb->buffer[sb->length++] = '0';
     return;
@@ -256,15 +228,14 @@ void draw_terminal() {
   // uart_puts("Piece printed\n");
 }
 
-void draw_coord(coord_t coord, int* counter) {
+void draw_coord(coord_t coord) {
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
 
   string_builder_t sb;
   string_builder_init(&sb, board_size + 10, 10, WHITE);
-  string_builder_append(&sb, "X:");
   string_builder_append_int(&sb, coord.x);
-  string_builder_append(&sb, "\nY:");
+  string_builder_append(&sb, "\n");
   string_builder_append_int(&sb, coord.y);
   
   string_builder_append(&sb, "\ntouching? - ");

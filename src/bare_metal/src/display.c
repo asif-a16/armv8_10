@@ -23,6 +23,16 @@ void send_data(uint16_t data) {
   spi_send(LCD_CS, dat, 2);
 }
 
+void ili9486_read(uint8_t *rbuffer, uint32_t size_r) {
+    uint8_t cmd[2];
+    cmd[0] = 0x0;
+    cmd[1] = 0x0C;
+    set_gpio(24, 0);
+    spi_send_recv(0, cmd, 0, 2, 0);
+    wait_cycles(100000);
+    spi_send_recv(0, 0, rbuffer, 0, size_r);
+}
+
 void disp_init() {
   set_pin_function(25, 1);
   set_pin_function(24, 1);
@@ -167,10 +177,11 @@ uint16_t read_touch_position(uint8_t command) {
 
 coord_t get_touch_pos() {
   coord_t pos;
-  // pos.x = 0;
-  // pos.y = 0;
-  read_touch_position(TP_READ_X);
-  pos.x = read_touch_position(TP_READ_Y);
-  pos.y = read_touch_position(TP_READ_Y);
+  uint8_t rbuffer[4];
+  ili9486_read(rbuffer, 4);
+  pos.x = ((rbuffer[0] << 8) | rbuffer[1]);
+  pos.y = ((rbuffer[2] << 8) | rbuffer[3]);
+  // pos.x = read_touch_position(TP_READ_X);
+  // pos.y = read_touch_position(TP_READ_Y);
   return pos;
 }
