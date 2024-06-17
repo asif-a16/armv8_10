@@ -2,6 +2,7 @@
 
 #include <stdint.h>
 
+#include "delays.h"
 #include "gpio.h"
 
 void spi_init(void) {
@@ -25,9 +26,10 @@ void spi_init(void) {
 }
 
 void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint32_t size_w, uint32_t size_r) {
-  *SPI0_DLEN = size_w;
+  *SPI0_CLK = chip_select == 0 ? 8 : 1024;
   *SPI0_CS = (*SPI0_CS & ~SPI0_CS_CS_10 & ~SPI0_CS_CS_01) | chip_select |
              SPI0_CS_CLEAR_RX | SPI0_CS_CLEAR_TX | SPI0_CS_TA;
+  *SPI0_CS &= ~SPI0_CS_REN;
 
   uint32_t read_count = 0;
   uint32_t write_count = 0;
@@ -41,7 +43,8 @@ void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint
     write_count++;
   }
 
-  *SPI0_DLEN = size_r;
+  set_gpio(24, 1);
+  *SPI0_CS |= SPI0_CS_REN;
 
   while (read_count < size_r && (*SPI0_CS & SPI0_CS_RXD)) {
     uint16_t data = *SPI0_FIFO;
