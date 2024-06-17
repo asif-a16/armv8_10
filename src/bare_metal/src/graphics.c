@@ -5,6 +5,7 @@
 #include "display.h"
 #include "uart.h"
 #include "delays.h"
+#include "bitmap.h"
 
 uint8_t BUFFER[3 * WIDTH * HEIGHT];
 
@@ -74,12 +75,12 @@ typedef struct string_builder {
   int y;
 } string_builder_t;
 
-void print_string(string_builder_t *sb, int chess) {
+void print_string(string_builder_t *sb) {
   char *s = sb->buffer;
   int x = sb->x;
   int y = sb->y;
 
-  sfn_t *font = chess ? (sfn_t *)&_binary_src_chess_sfn_start : (sfn_t *)&_binary_src_font_sfn_start;
+  sfn_t *font = (sfn_t *)&_binary_src_font_sfn_start;
 
   unsigned char *ptr, *chr, *frg;
   unsigned int c;
@@ -198,34 +199,33 @@ void string_builder_append_int(string_builder_t *sb, int n) {
   }
 }
 
-void print_piece(int x, int y, int color, char piece) {
-  char *string = "ooo";
-  string_builder_t sb;
-  string_builder_init(&sb, x, y, color);
-  string_builder_append(&sb, string);
-  print_string(&sb, 1);
+void print_piece(int x, int y, const int *piece) {
+  // Piece is 40x40 (*3) pixels. Add them to the board.
+  for (int sy = 0; sy < 40; sy++) {
+    for (int sx = 0; sx < 40; sx++) {
+      int px = x + sx;
+      int py = y + sy;
+      int pixel_index = (py * WIDTH + px) * 3;
+      int piece_index = (sy * 40 + sx) * 3;
+
+      if (piece[piece_index] < BUFFER[pixel_index]) {
+        BUFFER[pixel_index] = piece[piece_index];
+      }
+      if (piece[piece_index + 1] < BUFFER[pixel_index + 1]) {
+        BUFFER[pixel_index + 1] = piece[piece_index + 1];
+      }
+      if (piece[piece_index + 2] < BUFFER[pixel_index + 2]) {
+        BUFFER[pixel_index + 2] = piece[piece_index + 2];
+      }
+    }
+  }
 }
 
 void draw_terminal() {
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
 
-  string_builder_t sb;
-  string_builder_init(&sb, board_size + 10, 10, WHITE);
-  // string_builder_append(&sb, "Current game:\nBoard size:");
-  string_builder_append_int(&sb, (unsigned long int)&_binary_src_font_sfn_start);
-  string_builder_append(&sb, "\n");
-  uart_puts("Font sfn character offset: ");
-  uart_hex(((sfn_t *)&_binary_src_font_sfn_start)->characters_offs);
-  string_builder_append_int(&sb, ((sfn_t *)&_binary_src_spacing_sfn_start)->characters_offs);
-  string_builder_append(&sb, "\n");
-  string_builder_append_int(&sb, (unsigned long int)&_binary_src_chess_sfn_start);
-  print_string(&sb, 0);
-
-  // uart_puts("Printing piece\n");
-  // print_piece(10, 10, WHITE, 0x6F);
-  // uart_puts("Piece printed\n");
-  // uart_puts("Piece printed\n");
+  update(BUFFER, board_size, 0, WIDTH - board_size, HEIGHT);
 }
 
 void draw_coord(int* counter) {
@@ -247,7 +247,7 @@ void draw_coord(int* counter) {
   string_builder_append(&sb, "\nc: ");
   string_builder_append_int(&sb, *counter);
 
-  print_string(&sb, 0);
+  print_string(&sb);
   update(BUFFER, board_size, 0, WIDTH - board_size, 70);
 }
 
@@ -256,16 +256,16 @@ void graphics_init() {
   uart_init();
 
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
-  // draw_chess_board();
+  draw_chess_board();
   // draw_terminal();
-  // print_piece(200, 200, WHITE, 0);
-  // update(BUFFER, 0, 0, WIDTH, HEIGHT);
+  print_piece(200, 200, black_bishop);
+  update(BUFFER, 0, 0, WIDTH, HEIGHT);
 
   int counter = 0;
 
-  while (1) {
-    // coord_t pos = get_touch_pos();
-    draw_coord(&counter);
-    counter++;
-  }
+  // while (1) {
+  //   // coord_t pos = get_touch_pos();
+  //   draw_coord(&counter);
+  //   counter++;
+  // }
 }
