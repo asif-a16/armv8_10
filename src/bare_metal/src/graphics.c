@@ -182,6 +182,7 @@ void string_builder_append(string_builder_t *sb, char *s) {
 }
 
 void string_builder_append_int(string_builder_t *sb, int n) {
+  int base = 2;
   if (n == 0) {
     sb->buffer[sb->length++] = '0';
     return;
@@ -189,8 +190,8 @@ void string_builder_append_int(string_builder_t *sb, int n) {
   char buffer[16];
   int i = 0;
   while (n > 0) {
-    buffer[i++] = n % 10 + '0';
-    n /= 10;
+    buffer[i++] = n % base + '0';
+    n /= base;
   }
   while (i > 0) {
     sb->buffer[sb->length++] = buffer[--i];
@@ -229,13 +230,13 @@ void draw_terminal() {
 
 void draw_coord(int* counter) {
 
-  uint8_t rbuffer[4];
+  uint8_t rbuffer[4] = {0xFF, 0xFF, 0xFF, 0xFF};
   ili9486_read(rbuffer, 4);
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
 
   string_builder_t sb;
-  string_builder_init(&sb, board_size + 10, 10, WHITE);
+  string_builder_init(&sb, board_size, 10, WHITE);
   string_builder_append_int(&sb, rbuffer[0] << 8 | rbuffer[1]);
   string_builder_append(&sb, "\n");
   string_builder_append_int(&sb, rbuffer[2] << 8 | rbuffer[3]);
@@ -243,7 +244,7 @@ void draw_coord(int* counter) {
   string_builder_append(&sb, "\ntouching? - ");
   string_builder_append_int(&sb, is_touching());
 
-  string_builder_append(&sb, "\ncounter: ");
+  string_builder_append(&sb, "\nc: ");
   string_builder_append_int(&sb, *counter);
 
   print_string(&sb, 0);
@@ -255,10 +256,10 @@ void graphics_init() {
   uart_init();
 
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
-  draw_chess_board();
+  // draw_chess_board();
   // draw_terminal();
   // print_piece(200, 200, WHITE, 0);
-  update(BUFFER, 0, 0, WIDTH, HEIGHT);
+  // update(BUFFER, 0, 0, WIDTH, HEIGHT);
 
   int counter = 0;
 
