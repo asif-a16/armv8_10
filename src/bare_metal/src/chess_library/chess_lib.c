@@ -129,7 +129,7 @@ void movePiece(piece_t *board, Move move) {
 }
 
 void resetBoardState(GameState *state) {
-    state->previousMove = -1;
+    state->pieceSelectedPos = -1;
     state->pieceIsSelected = false;
 }
 
