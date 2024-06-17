@@ -13,7 +13,7 @@ void led_display_send_command(uint8_t opcode, uint8_t data) {
   cmd[0] = opcode;
   cmd[1] = data;
 
-  spi_send(0, cmd, 2);
+  spi_send(0, cmd, 2, 0);
 }
 
 void led_display_intensity(uint8_t value) {

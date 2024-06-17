@@ -230,7 +230,7 @@ void draw_terminal() {
 
 void draw_coord(int* counter) {
 
-  uint8_t rbuffer[4] = {0};
+  uint8_t rbuffer[4] = {0xFF, 0xFF, 0xFF, 0xFF};
   ili9486_read(rbuffer, 4);
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);

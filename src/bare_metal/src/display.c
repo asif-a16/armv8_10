@@ -8,29 +8,24 @@
 #include "spi.h"
 
 void send_command(uint16_t command) {
-  set_gpio(24, 0);
   uint8_t cmd[2];
   cmd[0] = command >> 8;
   cmd[1] = command & 0xFF;
-  spi_send(LCD_CS, cmd, 2);
+  spi_send(LCD_CS, cmd, 2, 0);
 }
 
 void send_data(uint16_t data) {
-  set_gpio(24, 1);
   uint8_t dat[2];
   dat[0] = data >> 8;
   dat[1] = data & 0xFF;
-  spi_send(LCD_CS, dat, 2);
+  spi_send(LCD_CS, dat, 2, 1);
 }
 
 void ili9486_read(uint8_t *rbuffer, uint32_t size_r) {
     uint8_t cmd[2];
     cmd[0] = 0x0;
     cmd[1] = 0x0C;
-    set_gpio(24, 0);
-    spi_send_recv(0, cmd, 0, 2, 0);
-    set_gpio(24, 1);
-    spi_send_recv(0, 0, rbuffer, 0, size_r);
+    spi_send_recv(LCD_CS, cmd, rbuffer, 4, 0);
 }
 
 void disp_init() {
@@ -142,7 +137,6 @@ void update(uint8_t *pixels, int x, int y, int w, int h) {
   // Send the data!
   uint8_t buffer[2];
   send_command(0x2C);
-  set_gpio(24, 1);
   for (int sy = 0; sy < h; sy++) {
     for (int sx = 0; sx < w; sx += 2) {
       int px = x + sx;
@@ -150,13 +144,13 @@ void update(uint8_t *pixels, int x, int y, int w, int h) {
       int pixel_index = (py * WIDTH + px) * 3;
       buffer[0] = pixels[pixel_index + 0];
       buffer[1] = pixels[pixel_index + 1];
-      spi_send(LCD_CS, buffer, 2);
+      spi_send(LCD_CS, buffer, 2, 1);
       buffer[0] = pixels[pixel_index + 2];
       buffer[1] = pixels[pixel_index + 3];
-      spi_send(LCD_CS, buffer, 2);
+      spi_send(LCD_CS, buffer, 2, 1);
       buffer[0] = pixels[pixel_index + 4];
       buffer[1] = pixels[pixel_index + 5];
-      spi_send(LCD_CS, buffer, 2);
+      spi_send(LCD_CS, buffer, 2, 1);
     }
   }
 }
@@ -167,7 +161,7 @@ char is_touching() {
 
 uint16_t read_touch_position(uint8_t command) {
   uint8_t data[1];
-  spi_send_recv(TP_CS, &command, data, 1, 1);
+  spi_send_recv(TP_CS, &command, data, 1, 0);
   // return ((((uint16_t)data[0]) << 4) | (((uint16_t) data[1])));
   return data[0];
 }
