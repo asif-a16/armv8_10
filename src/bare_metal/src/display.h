@@ -14,4 +14,5 @@ typedef struct coord_t {
 void disp_init();
 void update(uint8_t *pixels, int x, int y, int w, int h);
 char is_touching();
+void ili9486_read(uint8_t *rbuffer, uint32_t size_r);
 coord_t get_touch_pos();

@@ -227,15 +227,18 @@ void draw_terminal() {
   // uart_puts("Piece printed\n");
 }
 
-void draw_coord(coord_t coord, int* counter) {
+void draw_coord(int* counter) {
+
+  uint8_t rbuffer[4];
+  ili9486_read(rbuffer, 4);
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
 
   string_builder_t sb;
   string_builder_init(&sb, board_size + 10, 10, WHITE);
-  string_builder_append_int(&sb, coord.x);
+  string_builder_append_int(&sb, rbuffer[0] << 8 | rbuffer[1]);
   string_builder_append(&sb, "\n");
-  string_builder_append_int(&sb, coord.y);
+  string_builder_append_int(&sb, rbuffer[2] << 8 | rbuffer[3]);
   
   string_builder_append(&sb, "\ntouching? - ");
   string_builder_append_int(&sb, is_touching());
@@ -260,8 +263,8 @@ void graphics_init() {
   int counter = 0;
 
   while (1) {
-    coord_t pos = get_touch_pos();
-    draw_coord(pos,&counter);
+    // coord_t pos = get_touch_pos();
+    draw_coord(&counter);
     counter++;
   }
 }
