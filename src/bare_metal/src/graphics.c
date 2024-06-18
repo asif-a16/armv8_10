@@ -2,10 +2,10 @@
 
 #include <stdint.h>
 
+#include "bitmap.h"
+#include "delays.h"
 #include "display.h"
 #include "uart.h"
-#include "delays.h"
-#include "bitmap.h"
 
 uint8_t BUFFER[3 * WIDTH * HEIGHT];
 
@@ -200,22 +200,24 @@ void string_builder_append_int(string_builder_t *sb, int n) {
 }
 
 void print_piece(int x, int y, const int *piece) {
-  // Piece is 40x40 (*3) pixels. Add them to the board.
-  for (int sy = 0; sy < 40; sy++) {
-    for (int sx = 0; sx < 40; sx++) {
-      int px = x + sx;
-      int py = y + sy;
+  int i = 0;
+  int pos = 0;
+  while (piece[i] != 0) {
+    int count = piece[i++];
+    int color = piece[i++];
+    for (int j = 0; j < count; j++) {
+      int px = x + pos % 40;
+      int py = y + pos / 40;
+      pos++;
       int pixel_index = (py * WIDTH + px) * 3;
-      int piece_index = sy * 40 + sx;
-
-      if (piece[piece_index] < BUFFER[pixel_index]) {
-        BUFFER[pixel_index] = piece[piece_index];
+      if (color < BUFFER[pixel_index]) {
+        BUFFER[pixel_index] = color;
       }
-      if (piece[piece_index] < BUFFER[pixel_index + 1]) {
-        BUFFER[pixel_index + 1] = piece[piece_index];
+      if (color < BUFFER[pixel_index + 1]) {
+        BUFFER[pixel_index + 1] = color;
       }
-      if (piece[piece_index] < BUFFER[pixel_index + 2]) {
-        BUFFER[pixel_index + 2] = piece[piece_index];
+      if (color < BUFFER[pixel_index + 2]) {
+        BUFFER[pixel_index + 2] = color;
       }
     }
   }
@@ -228,8 +230,7 @@ void draw_terminal() {
   update(BUFFER, board_size, 0, WIDTH - board_size, HEIGHT);
 }
 
-void draw_coord(int* counter) {
-
+void draw_coord(int *counter) {
   uint8_t rbuffer[4] = {0xFF, 0xFF, 0xFF, 0xFF};
   ili9486_read(rbuffer, 4);
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
@@ -240,7 +241,7 @@ void draw_coord(int* counter) {
   string_builder_append_int(&sb, rbuffer[0] << 8 | rbuffer[1]);
   string_builder_append(&sb, "\n");
   string_builder_append_int(&sb, rbuffer[2] << 8 | rbuffer[3]);
-  
+
   string_builder_append(&sb, "\ntouching? - ");
   string_builder_append_int(&sb, is_touching());
 
