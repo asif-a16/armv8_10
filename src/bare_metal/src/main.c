@@ -1,4 +1,5 @@
 #include "chess_library/chess_lib.h"
+#include "chess_library/utils/arrays.h"
 #include "delays.h"
 #include "graphics.h"
 #include "uart.h"
@@ -23,6 +24,13 @@ int main() {
   uart_init();
   GameState state;
   initializeGameState(&state);
+
+
+  FixedArray validmoves;
+  initFixedArray(&validmoves);
+  draw_state(&state, &validmoves);
+  graphics_update(0, 0, WIDTH, HEIGHT);
+  wait_msec(1000000);
 
   move(&state, 12, 28);
   move(&state, 52, 36);
