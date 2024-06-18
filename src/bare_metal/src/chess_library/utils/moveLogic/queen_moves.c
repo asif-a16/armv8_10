@@ -1,15 +1,15 @@
 #include "queen_moves.h"
 
-FixedArray qMoves(const piece_t *board, int pos) {
-    FixedArray diagMoves = bMoves(board, pos);
-    FixedArray straightMoves = rMoves(board, pos);
-    mergeArrays(&diagMoves, &straightMoves);
-    return diagMoves;
+void qMoves(FixedArray *validMoves, piece_t *board, int pos) {
+    bMoves(validMoves, board, pos);
+    FixedArray straightMoves;
+    rMoves(&straightMoves, board, pos);
+    mergeArrays(validMoves, &straightMoves);
 }
 
-FixedArraySmall qEndpoints(const piece_t *board, int pos){
-    FixedArraySmall diagMoves = bEndpoints(board, pos);
-    FixedArraySmall straightMoves = rEndpoints(board, pos);
-    mergeSmall(&diagMoves, &straightMoves);
-    return diagMoves;
+void qEndpoints(FixedArraySmall *endpoints, piece_t *board, int pos){
+    bEndpoints(endpoints, board, pos);
+    FixedArraySmall straightEndpoints;
+    rEndpoints(&straightEndpoints, board, pos);
+    mergeSmall(endpoints, &straightEndpoints);
 }

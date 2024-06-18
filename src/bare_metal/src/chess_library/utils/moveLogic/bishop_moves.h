@@ -1,9 +1,9 @@
 #ifndef ARMV8_10_BISHOP_MOVES_H
 #define ARMV8_10_BISHOP_MOVES_H
-#include "move_validation.h"
 #include "../arrays.h"
+#include "move_validation.h"
 
-FixedArray bMoves(const piece_t *board, int pos);
-FixedArraySmall bEndpoints(const piece_t *board, int pos);
+void bMoves(FixedArray *validMoves, piece_t *board, int pos);
+void bEndpoints(FixedArraySmall *endpoints, piece_t *board, int pos);
 
-#endif //ARMV8_10_BISHOP_MOVES_H
+#endif  // ARMV8_10_BISHOP_MOVES_H

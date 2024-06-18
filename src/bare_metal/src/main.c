@@ -8,10 +8,15 @@
 int main() {
   graphics_init();
   uart_init();
-  uart_puts("Hello, World!\n");
-  // GameState state = initializeGameState();
-  uart_puts("Game state initialized\n");
-  // draw_state(&state);
+  GameState state;
+  initializeGameState(&state);
+
+  FixedArray validmoves;
+  get_moves(&validmoves, 12, &state);
+
+  executeMove(28, &state);
+
+  draw_state(&state);
   graphics_update(0, 0, WIDTH, HEIGHT);
 
   return 0;

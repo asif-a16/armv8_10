@@ -11,13 +11,25 @@
 #define GREEN(rgb) ((((rgb >> 8) & 0xFF) >> 2) << 2)
 #define BLUE(rgb) (((rgb & 0xFF) >> 2) << 2)
 
-// #include "chess_library/chess_lib.h"
+#include "chess_library/chess_lib.h"
 
 // This is the font file.
 // It may be found by executing the following command:
 // aarch64-none-elf-readelf -s src/font_sfn.o -W | grep start
 extern volatile unsigned char _binary_src_font_sfn_start;
 
+typedef struct string_builder {
+  char buffer[256];
+  int length;
+  int color;
+  int x;
+  int y;
+} string_builder_t;
+
 void graphics_init();
 void graphics_update(int x, int y, int w, int h);
-// void draw_state(GameState *state);
+void string_builder_init(string_builder_t *sb, int x, int y, int color);
+void string_builder_append(string_builder_t *sb, char *str);
+void string_builder_append_int(string_builder_t *sb, int num);
+void print_string(string_builder_t *SB);
+void draw_state(GameState *state);

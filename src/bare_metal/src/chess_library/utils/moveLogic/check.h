@@ -8,6 +8,6 @@
 bool isInCheck(GameState *state);
 bool hasLegalMoves(GameState state);
 void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state);
-bool simulateAndValidateMove(GameState *state, int startPos, FixedArray possibleMoves);
+bool simulateAndValidateMove(GameState *state, int startPos, FixedArray *possibleMoves);
 
 #endif //ARMV8_10_CHECK_H

@@ -3,7 +3,7 @@
 #include "../arrays.h"
 #include "move_validation.h"
 
-FixedArray rMoves(const piece_t *board, int pos);
-FixedArraySmall rEndpoints(const piece_t *board, int pos);
+void rMoves(FixedArray *validMoves, piece_t *board, int pos);
+void rEndpoints(FixedArraySmall *endpoints, piece_t *board, int pos);
 
 #endif //ARMV8_10_ROOK_MOVES_H

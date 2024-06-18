@@ -2,7 +2,7 @@
 
 #include <stdint.h>
 
-// #include "chess_library/chess_lib.h"
+#include "chess_library/chess_lib.h"
 #include "bitmap.h"
 #include "delays.h"
 #include "display.h"
@@ -68,14 +68,6 @@ typedef struct {
   uint32_t kerning_offs;    /* kerning table offset */
   uint32_t cmap_offs;       /* color map offset */
 } __attribute__((packed)) sfn_t;
-
-typedef struct string_builder {
-  char buffer[256];
-  int length;
-  int color;
-  int x;
-  int y;
-} string_builder_t;
 
 void print_string(string_builder_t *sb) {
   char *s = sb->buffer;
@@ -185,7 +177,7 @@ void string_builder_append(string_builder_t *sb, char *s) {
 }
 
 void string_builder_append_int(string_builder_t *sb, int n) {
-  int base = 2;
+  int base = 10;
   if (n == 0) {
     sb->buffer[sb->length++] = '0';
     return;
@@ -225,39 +217,6 @@ void print_piece(int x, int y, const int *piece) {
   }
 }
 
-void draw_terminal() {
-  int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
-  rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
-
-  update(BUFFER, board_size, 0, WIDTH - board_size, HEIGHT);
-}
-
-void draw_coord(int *counter) {
-  uint32_t rbuffer[3] = {1, 2, 3};
-  ili9486_read(rbuffer, 1);
-  int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
-  rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
-
-  string_builder_t sb;
-  string_builder_init(&sb, board_size, 10, WHITE);
-
-  string_builder_append(&sb, "buffer 1: ");
-  string_builder_append_int(&sb, rbuffer[0]);
-  string_builder_append(&sb, "\nbuffer 2: ");
-  string_builder_append_int(&sb, rbuffer[1]);
-  string_builder_append(&sb, "\nbuffer 3: ");
-  string_builder_append_int(&sb, rbuffer[2]);
-
-  string_builder_append(&sb, "\ntouching? - ");
-  string_builder_append_int(&sb, is_touching());
-
-  string_builder_append(&sb, "\nc: ");
-  string_builder_append_int(&sb, *counter);
-
-  print_string(&sb);
-  update(BUFFER, board_size, 0, WIDTH - board_size, 70);
-}
-
 void graphics_init() {
   spi_init();
   wait_msec(100);
@@ -269,48 +228,57 @@ void graphics_update(int x, int y, int w, int h) {
   update(BUFFER, x, y, w, h);
 }
 
-const int *get_piece(int piece) {
+const int *get_piece(piece_t piece) {
   switch (piece) {
-    case 0:
-      return white_king;
-    case 1:
-      return white_queen;
-    case 2:
-      return white_rook;
-    case 3:
-      return white_bishop;
-    case 4:
-      return white_knight;
-    case 5:
+    case P:
       return white_pawn;
-    case 8:
-      return black_king;
-    case 9:
-      return black_queen;
-    case 10:
-      return black_rook;
-    case 11:
-      return black_bishop;
-    case 12:
-      return black_knight;
-    case 13:
+    case N:
+      return white_knight;
+    case B:
+      return white_bishop;
+    case R:
+      return white_rook;
+    case Q:
+      return white_queen;
+    case K:
+      return white_king;
+    case p:
       return black_pawn;
+    case n:
+      return black_knight;
+    case b:
+      return black_bishop;
+    case r:
+      return black_rook;
+    case q:
+      return black_queen;
+    case k:
+      return black_king;
     default:
       return 0;
   }
 }
 
-// void draw_state(GameState *state) {
-//   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
-//   draw_chess_board();
-//   for (int i = 0; i < 64; i++) {
-//     int x = i % 8;
-//     int y = i / 8;
-//     int piece = state->board[i];
-//     if (piece != 16) {
-//       const int *bitmap = get_piece(piece);
-//       if (bitmap != 0)
-//         print_piece(x * 40, y * 40, bitmap);
-//     }
-//   }
-// }
+void draw_state(GameState *state) {
+  rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
+  draw_chess_board();
+  for (int i = 0; i < 64; i++) {
+    int x = i % 8;
+    int y = 7 - i / 8;
+    int piece = state->board[i];
+    if (piece != 16) {
+      const int *bitmap = get_piece(piece);
+      if (bitmap != 0)
+        print_piece(x * 40, y * 40, bitmap);
+    }
+  }
+  // Draw FEN history
+  string_builder_t sb;
+  string_builder_init(&sb, HEIGHT + 10, 10, WHITE);
+  string_builder_append(&sb, "FEN: ");
+  // for(int i = 0; i < state->history.size; i++) {
+  //   string_builder_append(&sb, state->history.fenPositions[i]);
+  //   string_builder_append(&sb, "\n");
+  // }
+  print_string(&sb);
+}

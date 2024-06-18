@@ -1,122 +1,88 @@
+#include "arrays.h"
+
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "arrays.h"
-#include <stdbool.h>
 
 bool isInArray(FixedArray *fa, int value) {
-    for (int i = 0; i < fa->size; i++) {
-        if (fa->array[i] == value) {
-            return true;
-        }
+  for (int i = 0; i < fa->size; i++) {
+    if (fa->array[i] == value) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
 bool isInLargeArray(FixedArrayLarge *fa, int value) {
-    for (int i = 0; i < fa->size; i++) {
-        if (fa->array[i] == value) {
-            return true;
-        }
+  for (int i = 0; i < fa->size; i++) {
+    if (fa->array[i] == value) {
+      return true;
     }
-    return false;
+  }
+  return false;
 }
 
 void initFixedArray(FixedArray *fa) {
-    fa->size = 0;
+  fa->size = 0;
 }
 
 void initFixedArrayLarge(FixedArrayLarge *fa) {
-    fa->size = 0;
+  fa->size = 0;
 }
 
-void initFixedArraySmall(FixedArraySmall *fa){
-    fa->size = 0;
+void initFixedArraySmall(FixedArraySmall *fa) {
+  fa->size = 0;
 }
 
-void initFixedArrayMedium(FixedArrayMedium *fa){
-    fa->size = 0;
+void initFixedArrayMedium(FixedArrayMedium *fa) {
+  fa->size = 0;
 }
 
-void addElementSmall(FixedArraySmall *fa, int element){
-    fa->array[fa->size] = element;
-    fa->size++;
+void addElementSmall(FixedArraySmall *fa, int element) {
+  fa->array[fa->size] = element;
+  fa->size++;
 }
 
 void addElement(FixedArray *fa, int element) {
-    fa->array[fa->size] = element;
-    fa->size++;
+  fa->array[fa->size] = element;
+  fa->size++;
 }
 
 void addElementLarge(FixedArrayLarge *fa, int element) {
-    fa->array[fa->size] = element;
-    fa->size++;
+  fa->array[fa->size] = element;
+  fa->size++;
 }
-
-// void printValidMoves(FixedArray fa) {
-//     printf("Valid moves: ");
-//     for (int i = 0; i < fa.size; i++) {
-//         printf("%c", (fa.array[i]%8) + 'a');
-//         printf("%d ", fa.array[i]/8 + 1);
-//     }
-//     printf("\n");
-// }
-
-// void printArraySmall(FixedArraySmall *fa){
-//     printf("Array: ");
-//     for (int i = 0; i < fa->size; i++){
-//         printf("%d ",fa->array[i]);
-//     }
-//     printf("\n");
-// }
-
-// void printArray(FixedArray *fa){
-//     printf("Array: ");
-//     for (int i = 0; i < fa->size; i++){
-//         printf("%d ",fa->array[i]);
-//     }
-//     printf("\n");
-// }
-
-// void printArrayLarge(FixedArrayLarge *fa){
-//     printf("Array: ");
-//     for (int i = 0; i < fa->size; i++){
-//         printf("%d ",fa->array[i]);
-//     }
-//     printf("\n");
-// }
-
 
 void mergeArrays(FixedArray *fa1, FixedArray *fa2) {
-    for (int i = 0; i < fa2->size; i++) {
-        addElement(fa1, fa2->array[i]);
-    }
+  for (int i = 0; i < fa2->size; i++) {
+    addElement(fa1, fa2->array[i]);
+  }
 }
 
-void cast(FixedArray *fa1, FixedArraySmall *fa2){
-    for (int i = 0; i < fa2->size; i++){
-        addElement(fa1,fa2->array[i]);
-    }
+void cast(FixedArray *fa1, FixedArraySmall *fa2) {
+  for (int i = 0; i < fa2->size; i++) {
+    addElement(fa1, fa2->array[i]);
+  }
 }
 
-
-void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2){
-    for (int i = 0; i < fa2->size; i++){
-        if(!isInLargeArray(fa1,fa2->array[i])) {
-            addElementLarge(fa1,fa2->array[i]);
-        }
+void unionLarge(FixedArrayLarge *fa1, FixedArray *fa2) {
+  for (int i = 0; i < fa2->size; i++) {
+    if (!isInLargeArray(fa1, fa2->array[i])) {
+      addElementLarge(fa1, fa2->array[i]);
     }
+  }
 }
 
 void mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2) {
-    for (int i = 0; i < fa2->size; i++){
-        addElementSmall(fa1,fa2->array[i]);
-    }
+  for (int i = 0; i < fa2->size; i++) {
+    addElementSmall(fa1, fa2->array[i]);
+  }
 }
 
-void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2){
-    for(int i = 0; i < fa2->size; i++){
-        addElementLarge(fa1,fa2->array[i]);
-    }
+void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2) {
+  for (int i = 0; i < fa2->size; i++) {
+    addElementLarge(fa1, fa2->array[i]);
+  }
 }
 
 /*int compare(const void *a, const void *b) {
@@ -152,14 +118,14 @@ void intersect(int *arr1, int size1, int *arr2, int size2, int *result, int *ret
 }*/
 
 FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2) {
-    FixedArray result;
-    initFixedArray(&result);
+  FixedArray result;
+  initFixedArray(&result);
 
-    for (int i = 0; i < fa1->size; i++) {
-        if (!isInArray(fa2, fa1->array[i])) {
-            addElement(&result, fa1->array[i]);
-        }
+  for (int i = 0; i < fa1->size; i++) {
+    if (!isInArray(fa2, fa1->array[i])) {
+      addElement(&result, fa1->array[i]);
     }
+  }
 
-    return result;
+  return result;
 }

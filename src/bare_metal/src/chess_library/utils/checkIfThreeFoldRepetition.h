@@ -7,8 +7,7 @@
 
 bool checkIfThreeFoldRepetition(GameState *state);
 char* stateStr(GameState *state, char *stateString);
-int countFenOccurrences(const FenHistory *history, const char *fen);
-FenHistory initializeFenHistory();
-void resetFenHistory(FenHistory *history);
+int countFenOccurrences(GameState *state, const char *fen);
+void resetFenHistory(GameState *state);
 
 #endif //ARMV8_10_CHECKIFTHREEFOLDREPETITION_H

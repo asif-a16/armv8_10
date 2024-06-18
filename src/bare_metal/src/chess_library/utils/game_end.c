@@ -15,14 +15,14 @@ bool hasGameEnded(GameState *state) {
 }
 
 bool checkIfInsufficientMaterial(GameState *state) {
-    switch (state->pieces.total) {
+    switch (state->pc_total) {
         case 2:
             return true;
         case 3:
-            return (state->pieces.bishops == 1 || state->pieces.knights == 1);
+            return (state->pc_bishops == 1 || state->pc_knights == 1);
         case 4:
-            return ((state->wWBishopCaptured && state->bWBishopCaptured && state->pieces.bishops == 2) ||
-                    (state->wBBishopCaptured && state->bBBishopCaptured && state->pieces.bishops == 2));
+            return ((state->wWBishopCaptured && state->bWBishopCaptured && state->pc_bishops == 2) ||
+                    (state->wBBishopCaptured && state->bBBishopCaptured && state->pc_bishops == 2));
         default:
             return false;
     }
