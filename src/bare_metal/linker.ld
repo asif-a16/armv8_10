@@ -14,7 +14,7 @@ SECTIONS
         *(.text)
     }
 
-    . = ALIGN(4096);
+    . = ALIGN(65536);
     __text_end = .;
 
     /* Load the data */
@@ -24,7 +24,7 @@ SECTIONS
         *(.data)
     }
 
-    . = ALIGN(4096);
+    . = ALIGN(65536);
     __data_end = .;
 
     /* Load the bss */
@@ -34,14 +34,14 @@ SECTIONS
         *(.bss)
     }
 
-    . = ALIGN(4096);
+    . = ALIGN(65536);
     __bss_end = .;
 
     /* Load the heap and stack */
     __heap_start = .;
-    . = . + 0x10000;
+    . = . + 0x100000;
     __heap_end = .;
-    . = . + 0x10000;
+    . = . + 0x100000;
     stack_top = .;
     __end = .;
 }

@@ -24,8 +24,9 @@ PieceCounts initialisePieceCounts() {
     return pieces;
 }
 
-GameState initializeGameState(piece_t board_array[64]) {
+GameState initializeGameState() {
     GameState state;
+    piece_t board_array[64];
     initializeBoard(board_array);
     Move prevMove;
     prevMove.endPos = prevMove.strtPos = -1;

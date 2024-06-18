@@ -2,9 +2,11 @@
 
 #include <stdint.h>
 
+// #include "chess_library/chess_lib.h"
 #include "bitmap.h"
 #include "delays.h"
 #include "display.h"
+#include "spi.h"
 #include "uart.h"
 
 uint8_t BUFFER[3 * WIDTH * HEIGHT];
@@ -230,23 +232,22 @@ void draw_terminal() {
   update(BUFFER, board_size, 0, WIDTH - board_size, HEIGHT);
 }
 
-void draw_coord(int* counter) {
-
-  uint32_t rbuffer[3] = {1,2,3};
+void draw_coord(int *counter) {
+  uint32_t rbuffer[3] = {1, 2, 3};
   ili9486_read(rbuffer, 1);
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
 
   string_builder_t sb;
   string_builder_init(&sb, board_size, 10, WHITE);
-  
+
   string_builder_append(&sb, "buffer 1: ");
   string_builder_append_int(&sb, rbuffer[0]);
   string_builder_append(&sb, "\nbuffer 2: ");
   string_builder_append_int(&sb, rbuffer[1]);
   string_builder_append(&sb, "\nbuffer 3: ");
   string_builder_append_int(&sb, rbuffer[2]);
-  
+
   string_builder_append(&sb, "\ntouching? - ");
   string_builder_append_int(&sb, is_touching());
 
@@ -258,20 +259,58 @@ void draw_coord(int* counter) {
 }
 
 void graphics_init() {
+  spi_init();
+  wait_msec(100);
   disp_init();
-  uart_init();
-
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
-  draw_chess_board();
-  // draw_terminal();
-  print_piece(200, 200, black_bishop);
-  update(BUFFER, 0, 0, WIDTH, HEIGHT);
-
-  int counter = 0;
-
-  // while (1) {
-  //   // coord_t pos = get_touch_pos();
-  //   draw_coord(&counter);
-  //   counter++;
-  // }
 }
+
+void graphics_update(int x, int y, int w, int h) {
+  update(BUFFER, x, y, w, h);
+}
+
+const int *get_piece(int piece) {
+  switch (piece) {
+    case 0:
+      return white_king;
+    case 1:
+      return white_queen;
+    case 2:
+      return white_rook;
+    case 3:
+      return white_bishop;
+    case 4:
+      return white_knight;
+    case 5:
+      return white_pawn;
+    case 8:
+      return black_king;
+    case 9:
+      return black_queen;
+    case 10:
+      return black_rook;
+    case 11:
+      return black_bishop;
+    case 12:
+      return black_knight;
+    case 13:
+      return black_pawn;
+    default:
+      return 0;
+  }
+}
+
+// void draw_state(GameState *state) {
+//   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
+//   draw_chess_board();
+//   for (int i = 0; i < 64; i++) {
+//     int x = i % 8;
+//     int y = i / 8;
+//     int piece = state->board[i];
+//     if (piece != 16) {
+//       const int *bitmap = get_piece(piece);
+//       if (bitmap != 0)
+//         print_piece(x * 40, y * 40, bitmap);
+//     }
+//   }
+// }

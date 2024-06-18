@@ -58,7 +58,7 @@ typedef struct {
 #include "utils/arrays.h"
 #include "utils/moveLogic/move_validation.h"
 
-GameState initializeGameState(piece_t board_array[64]);
+GameState initializeGameState();
 FixedArray get_moves(int pos, GameState *state);
 void executeMove(int endPos, GameState *state);
 void promotePawn(GameState *state, int chosenPiece);
