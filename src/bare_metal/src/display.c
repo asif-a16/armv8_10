@@ -21,17 +21,20 @@ void send_data(uint16_t data) {
   spi_send(LCD_CS, dat, 2, 1);
 }
 
-void ili9486_read(uint8_t *rbuffer, uint32_t size_r) {
+void ili9486_read(uint32_t *rbuffer, uint32_t size_r) {
     uint8_t cmd[2];
     cmd[0] = 0x0;
     cmd[1] = 0x0C;
-    spi_send_recv(LCD_CS, cmd, rbuffer, 4, 0);
+    spi_send_recv(LCD_CS, cmd, &rbuffer[0], 2, 0);
+    spi_send_recv(LCD_CS, cmd, &rbuffer[1], 2, 1);
+    spi_send_recv(LCD_CS, cmd, &rbuffer[2], 2, 1);
 }
 
 void disp_init() {
   set_pin_function(25, 1);
   set_pin_function(24, 1);
   set_pin_function(17, 0);
+
 
   // Reset the display
   set_gpio(25, 0);

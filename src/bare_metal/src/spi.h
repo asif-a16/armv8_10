@@ -47,7 +47,7 @@
 
 void spi_init(void);
 void spi_send(uint8_t chip_select, uint8_t *data, uint32_t size, int dcx);
-void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint32_t size, int dcx);
+void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint32_t *rbuffer, uint32_t size, int dcx);
 // void dummy_write(uint8_t command);
 // uint8_t dummy_read();
 #endif
