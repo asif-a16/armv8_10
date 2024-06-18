@@ -1,7 +1,7 @@
 #ifndef ARMV8_10_GAME_END_H
 #define ARMV8_10_GAME_END_H
 
-#include "moveLogic/move_execution.h"
+#include "../chess_lib.h"
 #include <stdbool.h>
 
 bool hasGameEnded(GameState *state);

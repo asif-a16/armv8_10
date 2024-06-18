@@ -2,6 +2,7 @@
 #define ARMV8_10_CHESS_LIB_H
 
 #include <stdbool.h>
+#include "utils/piece_t.h"
 
 #define MAX_HISTORY 100
 #define MAX_FEN_SIZE 96
@@ -30,22 +31,6 @@ typedef struct {
     int size;
 } FenHistory;
 
-typedef enum {
-    P = 0,
-    Q = 1,
-    N = 2,
-    R = 3,
-    B = 4,
-    K = 5,
-    p = 8,
-    q,
-    n,
-    r,
-    b,
-    k,
-    x = 16
-} piece_t;
-
 typedef struct {
     int strtPos;
     int endPos;
@@ -69,13 +54,16 @@ typedef struct {
     Move prevPawnMove;
 } GameState;
 
-#include "/utils/checkIfThreeFoldRepetition.h"
-#include "/utils/arrays.h"
-#include "/utils/moveLogic/move_validation.h"
+#include "utils/checkIfThreeFoldRepetition.h"
+#include "utils/arrays.h"
+#include "utils/moveLogic/move_validation.h"
 
 GameState initializeGameState(piece_t board_array[64]);
 FixedArray get_moves(int pos, GameState *state);
-void executeMove(int endPos, GameState *state, FixedArray *validmoves);
+void executeMove(int endPos, GameState *state);
 void promotePawn(GameState *state, int chosenPiece);
+
+// Helpers
+void switchPlayer(int *currentPlayer);
 
 #endif //ARMV8_10_CHESS_LIB_H

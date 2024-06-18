@@ -2,7 +2,6 @@
 #define ARMV8_10_KING_MOVES_H
 
 #include "../arrays.h"
-#include "../board.h"
 #include "../../chess_lib.h"
 
 FixedArray kMoves(piece_t *board, int pos);

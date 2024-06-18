@@ -1,8 +1,8 @@
 #ifndef ARMV8_10_PAWN_MOVES_H
 #define ARMV8_10_PAWN_MOVES_H
 
-#include "../board.h"
 #include "../arrays.h"
+#include "../piece_t.h"
 
 FixedArraySmall pEndpoints(const piece_t *board, int pos, int prev);
 void addEnPassant(int pos, int prev, FixedArraySmall *possibleMoves, piece_t piece);

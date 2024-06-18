@@ -1,5 +1,4 @@
 #include <stdbool.h>
-#include "../board.h"
 #include "../arrays.h"
 #include "get_moves.h"
 #ifndef ARMV8_10_MOVE_VALIDATION_H

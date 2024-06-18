@@ -4,7 +4,6 @@
 #include "moveLogic/check.h"
 #include "moveLogic/get_moves.h"
 #include <stdbool.h>
-#include "interface.h"
 
 bool checkIfThreeFoldRepetition(GameState *state);
 char* stateStr(GameState *state, char *stateString);

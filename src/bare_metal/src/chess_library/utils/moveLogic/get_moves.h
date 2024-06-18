@@ -49,8 +49,8 @@ typedef struct {
     piece_t pieceToMove;
 } Move;*/
 
-#include "../board.h"
-#include "move_execution.h"
+#include "get_moves.h"
+#include "king_moves.h" 
 #include "check.h"
 
 FixedArray getPossibleMoves(piece_t *board, int pos, int prevMove);

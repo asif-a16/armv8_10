@@ -1,9 +1,10 @@
 #include "check.h"
 #include "get_moves.h"
+#include "../../chess_lib.h"
 #include <stdbool.h>
 
 bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer);
-void addKingCastlingMoves(GameState *state, FixedArray *moves, piece_t piece)
+void addKingCastlingMoves(GameState *state, FixedArray *moves, piece_t piece);
 
 bool isInCheck(GameState *state) {
     int currentPlayer = state->currentPlayer;
@@ -64,7 +65,6 @@ void addKingCastlingMoves(GameState *state, FixedArray *moves, piece_t piece) {
 bool simulateAndValidateMove(GameState *state, int startPos, FixedArray possibleMoves) {
     GameState tempState;
     piece_t tempBoard[64];
-    Move tempMove;
 
     for (int j = 0; j < possibleMoves.size; j++) {
         tempState = *state;
@@ -72,11 +72,7 @@ bool simulateAndValidateMove(GameState *state, int startPos, FixedArray possible
         tempState.board = tempBoard;
         tempState.isVirtual = true;
 
-        tempMove.strtPos = startPos;
-        tempMove.pieceToMove = state->board[startPos];
-        tempMove.endPos = possibleMoves.array[j];
-
-        executeMove(&tempState, tempMove);
+        executeMove(possibleMoves.array[j], &tempState);
         switchPlayer(&tempState.currentPlayer);
 
         if (!isInCheck(&tempState)) {

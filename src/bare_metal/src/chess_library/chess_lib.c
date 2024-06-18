@@ -28,7 +28,8 @@ GameState initializeGameState(piece_t board_array[64]) {
     GameState state;
     initializeBoard(board_array);
     Move prevMove;
-    prevMove.endPos = prevMove.strtPos = prevMove.pieceToMove = -1;
+    prevMove.endPos = prevMove.strtPos = -1;
+    prevMove.pieceToMove = x;
 
     state.board = board_array;
     state.currentPlayer = WHITE;
@@ -183,12 +184,12 @@ void promotePawn(GameState *state, int chosenPiece) {
     state->promotePawn = false;
 }
 
-void executeMove(int endPos, GameState *state, FixedArray *validmoves) {
+void executeMove(int endPos, GameState *state) {
 
-    if (!isInArray(validmoves,endPos)) {
-        resetBoardState(state);
-        return;
-    }
+    // if (!isInArray(validmoves,endPos)) {
+    //     resetBoardState(state);
+    //     return;
+    // }
 
     Move move;
     move.endPos = endPos;
