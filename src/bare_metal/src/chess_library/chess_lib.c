@@ -27,6 +27,8 @@ PieceCounts initialisePieceCounts() {
 GameState initializeGameState(piece_t board_array[64]) {
     GameState state;
     initializeBoard(board_array);
+    Move prevMove;
+    prevMove.endPos = prevMove.strtPos = prevMove.pieceToMove = -1;
 
     state.board = board_array;
     state.currentPlayer = WHITE;
@@ -41,6 +43,7 @@ GameState initializeGameState(piece_t board_array[64]) {
     state.history = initializeFenHistory();
     state.pieceIsSelected = state.promotePawn = false;
     state.pieceSelectedPos = -1;
+    state.prevPawnMove = prevMove;
     return state;
 }
 
@@ -132,6 +135,54 @@ void resetBoardState(GameState *state) {
     state->pieceIsSelected = false;
 }
 
+void executePawnMove(GameState *state, Move *move) {
+    bool isFileDifferent = (((move->strtPos) % 8) != ((move->endPos) % 8));
+    if (state->currentPlayer == WHITE) {
+        if ((move->strtPos) >= 8 && (move->strtPos) < 16 && (move->endPos) >= 24 && (move->endPos) < 32) {
+            state->previousMove = move->endPos;
+            return;
+        }
+        bool isEndPosEmpty = positionIsEmpty(state->board, move->endPos);
+
+        if (isFileDifferent && isEndPosEmpty) {
+            removePiece(state->board, move->endPos-8);
+        }
+
+    } else {
+        if ((move->strtPos) >= 48 && (move->strtPos) < 56 && (move->endPos) >= 32 && (move->endPos) < 40) {
+            state->previousMove = move->endPos;
+            return;
+        }
+        bool isEndPosEmpty = positionIsEmpty(state->board, move->endPos);
+
+        if (isFileDifferent && isEndPosEmpty) {
+            removePiece(state->board, move->endPos + 8);
+        }
+
+    }
+
+    // pawn promotion logic
+    if (((move->endPos) >= 0 && (move->endPos) < 8) || ((move->endPos) >= 56 && (move->endPos) < 64)) {
+        state->promotePawn = true;
+        switchPlayer(&(state->currentPlayer)); // will switch back to same player after execute move
+    }
+}
+
+void promotePawn(GameState *state, int chosenPiece) {
+    Move move = state->prevPawnMove;
+
+    move.pieceToMove += chosenPiece;
+    if (state->currentPlayer == BLACK) {
+        move.pieceToMove += 8;
+    }
+
+    movePiece(state->board, move);
+    switchPlayer(&(state->currentPlayer));
+    resetBoardState(state);
+
+    state->promotePawn = false;
+}
+
 void executeMove(int endPos, GameState *state, FixedArray *validmoves) {
 
     if (!isInArray(validmoves,endPos)) {
@@ -149,7 +200,8 @@ void executeMove(int endPos, GameState *state, FixedArray *validmoves) {
     switch (move.pieceToMove) {
         case P:
         case p:
-            executePawnMove(state, &move); // adjust for GUI TODO
+            executePawnMove(state, &move);
+            state->prevPawnMove = move;
             resetFenHistory(&state->history);
             state->counter = 0;
             break;
