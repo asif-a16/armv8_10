@@ -8,7 +8,7 @@
 #define MAX_HISTORY 100
 #define MAX_FEN_SIZE 96
 
-typedef struct {
+/*typedef struct {
     int knights;
     int bishops;
     int total;
@@ -47,7 +47,7 @@ typedef struct {
     int strtPos;
     int endPos;
     piece_t pieceToMove;
-} Move;
+} Move;*/
 
 #include "../board.h"
 #include "move_execution.h"

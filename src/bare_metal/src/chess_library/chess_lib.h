@@ -47,6 +47,12 @@ typedef enum {
 } piece_t;
 
 typedef struct {
+    int strtPos;
+    int endPos;
+    piece_t pieceToMove;
+} Move;
+
+typedef struct {
     piece_t *board;
     int currentPlayer;
     int previousMove;
@@ -60,20 +66,16 @@ typedef struct {
     bool pieceIsSelected;
     bool promotePawn;
     int pieceSelectedPos;
+    Move prevPawnMove;
 } GameState;
-
-typedef struct {
-    int strtPos;
-    int endPos;
-    piece_t pieceToMove;
-} Move;
 
 #include "/utils/checkIfThreeFoldRepetition.h"
 #include "/utils/arrays.h"
 #include "/utils/moveLogic/move_validation.h"
 
-GameState initializeGameState();
+GameState initializeGameState(piece_t board_array[64]);
 FixedArray get_moves(int pos, GameState *state);
 void executeMove(int endPos, GameState *state, FixedArray *validmoves);
+void promotePawn(GameState *state, int chosenPiece);
 
 #endif //ARMV8_10_CHESS_LIB_H

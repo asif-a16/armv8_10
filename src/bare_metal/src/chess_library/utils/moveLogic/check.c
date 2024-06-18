@@ -3,7 +3,7 @@
 #include <stdbool.h>
 
 bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer);
-void addKingCastlingMoves(GameState state, FixedArray *moves, piece_t piece);
+void addKingCastlingMoves(GameState *state, FixedArray *moves, piece_t piece)
 
 bool isInCheck(GameState *state) {
     int currentPlayer = state->currentPlayer;
@@ -33,7 +33,7 @@ bool hasLegalMoves(GameState state) {
         if (currentPiece == x) continue;
         if (!isPieceColorMatchingCurrentPlayer(currentPiece, currentPlayer)) { continue; }
         FixedArray currentPiecePossibleMoves = getPossibleMoves(state.board, i, state.previousMove);
-        addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
+        addKingCastlingMoves(&state, &currentPiecePossibleMoves, currentPiece);
         if (simulateAndValidateMove(&state, i, currentPiecePossibleMoves)) { return true; }
     }
     return false;
@@ -44,7 +44,7 @@ bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer) {
     return currentPlayer == isPieceBlack;
 }
 
-void addKingCastlingMoves(GameState state, FixedArray *moves, piece_t piece) {
+void addKingCastlingMoves(GameState *state, FixedArray *moves, piece_t piece) {
     switch (piece) {
         case K: {
             if (whiteCanCastleShort(state)) { addElement(moves, 6); }
