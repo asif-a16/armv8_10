@@ -1,4 +1,4 @@
-// #include "chess_library/chess_lib.h"
+#include "chess_library/chess_lib.h"
 #include "graphics.h"
 #include "uart.h"
 

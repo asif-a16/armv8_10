@@ -6,15 +6,13 @@ CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mcpu=cortex-a53 -f
 IGNORE_WARNINGS = -fcompare-debug-second -Wno-array-bounds
 LDFLAGS = -T linker.ld -Wl,--no-warn-rwx-segment
 
-MAIN_OBJ = src/start.o src/gpio.o src/uart.o src/mbox.o src/lfb.o src/delays.o src/spi.o src/graphics.o src/display.o src/led.o src/main.o libc.a
+MAIN_SRC = $(wildcard src/*.c)
+MAIN_OBJ = $(MAIN_SRC:.c=.o)
 CHESS_SRC = $(wildcard src/chess_library/utils/moveLogic/*.c) $(wildcard src/chess_library/utils/*.c) $(wildcard src/chess_library/*.c)
 CHESS_OBJ = $(CHESS_SRC:.c=.o)
-OBJ = $(CHESS_OBJ) $(MAIN_OBJ) 
+OBJ = src/start.o $(CHESS_OBJ) $(MAIN_OBJ) libc.a
 
-all: clean print_all_objs kernel8.img
-
-print_all_objs:
-	@echo $(OBJ)
+all: clean kernel8.img
 
 %.o: %.c
 	$(CC) $(CFLAGS) $(IGNORE_WARNINGS) -c $< -o $@
