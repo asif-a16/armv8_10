@@ -6,8 +6,8 @@
 
 #define MAX_HISTORY 100
 #define MAX_FEN_SIZE 96
-#define WHITE 0
-#define BLACK 1
+#define WHITE_PLAYER 0
+#define BLACK_PLAYER 1
 
 typedef struct {
     int knights;

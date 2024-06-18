@@ -4,14 +4,16 @@ OBJCOPY = $(CROSS_COMPILE)objcopy
 
 CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mcpu=cortex-a53 -fpic
 IGNORE_WARNINGS = -fcompare-debug-second -Wno-array-bounds
-LDFLAGS = -T linker.ld -Wl,--no-warn-rwx-segment
+LDFLAGS = -T linker.ld -Wl,--no-warn-rwx-segment -Lsrc/chess_library -l:chess.a
 
-OBJ = src/start.o src/gpio.o src/uart.o src/mbox.o src/lfb.o src/delays.o src/spi.o src/graphics.o src/display.o src/led.o src/main.o src/syscalls.o libc.a
+INCLUDE_PATH = -Isrc/chess_library
+
+OBJ = src/start.o src/gpio.o src/uart.o src/mbox.o src/lfb.o src/delays.o src/spi.o src/graphics.o src/display.o src/led.o src/main.o src/chess_library/chess.a libc.a
 
 all: clean kernel8.img
 
 %.o: %.c
-	$(CC) $(CFLAGS) $(IGNORE_WARNINGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(IGNORE_WARNINGS) $(INCLUDE_PATH) -c $< -o $@
 
 %.o: %.s
 	$(CC) $(CFLAGS) -c $< -o $@

@@ -152,7 +152,7 @@ void addEnPassantFEN(char *str, GameState *state) {
     int rankOffset = 0;
     bool canEnPassant = false;
 
-    if (state->currentPlayer == WHITE) {
+    if (state->currentPlayer == WHITE_PLAYER) {
         bool whitePawnSurround = state->board[prev - 1] == P || state->board[prev + 1] == P;
         if (whitePawnSurround && state->board[prev + 8] == x && state->board[prev + 16] == x) {
             rankOffset = 2;

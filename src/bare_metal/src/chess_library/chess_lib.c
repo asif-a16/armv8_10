@@ -32,7 +32,7 @@ GameState initializeGameState(piece_t board_array[64]) {
     prevMove.pieceToMove = x;
 
     state.board = board_array;
-    state.currentPlayer = WHITE;
+    state.currentPlayer = WHITE_PLAYER;
     state.previousMove = -1;
     state.wKingHasMoved = state.bKingHasMoved = false;
     state.wHRookHasMoved = state.wARookHasMoved = state.bHRookHasMoved = state.bARookHasMoved = false;
@@ -138,7 +138,7 @@ void resetBoardState(GameState *state) {
 
 void executePawnMove(GameState *state, Move *move) {
     bool isFileDifferent = (((move->strtPos) % 8) != ((move->endPos) % 8));
-    if (state->currentPlayer == WHITE) {
+    if (state->currentPlayer == WHITE_PLAYER) {
         if ((move->strtPos) >= 8 && (move->strtPos) < 16 && (move->endPos) >= 24 && (move->endPos) < 32) {
             state->previousMove = move->endPos;
             return;
@@ -173,7 +173,7 @@ void promotePawn(GameState *state, int chosenPiece) {
     Move move = state->prevPawnMove;
 
     move.pieceToMove += chosenPiece;
-    if (state->currentPlayer == BLACK) {
+    if (state->currentPlayer == BLACK_PLAYER) {
         move.pieceToMove += 8;
     }
 

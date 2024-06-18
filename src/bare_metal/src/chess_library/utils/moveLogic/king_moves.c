@@ -4,7 +4,7 @@
 
 bool whiteCanCastleShort(GameState *state) {
     piece_t * board = state->board;
-    FixedArrayLarge enemyMoves = allEndpoints(board, BLACK, state->previousMove);
+    FixedArrayLarge enemyMoves = allEndpoints(board, BLACK_PLAYER, state->previousMove);
     if (!isInLargeArray(&enemyMoves,4) && !isInLargeArray(&enemyMoves,5) && !isInLargeArray(&enemyMoves,6) && !state->wKingHasMoved && !state->wHRookHasMoved && board[7] == R) {
         return (board[5] == x && board[6] == x);
     } else return false;
@@ -12,7 +12,7 @@ bool whiteCanCastleShort(GameState *state) {
 
 bool whiteCanCastleLong(GameState *state) {
     piece_t * board = state->board;
-    FixedArrayLarge enemyMoves = allEndpoints(board, BLACK, state->previousMove);
+    FixedArrayLarge enemyMoves = allEndpoints(board, BLACK_PLAYER, state->previousMove);
     if (!isInLargeArray(&enemyMoves,2) && !isInLargeArray(&enemyMoves,3) && !isInLargeArray(&enemyMoves,4) && !state->wKingHasMoved && !state->wARookHasMoved && board[0] == R) {
         return (board[1] == x && board[2] == x && board[3] == x);
     } else return false;
@@ -20,7 +20,7 @@ bool whiteCanCastleLong(GameState *state) {
 
 bool blackCanCastleShort(GameState *state) {
     piece_t * board = state->board;
-    FixedArrayLarge enemyMoves = allEndpoints(board, WHITE, state->previousMove);
+    FixedArrayLarge enemyMoves = allEndpoints(board, WHITE_PLAYER, state->previousMove);
     if (!isInLargeArray(&enemyMoves,60) && !isInLargeArray(&enemyMoves,61) && !isInLargeArray(&enemyMoves,62) && !state->bKingHasMoved && !state->bHRookHasMoved && board[63] == r) {
         return (board[61] == x && board[62] == x);
     } else return false;
@@ -28,7 +28,7 @@ bool blackCanCastleShort(GameState *state) {
 
 bool blackCanCastleLong(GameState *state) {
     piece_t * board = state->board;
-    FixedArrayLarge enemyMoves = allEndpoints(board, WHITE, state->previousMove);
+    FixedArrayLarge enemyMoves = allEndpoints(board, WHITE_PLAYER, state->previousMove);
     if (!isInLargeArray(&enemyMoves,58) && !isInLargeArray(&enemyMoves,59) && !isInLargeArray(&enemyMoves,60) && !state->bKingHasMoved && !state->bARookHasMoved && board[56] == r) {
         return (board[57] == x && board[58] == x && board[59] == x);
     } else return false;
