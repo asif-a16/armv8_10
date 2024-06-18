@@ -230,18 +230,23 @@ void draw_terminal() {
   update(BUFFER, board_size, 0, WIDTH - board_size, HEIGHT);
 }
 
-void draw_coord(int *counter) {
-  uint8_t rbuffer[4] = {0xFF, 0xFF, 0xFF, 0xFF};
-  ili9486_read(rbuffer, 4);
+void draw_coord(int* counter) {
+
+  uint32_t rbuffer[3] = {1,2,3};
+  ili9486_read(rbuffer, 1);
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
 
   string_builder_t sb;
   string_builder_init(&sb, board_size, 10, WHITE);
-  string_builder_append_int(&sb, rbuffer[0] << 8 | rbuffer[1]);
-  string_builder_append(&sb, "\n");
-  string_builder_append_int(&sb, rbuffer[2] << 8 | rbuffer[3]);
-
+  
+  string_builder_append(&sb, "buffer 1: ");
+  string_builder_append_int(&sb, rbuffer[0]);
+  string_builder_append(&sb, "\nbuffer 2: ");
+  string_builder_append_int(&sb, rbuffer[1]);
+  string_builder_append(&sb, "\nbuffer 3: ");
+  string_builder_append_int(&sb, rbuffer[2]);
+  
   string_builder_append(&sb, "\ntouching? - ");
   string_builder_append_int(&sb, is_touching());
 
