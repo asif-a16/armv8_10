@@ -33,6 +33,7 @@ void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
 void initFixedArrayMedium(FixedArrayMedium *fa);
 void initFixedArraySmall(FixedArraySmall *fa);
+void addElementLarge(FixedArrayLarge *fa, int element);
 void addElement(FixedArray *fa, int element);
 void addElementSmall(FixedArraySmall *fa, int element);
 void mergeArrays(FixedArray *fa1, FixedArray *fa2);

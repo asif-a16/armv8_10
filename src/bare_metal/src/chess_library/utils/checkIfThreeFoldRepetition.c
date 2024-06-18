@@ -1,6 +1,6 @@
 #include "checkIfThreeFoldRepetition.h"
 
-#include <string.h>
+#include "my_string.h"
 
 void addRow(char *strToAddTo, GameState *state, int row) {
   int empty = 0;
@@ -14,23 +14,23 @@ void addRow(char *strToAddTo, GameState *state, int row) {
     if (empty > 0) {
       char emptyCount = '0' + empty;
       char appendCharEmpty[2] = {emptyCount, '\0'};
-      strcat(strToAddTo, appendCharEmpty);
+      my_strcat(strToAddTo, appendCharEmpty);
       empty = 0;
     }
     char pieceChar = getPieceChar(state->board[i + offset]);
     char appendPieceChar[2] = {pieceChar, '\0'};
-    strcat(strToAddTo, appendPieceChar);
+    my_strcat(strToAddTo, appendPieceChar);
   }
   if (empty > 0) {
     char emptyCount = '0' + empty;
     char appendCharEmpty[2] = {emptyCount, '\0'};
-    strcat(strToAddTo, appendCharEmpty);
+    my_strcat(strToAddTo, appendCharEmpty);
   }
 }
 
-void addFenPosition(GameState *state, const char *fen) {
+void addFenPosition(GameState *state, char *fen) {
   if (state->history_size < MAX_HISTORY) {
-    strncpy(state->history[state->history_size].fen, fen, MAX_FEN_SIZE - 1);
+    my_strncpy(state->history[state->history_size].fen, fen, MAX_FEN_SIZE - 2);
     state->history[state->history_size].fen[MAX_FEN_SIZE - 1] = '\0';
     state->history_size++;
   }
@@ -52,7 +52,7 @@ bool checkIfThreeFoldRepetition(GameState *state) {
 int countFenOccurrences(GameState *state, const char *fen) {
   int count = 0;
   for (int i = 0; i < state->history_size; i++) {
-    if (!strcmp(state->history[i].fen, fen)) {
+    if (!my_strcmp(state->history[i].fen, fen)) {
       count++;
     }
   }
@@ -69,7 +69,7 @@ void resetFenHistory(GameState *state) {
 void addPieceFEN(char *str, GameState *state) {
   for (int row = 1; row <= 8; ++row) {
     if (row != 1) {
-      strcat(str, "|");
+      my_strcat(str, "|");
     }
     addRow(str, state, row);
   }
@@ -77,9 +77,9 @@ void addPieceFEN(char *str, GameState *state) {
 
 void addCurrentPlayerFEN(char *strToAddTo, GameState *state) {
   if (state->currentPlayer) {
-    strcat(strToAddTo, "b");
+    my_strcat(strToAddTo, "b");
   } else {
-    strcat(strToAddTo, "w");
+    my_strcat(strToAddTo, "w");
   }
 }
 
@@ -91,30 +91,30 @@ void addCastlingFEN(char *strToAddTo, GameState *state) {
 
   if (!(whiteCanCastleL || whiteCanCastleS || blackCanCastleL || blackCanCastleS)) {
     char appendDash[2] = {'-', '\0'};
-    strcat(strToAddTo, appendDash);
+    my_strcat(strToAddTo, appendDash);
   }
   if (whiteCanCastleS) {
     char appendK[2] = {'K', '\0'};
-    strcat(strToAddTo, appendK);
+    my_strcat(strToAddTo, appendK);
   }
   if (whiteCanCastleL) {
     char appendQ[2] = {'Q', '\0'};
-    strcat(strToAddTo, appendQ);
+    my_strcat(strToAddTo, appendQ);
   }
   if (blackCanCastleS) {
     char append[2] = {'k', '\0'};
-    strcat(strToAddTo, append);
+    my_strcat(strToAddTo, append);
   }
   if (blackCanCastleL) {
     char append[2] = {'q', '\0'};
-    strcat(strToAddTo, append);
+    my_strcat(strToAddTo, append);
   }
 }
 
 void addEnPassantFEN(char *str, GameState *state) {
   int prev = state->previousMove;
   if (prev == -1) {
-    strcat(str, "-");
+    my_strcat(str, "-");
     return;
   }
 
@@ -137,24 +137,24 @@ void addEnPassantFEN(char *str, GameState *state) {
     char file = 'a' + prev % 8;
     char rankChar = '0' + rank;
     char appendSquare[3] = {file, rankChar, '\0'};
-    strcat(str, appendSquare);
+    my_strcat(str, appendSquare);
   } else {
-    strcat(str, "-");
+    my_strcat(str, "-");
   }
 }
 
 char *stateStr(GameState *state, char *stateString) {
   addPieceFEN(stateString, state);
-  strcat(stateString, "|");
+  my_strcat(stateString, "|");
 
   addCurrentPlayerFEN(stateString, state);
-  strcat(stateString, "|");
+  my_strcat(stateString, "|");
 
   addCastlingFEN(stateString, state);
-  strcat(stateString, "|");
+  my_strcat(stateString, "|");
 
   addEnPassantFEN(stateString, state);
-  strcat(stateString, "|");
+  my_strcat(stateString, "|");
 
   return stateString;
 }

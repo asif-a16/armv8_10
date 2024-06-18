@@ -3,6 +3,7 @@
 #include <stdint.h>
 
 #include "chess_library/chess_lib.h"
+#include "chess_library/utils/arrays.h"
 #include "bitmap.h"
 #include "delays.h"
 #include "display.h"
@@ -32,7 +33,7 @@ void rect(int x, int y, int w, int h, int color) {
   }
 }
 
-void draw_chess_board() {
+void draw_chess_board(FixedArray *validmoves) {
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;  // choose the smaller dimension
   int square_size = board_size / 8;                    // each square size
   int board_pixel_size = square_size * 8;              // total size of the chess board in pixels
@@ -45,10 +46,18 @@ void draw_chess_board() {
   for (int y = 0; y < 8; y++) {
     for (int x = 0; x < 8; x++) {
       // determine color of the square (black or white)
-      int color = ((x + y) % 2 == 0) ? CHESS_BOARD_WHITE : CHESS_BOARD_BLACK;
+      // int color = ((x + y) % 2 == 0) ? CHESS_BOARD_WHITE : CHESS_BOARD_BLACK;
+      int pos = (7 - y) * 8 + x;
+      int color = !((x + y) % 2);
+      int final_color;
+      if (isInArray(validmoves, pos)) {
+        final_color = color ? CHESS_BOARD_WHITE_VALID : CHESS_BOARD_BLACK_VALID;
+      } else {
+        final_color = color ? CHESS_BOARD_WHITE : CHESS_BOARD_BLACK;
+      }
 
       // blit each square
-      rect(start_x + x * square_size, start_y + y * square_size, square_size, square_size, color);
+      rect(start_x + x * square_size, start_y + y * square_size, square_size, square_size, final_color);
     }
   }
 }
@@ -259,9 +268,9 @@ const int *get_piece(piece_t piece) {
   }
 }
 
-void draw_state(GameState *state) {
+void draw_state(GameState *state, FixedArray *validmoves) {
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
-  draw_chess_board();
+  draw_chess_board(validmoves);
   for (int i = 0; i < 64; i++) {
     int x = i % 8;
     int y = 7 - i / 8;
@@ -275,10 +284,16 @@ void draw_state(GameState *state) {
   // Draw FEN history
   string_builder_t sb;
   string_builder_init(&sb, HEIGHT + 10, 10, WHITE);
-  string_builder_append(&sb, "FEN: ");
-  // for(int i = 0; i < state->history.size; i++) {
-  //   string_builder_append(&sb, state->history.fenPositions[i]);
-  //   string_builder_append(&sb, "\n");
-  // }
+  string_builder_append(&sb, "FEN:\n");
+  for(int i = 0; i < state->history_size; i++) {
+    string_builder_append_int(&sb, i);
+    string_builder_append(&sb, ": ");
+    string_builder_append(&sb, state->history[i].fen);
+    string_builder_append(&sb, "\n");
+  }
+  string_builder_append(&sb, "Game: ");
+  string_builder_append_int(&sb, state->endReason);
+  string_builder_append(&sb, "\nCurrent player: ");
+  string_builder_append_int(&sb, state->currentPlayer);
   print_string(&sb);
 }

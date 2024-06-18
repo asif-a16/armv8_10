@@ -6,7 +6,8 @@
 #include "../../chess_lib.h"
 
 bool isInCheck(GameState *state);
-bool hasLegalMoves(GameState state);
+bool hasLegalMoves(GameState *state);
+void getLegalMoves(GameState *state, FixedArrayLarge *enemyMoves);
 void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state);
 bool simulateAndValidateMove(GameState *state, int startPos, FixedArray *possibleMoves);
 

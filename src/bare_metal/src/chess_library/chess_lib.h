@@ -59,6 +59,7 @@ typedef struct {
 void initializeGameState(GameState *state);
 void get_moves(FixedArray *validmoves, int pos, GameState *state);
 void executeMove(int endPos, GameState *state);
+void updatePostMove(GameState *state);
 void promotePawn(GameState *state, int chosenPiece);
 
 // Helpers

@@ -5,7 +5,6 @@
 #include "../../../delays.h"
 #include "../../chess_lib.h"
 #include "get_moves.h"
-#include "../../../graphics.h"
 
 bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer);
 void addKingCastlingMoves(GameState *state, FixedArray *moves, piece_t piece);
@@ -30,25 +29,47 @@ bool isInCheck(GameState *state) {
   return isInLargeArray(&enemyMoves, kingPos);
 }
 
-bool hasLegalMoves(GameState state) {
-  int currentPlayer = state.currentPlayer;
-  piece_t *board = state.board;
+bool hasLegalMoves(GameState *state) {
+  int currentPlayer = state->currentPlayer;
+  piece_t *board = state->board;
   piece_t currentPiece;
 
   for (int i = 0; i < 64; i++) {
+    wait_cycles(1);
     currentPiece = board[i];
     if (currentPiece == x) continue;
     if (!isPieceColorMatchingCurrentPlayer(currentPiece, currentPlayer)) {
       continue;
     }
     FixedArray currentPiecePossibleMoves;
-    getPossibleMoves(&currentPiecePossibleMoves, state.board, i, state.previousMove);
-    addKingCastlingMoves(&state, &currentPiecePossibleMoves, currentPiece);
-    if (simulateAndValidateMove(&state, i, &currentPiecePossibleMoves)) {
+    getPossibleMoves(&currentPiecePossibleMoves, state->board, i, state->previousMove);
+    addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
+    if (simulateAndValidateMove(state, i, &currentPiecePossibleMoves)) {
       return true;
     }
   }
   return false;
+}
+
+void getLegalMoves(GameState *state, FixedArrayLarge *enemyMoves) {
+  initFixedArrayLarge(enemyMoves);
+  int currentPlayer = state->currentPlayer;
+  piece_t *board = state->board;
+
+  for (int i = 0; i < 64; i++) {
+    wait_cycles(1);
+    piece_t currentPiece = board[i];
+    if (currentPiece == x) continue;
+    if (!isPieceColorMatchingCurrentPlayer(currentPiece, currentPlayer)) {
+      continue;
+    }
+    FixedArray currentPiecePossibleMoves;
+    getPossibleMoves(&currentPiecePossibleMoves, state->board, i, state->previousMove);
+    addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
+    if (simulateAndValidateMove(state, i, &currentPiecePossibleMoves)) {
+      addElementLarge(enemyMoves, i);
+    }
+  }
 }
 
 bool isPieceColorMatchingCurrentPlayer(piece_t piece, int currentPlayer) {
@@ -97,9 +118,12 @@ bool simulateAndValidateMove(GameState *state, int startPos, FixedArray *possibl
 }
 
 void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state) {
-  if (hasLegalMoves(*state)) return;
-  if (isInCheck(state)) {
-    state->endReason++;
+  bool hasmoves = hasLegalMoves(state);
+  bool incheck = isInCheck(state);
+
+  if (incheck && !hasmoves) {
+    state->endReason = Checkmate;
+  } else if (!incheck && !hasmoves) {
+    state->endReason = Stalemate;
   }
-  state->endReason++;
 }

@@ -3,6 +3,8 @@
 
 #define CHESS_BOARD_BLACK 0x8B4513
 #define CHESS_BOARD_WHITE 0x95e8da
+#define CHESS_BOARD_WHITE_VALID 0xcdd26a
+#define CHESS_BOARD_BLACK_VALID 0xaaa23a
 #define BACKGROUND BLACK
 
 #define TEXT_NORMAL WHITE
@@ -32,4 +34,4 @@ void string_builder_init(string_builder_t *sb, int x, int y, int color);
 void string_builder_append(string_builder_t *sb, char *str);
 void string_builder_append_int(string_builder_t *sb, int num);
 void print_string(string_builder_t *SB);
-void draw_state(GameState *state);
+void draw_state(GameState *state, FixedArray *validmoves);

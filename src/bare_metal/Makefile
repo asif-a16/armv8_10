@@ -3,7 +3,7 @@ CC = $(CROSS_COMPILE)gcc
 OBJCOPY = $(CROSS_COMPILE)objcopy
 
 CFLAGS = -Wall -O2 -g -nostartfiles -nostdlib -ffreestanding -mcpu=cortex-a53 -fpic
-IGNORE_WARNINGS = -fcompare-debug-second -Wno-array-bounds
+IGNORE_WARNINGS = -fcompare-debug-second -Wno-array-bounds -Wno-aggressive-loop-optimizations
 LDFLAGS = -T linker.ld -Wl,--no-warn-rwx-segment
 
 MAIN_SRC = $(wildcard src/*.c)

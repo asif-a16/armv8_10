@@ -1,7 +1,8 @@
 #include "chess_lib.h"
 
 #include "../delays.h"
-#include <string.h>
+#include "utils/game_end.h"
+#include "utils/my_string.h"
 
 void initializeGameState(GameState *state) {
   int initValues[64] = {
@@ -68,11 +69,7 @@ void copyGameState(GameState *to, GameState *from) {
   to->counter = from->counter;
   to->endReason = from->endReason;
   to->isVirtual = from->isVirtual;
-  to->history_size = from->history_size;
-  for (int i = 0; i < MAX_HISTORY; i++) {
-    wait_cycles(1);
-    strcpy(to->history[i].fen, from->history[i].fen);
-  }
+  to->history_size = 0;
   to->pieceIsSelected = from->pieceIsSelected;
   to->promotePawn = from->promotePawn;
   to->pieceSelectedPos = from->pieceSelectedPos;
@@ -224,7 +221,6 @@ void promotePawn(GameState *state, int chosenPiece) {
 }
 
 void executeMove(int endPos, GameState *state) {
-
   Move move;
   move.endPos = endPos;
   move.strtPos = state->pieceSelectedPos;
@@ -286,8 +282,11 @@ void executeMove(int endPos, GameState *state) {
       state->previousMove = -1;
       break;
   }
-
   movePiece(state->board, &move);
   switchPlayer(&(state->currentPlayer));
   resetBoardState(state);
+}
+
+void updatePostMove(GameState *state) {
+  hasGameEnded(state);
 }
