@@ -168,9 +168,9 @@ coord_t get_touch_pos() {
   pos.x = 0;
   pos.y = 0;
   uint8_t data[4] = {0xFF, 0xFF, 0xFF, 0xFF};
-  uint8_t cmd1[1] = {0b11010000};  // Read Y
-  uint8_t cmd1[1] = {0b01010000};  // Read X
-  spi_send_recv(TP_CS, cmd1, data, 4, 4);
-  pos.x = data[1] << 5 | data[2] & 0x1F;
+  uint8_t cmd1[1] = {0b10010000};  // Read Y
+  // uint8_t cmd1[1] = {0b01010000};  // Read X
+  spi_send_recv(TP_CS, cmd1, data, 3, 4);
+  pos.x = data[1] << 3 | data[2] & 0x1F;
   return pos;
 }
