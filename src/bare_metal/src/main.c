@@ -1,7 +1,9 @@
 #include "chess_library/chess_lib.h"
 #include "chess_library/utils/arrays.h"
 #include "delays.h"
+#include "display.h"
 #include "graphics.h"
+#include "input.h"
 #include "uart.h"
 
 #define WIDTH 480
@@ -25,20 +27,41 @@ int main() {
   GameState state;
   initializeGameState(&state);
 
-
   FixedArray validmoves;
   initFixedArray(&validmoves);
+
+  FixedArray previousvalidmoves;
+  initFixedArray(&previousvalidmoves);
+
   draw_state(&state, &validmoves);
   graphics_update(0, 0, WIDTH, HEIGHT);
-  wait_msec(1000000);
 
-  move(&state, 12, 28);
-  move(&state, 52, 36);
-  move(&state, 5, 26);
-  move(&state, 51, 43);
-  move(&state, 3, 39);
-  move(&state, 57, 42);
-  move(&state, 39, 53);
+  int square_size = (WIDTH < HEIGHT) ? WIDTH / 8 : HEIGHT / 8;
+
+  // while (1) {
+  int start = -1;
+  while (start == -1) {
+    int p = await_chess_input();
+    string_builder_t sb;
+    string_builder_init(&sb, 0, 0, 0xFF0000);
+    string_builder_append_int(&sb, p);
+    rect(0, 0, 50, 20, 0x000000);
+    print_string(&sb);
+    graphics_update(0, 0, 50, 20);
+    // get_moves(&validmoves, p, &state);
+    // if (validmoves.size > 0) {
+    //   start = p;
+    // }
+  }
+  draw_state(&state, &validmoves);
+  FixedArray diff;
+  symmetricDifference(&diff, &validmoves, &previousvalidmoves);
+  for (int i = 0; i < diff.size; i++) {
+    rect((diff.array[i] % 8) * square_size, (diff.array[i] / 8) * square_size, square_size, square_size, 0xFF0000);
+    graphics_update((diff.array[i] % 8) * square_size, (diff.array[i] / 8) * square_size, square_size, square_size);
+  }
+
+  // }
 
   return 0;
 }

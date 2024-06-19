@@ -85,6 +85,20 @@ void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2) {
   }
 }
 
+void symmetricDifference(FixedArray *res, FixedArray *a, FixedArray *b) {
+  initFixedArray(res);
+  for (int i = 0; i < a->size; i++) {
+    if (!isInArray(b, a->array[i])) {
+      addElement(res, a->array[i]);
+    }
+  }
+  for (int i = 0; i < b->size; i++) {
+    if (!isInArray(a, b->array[i])) {
+      addElement(res, b->array[i]);
+    }
+  }
+}
+
 /*int compare(const void *a, const void *b) {
     return (*(int*)a - *(int*)b);
 }

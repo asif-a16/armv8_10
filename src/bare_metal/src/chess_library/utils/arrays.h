@@ -8,25 +8,24 @@
 #define MAX 112
 #include <stdbool.h>
 
-
 typedef struct {
-    int array[MAX_ENDPOINTS];
-    int size;
+  int array[MAX_ENDPOINTS];
+  int size;
 } FixedArraySmall;
 
 typedef struct {
-    int array[MAX_MOVES_BNRK];
-    int size;
+  int array[MAX_MOVES_BNRK];
+  int size;
 } FixedArrayMedium;
 
 typedef struct {
-    int array[MAX_MOVES];
-    int size;
+  int array[MAX_MOVES];
+  int size;
 } FixedArray;
 
 typedef struct {
-    int array[MAX];
-    int size;
+  int array[MAX];
+  int size;
 } FixedArrayLarge;
 
 void initFixedArrayLarge(FixedArrayLarge *fa);
@@ -47,6 +46,7 @@ bool isInLargeArray(FixedArrayLarge *fa, int value);
 void cast(FixedArray *fa1, FixedArraySmall *fa2);
 void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2);
 void mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2);
+void symmetricDifference(FixedArray *res, FixedArray *a, FixedArray *b);
 FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2);
 
 #endif

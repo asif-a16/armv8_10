@@ -1,0 +1,1 @@
+int await_chess_input();

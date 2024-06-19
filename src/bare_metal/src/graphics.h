@@ -30,6 +30,7 @@ typedef struct string_builder {
 
 void graphics_init();
 void graphics_update(int x, int y, int w, int h);
+void rect(int x, int y, int w, int h, int color);
 void string_builder_init(string_builder_t *sb, int x, int y, int color);
 void string_builder_append(string_builder_t *sb, char *str);
 void string_builder_append_int(string_builder_t *sb, int num);
