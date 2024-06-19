@@ -190,19 +190,10 @@ coord_t get_touch_pos() {
   pos.y = 0;
   uint8_t data[4] = {1,2,3,4};
   uint8_t cmd1[1] = {0x98}; //y
-  // uint8_t cmd1[1] = {0b10011000}; //y
   uint8_t cmd2[1] = {0xD8}; //x
   uint8_t nop[2] = {0,0};
   spi_send_recv(TP_CS, cmd1, data, 1, 1);
   spi_send_recv(TP_CS, nop, data, 1, 1);
-  // spi_send_recv(TP_CS, cmd1, data, 1, 1);
   pos.y = data[0];
-  
-  // spi_send_recv(TP_CS, nop, 0, 1, 1);
-  // spi_send_recv(TP_CS, nop, &data, 1, 1);
-  // pos.y = flip(data);
-
-  // pos.x = read_touch_position(TP_READ_Y);
-  // pos.y = read_touch_position(TP_READ_Y);
   return pos;
 }
