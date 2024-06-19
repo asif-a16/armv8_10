@@ -172,7 +172,9 @@ uint16_t get_touch_axis(uint8_t command) {
 
 coord_t get_touch_pos() {
   coord_t pos;
-  pos.x = get_touch_axis(0b10010000);
-  pos.y = get_touch_axis(0b11010000);
+  uint64_t x = (uint64_t)get_touch_axis(0b10010000);
+  uint64_t y = (uint64_t)get_touch_axis(0b11010000);
+  pos.x = (x * WIDTH) / ((1 << 12) - 1);
+  pos.y = (y * HEIGHT) / ((1 << 12) - 1);
   return pos;
 }
