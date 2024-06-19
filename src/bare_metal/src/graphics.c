@@ -254,6 +254,7 @@ void draw_coord(int* counter) {
     string_builder_append_int(&sb, p.x);
     string_builder_append(&sb, "\ny: ");
     string_builder_append_int(&sb, p.y);
+
   } else {
     string_builder_append(&sb, "x: n/a");
     string_builder_append(&sb, "\ny: n/a");

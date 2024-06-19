@@ -26,33 +26,36 @@ void spi_init(void) {
 }
 
 void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint32_t size, int dcx) {
+  *SPI0_CLK = chip_select == 0 ? 8 : 256;
+  set_gpio(24, dcx);
+
   *SPI0_CS = (*SPI0_CS & ~SPI0_CS_CS_10 & ~SPI0_CS_CS_01) | chip_select | SPI0_CS_CLEAR_RX |
-              SPI0_CS_CLEAR_TX | SPI0_CS_TA;
+             SPI0_CS_CLEAR_TX | SPI0_CS_TA;
+
+  if (chip_select) {
+    *SPI0_CS |= SPI0_CS_CPHA;
+  }
 
   uint32_t read_count = 0;
   uint32_t write_count = 0;
 
-  while (write_count < size && *SPI0_CS & SPI0_CS_TXD) {
-    set_gpio(24, dcx);
-    *SPI0_CS &= ~SPI0_CS_REN;
-    if (sbuffer) {
-      *SPI0_FIFO = *sbuffer++;
-    } else {
-      *SPI0_FIFO = 0;
+  while (read_count < size || write_count < size) {
+    if (write_count < size && (*SPI0_CS & SPI0_CS_TXD)) {
+      if (sbuffer) {
+        *SPI0_FIFO = *sbuffer++;
+      } else {
+        *SPI0_FIFO = 0;
+      }
+      write_count++;
     }
 
-    write_count++;
-  }
-  // while (!(*SPI0_CS & SPI0_CS_RXD) ) {}
-
-  while (read_count < size && *SPI0_CS & SPI0_CS_RXD) {
-
-    if (rbuffer) {
-      *SPI0_CS |= SPI0_CS_REN;
-      rbuffer[read_count] = *SPI0_FIFO;
+    if (read_count < size && (*SPI0_CS & SPI0_CS_RXD)) {
+      uint32_t data = *SPI0_FIFO;
+      if (rbuffer) {
+        *rbuffer++ = data;
+      }
+      read_count++;
     }
-
-    read_count++;
   }
   *SPI0_CS &= ~SPI0_CS_TA;
 }
