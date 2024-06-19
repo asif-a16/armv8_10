@@ -239,17 +239,6 @@ void graphics_init() {
   wait_msec(100);
   disp_init();
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
-  // draw_chess_board();
-  // draw_terminal();
-  // print_piece(200, 200, black_bishop);
-  // update(BUFFER, 0, 0, WIDTH, HEIGHT);
-
-  int counter = 0;
-
-  while (1) {
-    draw_coord(&counter);
-    counter++;
-  }
 }
 
 void graphics_update(int x, int y, int w, int h) {
