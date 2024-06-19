@@ -163,14 +163,16 @@ char is_touching() {
   return !get_gpio(17);
 }
 
+uint16_t get_touch_axis(uint8_t command) {
+  uint8_t data[3] = {0xFF, 0xFF, 0xFF};
+  uint8_t cmd[1] = {command};
+  spi_send_recv(TP_CS, cmd, data, 3, 3);
+  return data[1] << 5 | data[2] >> 3;
+}
+
 coord_t get_touch_pos() {
   coord_t pos;
-  pos.x = 0;
-  pos.y = 0;
-  uint8_t data[4] = {0xFF, 0xFF, 0xFF, 0xFF};
-  uint8_t cmd1[1] = {0b10010000};  // Read Y
-  // uint8_t cmd1[1] = {0b01010000};  // Read X
-  spi_send_recv(TP_CS, cmd1, data, 3, 4);
-  pos.x = data[1] << 3 | data[2] & 0x1F;
+  pos.x = get_touch_axis(0b10010000);
+  pos.y = get_touch_axis(0b11010000);
   return pos;
 }
