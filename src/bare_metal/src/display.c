@@ -26,6 +26,8 @@ void ili9486_read(uint32_t *rbuffer, uint32_t size_r) {
     cmd[0] = 0x0;
     cmd[1] = 0x0C;
     spi_send_recv(LCD_CS, cmd, &rbuffer[0], 2, 0);
+    cmd[0] = 0;
+    cmd[1] = 0;
     spi_send_recv(LCD_CS, cmd, &rbuffer[1], 2, 1);
     spi_send_recv(LCD_CS, cmd, &rbuffer[2], 2, 1);
 }
@@ -162,23 +164,45 @@ char is_touching() {
   return !get_gpio(17);
 }
 
-uint16_t read_touch_position(uint8_t command) {
-  uint8_t data[1];
-  spi_send_recv(TP_CS, &command, data, 1, 0);
+uint32_t read_touch_position(uint8_t command) {
+  uint32_t data = 1;
+  spi_send_recv(TP_CS, &command, &data, 1, 1);
   // return ((((uint16_t)data[0]) << 4) | (((uint16_t) data[1])));
-  return data[0];
+  return data;
 }
 
-#define TP_READ_Y 0b11011000  // 0x98
-#define TP_READ_X 0b10011000  // 0xD8
+#define TP_READ_Y 0b10011000  // 0x98
+#define TP_READ_X 0b11011000  // 0xD8
+
+uint32_t flip(uint32_t n) {
+  uint32_t r = 0;
+  for (int i = 0; i < 32; i++) {
+    r <<= 1;
+    r += n & 1;
+    n >>= 1;
+  }
+  return r;
+}
 
 coord_t get_touch_pos() {
   coord_t pos;
-  uint8_t rbuffer[4];
-  ili9486_read(rbuffer, 4);
-  pos.x = ((rbuffer[0] << 8) | rbuffer[1]);
-  pos.y = ((rbuffer[2] << 8) | rbuffer[3]);
-  // pos.x = read_touch_position(TP_READ_X);
+  pos.x = 0;
+  pos.y = 0;
+  uint8_t data[4] = {1,2,3,4};
+  uint8_t cmd1[1] = {0x98}; //y
+  // uint8_t cmd1[1] = {0b10011000}; //y
+  uint8_t cmd2[1] = {0xD8}; //x
+  uint8_t nop[2] = {0,0};
+  spi_send_recv(TP_CS, cmd1, data, 1, 1);
+  spi_send_recv(TP_CS, nop, data, 1, 1);
+  // spi_send_recv(TP_CS, cmd1, data, 1, 1);
+  pos.y = data[0];
+  
+  // spi_send_recv(TP_CS, nop, 0, 1, 1);
+  // spi_send_recv(TP_CS, nop, &data, 1, 1);
+  // pos.y = flip(data);
+
+  // pos.x = read_touch_position(TP_READ_Y);
   // pos.y = read_touch_position(TP_READ_Y);
   return pos;
 }
