@@ -186,7 +186,6 @@ void string_builder_append(string_builder_t *sb, char *s) {
 }
 
 void string_builder_append_int(string_builder_t *sb, int n) {
-  int base = 10;
   if (n == 0) {
     sb->buffer[sb->length++] = '0';
     return;
@@ -194,12 +193,21 @@ void string_builder_append_int(string_builder_t *sb, int n) {
   char buffer[16];
   int i = 0;
   while (n > 0) {
-    buffer[i++] = n % base + '0';
-    n /= base;
+    buffer[i++] = n % 10 + '0';
+    n /= 10;
   }
   while (i > 0) {
     sb->buffer[sb->length++] = buffer[--i];
   }
+}
+
+void string_builder_append_byte(string_builder_t *sb, uint8_t b) {
+  char buffer[9];
+  for (int i = 0; i < 8; i++) {
+    buffer[i] = (b & (1 << (7 - i))) ? '1' : '0';
+  }
+  buffer[8] = '\0';
+  string_builder_append(sb, buffer);
 }
 
 void print_piece(int x, int y, const int *piece) {
@@ -231,6 +239,17 @@ void graphics_init() {
   wait_msec(100);
   disp_init();
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
+  // draw_chess_board();
+  // draw_terminal();
+  // print_piece(200, 200, black_bishop);
+  // update(BUFFER, 0, 0, WIDTH, HEIGHT);
+
+  int counter = 0;
+
+  while (1) {
+    draw_coord(&counter);
+    counter++;
+  }
 }
 
 void graphics_update(int x, int y, int w, int h) {
