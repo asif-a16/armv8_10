@@ -183,7 +183,6 @@ void string_builder_append(string_builder_t *sb, char *s) {
 }
 
 void string_builder_append_int(string_builder_t *sb, int n) {
-  int base = 2;
   if (n == 0) {
     sb->buffer[sb->length++] = '0';
     return;
@@ -191,12 +190,21 @@ void string_builder_append_int(string_builder_t *sb, int n) {
   char buffer[16];
   int i = 0;
   while (n > 0) {
-    buffer[i++] = n % base + '0';
-    n /= base;
+    buffer[i++] = n % 10 + '0';
+    n /= 10;
   }
   while (i > 0) {
     sb->buffer[sb->length++] = buffer[--i];
   }
+}
+
+void string_builder_append_byte(string_builder_t *sb, uint8_t b) {
+  char buffer[9];
+  for (int i = 0; i < 8; i++) {
+    buffer[i] = (b & (1 << (7 - i))) ? '1' : '0';
+  }
+  buffer[8] = '\0';
+  string_builder_append(sb, buffer);
 }
 
 void print_piece(int x, int y, const int *piece) {
@@ -230,42 +238,25 @@ void draw_terminal() {
   update(BUFFER, board_size, 0, WIDTH - board_size, HEIGHT);
 }
 
-void draw_coord(int* counter) {
-
-  // uint32_t rbuffer[3] = {1,2,3};
-  // ili9486_read(rbuffer, 1);
+void draw_coord(int *counter) {
   int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
   rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
 
   string_builder_t sb;
-  string_builder_init(&sb, board_size, 10, WHITE);
-  
-  // string_builder_append(&sb, "buffer 1: ");
-  // string_builder_append_int(&sb, rbuffer[0]);
-  // string_builder_append(&sb, "\nbuffer 2: ");
-  // string_builder_append_int(&sb, rbuffer[1]);
-  // string_builder_append(&sb, "\nbuffer 3: ");
-  // string_builder_append_int(&sb, rbuffer[2]);
+  string_builder_init(&sb, board_size, 0, WHITE);
 
-  if (is_touching()) {
-    coord_t p = get_touch_pos();
+  coord_t p = get_touch_pos();
 
-    string_builder_append(&sb, "x: ");
-    string_builder_append_int(&sb, p.x);
-    string_builder_append(&sb, "\ny: ");
-    string_builder_append_int(&sb, p.y);
-  } else {
-    string_builder_append(&sb, "x: n/a");
-    string_builder_append(&sb, "\ny: n/a");
-  }
+  string_builder_append(&sb, "x:");
+  string_builder_append_int(&sb, p.x);
+  string_builder_append(&sb, "\n y:");
+  string_builder_append_int(&sb, p.y);
 
-  
   string_builder_append(&sb, "\ntouching? - ");
   string_builder_append_int(&sb, is_touching());
 
   string_builder_append(&sb, "\nc: ");
   string_builder_append_int(&sb, *counter);
-  *counter++;
 
   print_string(&sb);
   update(BUFFER, board_size, 0, WIDTH - board_size, 70);
@@ -284,10 +275,7 @@ void graphics_init() {
   int counter = 0;
 
   while (1) {
-    // coord_t pos = get_touch_pos();
-    // if (is_touching()) {
-      draw_coord(&counter);
-      counter++;
-    // }
+    draw_coord(&counter);
+    counter++;
   }
 }

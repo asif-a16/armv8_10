@@ -6,28 +6,25 @@
 #include "gpio.h"
 
 void spi_init(void) {
-  set_pin_function(7, 4);
-  set_pin_function(8, 4);
-  set_pin_function(9, 4);
-  set_pin_function(10, 4);
-  set_pin_function(11, 4);
-  gpio_pin_enable(7);
-  gpio_pin_enable(8);
-  gpio_pin_enable(9);
-  gpio_pin_enable(10);
-  gpio_pin_enable(11);
+  set_pin_function(SPI0_CE1_PIN, GPIO_ALT0_FUNC);
+  set_pin_function(SPI0_CE0_PIN, GPIO_ALT0_FUNC);
+  set_pin_function(SPI0_MISO_PIN, GPIO_ALT0_FUNC);
+  set_pin_function(SPI0_MOSI_PIN, GPIO_ALT0_FUNC);
+  set_pin_function(SPI0_CLK_PIN, GPIO_ALT0_FUNC);
+  gpio_pin_enable(SPI0_CE1_PIN);
+  gpio_pin_enable(SPI0_CE0_PIN);
+  gpio_pin_enable(SPI0_MISO_PIN);
+  gpio_pin_enable(SPI0_MOSI_PIN);
+  gpio_pin_enable(SPI0_CLK_PIN);
 
   // Reset the SPI0 registers
   *SPI0_CS = SPI0_CS_CLEAR_RX | SPI0_CS_CLEAR_TX;
-  *SPI0_CLK = 8;  // Set clock divider
-
-  // Set SPI0_CS register: Chip Select 0, Chip Select Polarity low
-  *SPI0_CS = SPI0_CS_CS_01;
 }
 
 void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint32_t size, int dcx) {
-  *SPI0_CLK = chip_select == 0 ? 8 : 1024;
+  set_gpio(24, dcx);
 
+  *SPI0_CLK = 1 << (chip_select ? 5 : 4);
   *SPI0_CS = (*SPI0_CS & ~SPI0_CS_CS_10 & ~SPI0_CS_CS_01) | chip_select | SPI0_CS_CLEAR_RX |
              SPI0_CS_CLEAR_TX | SPI0_CS_TA;
 
@@ -36,7 +33,6 @@ void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint
 
   while (read_count < size || write_count < size) {
     if (write_count < size && (*SPI0_CS & SPI0_CS_TXD)) {
-      set_gpio(24, dcx);
       if (sbuffer) {
         *SPI0_FIFO = *sbuffer++;
       } else {
@@ -45,10 +41,7 @@ void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint
       write_count++;
     }
 
-    wait_cycles(1);
-
     if (read_count < size && (*SPI0_CS & SPI0_CS_RXD)) {
-      set_gpio(24, 1);
       uint32_t data = *SPI0_FIFO;
       if (rbuffer) {
         *rbuffer++ = data;

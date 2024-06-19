@@ -16,8 +16,13 @@
 #define SPI0_LTOH ((volatile uint32_t *)(SPI0_BASE + 0x10))
 #define SPI0_DC ((volatile uint32_t *)(SPI0_BASE + 0x14))
 
-// GPIO pin functions for SPI
-#define GPIO_ALT0 4
+// SPI pins
+#define GPIO_ALT0_FUNC 4
+#define SPI0_CE1_PIN 7
+#define SPI0_CE0_PIN 8
+#define SPI0_MISO_PIN 9
+#define SPI0_MOSI_PIN 10
+#define SPI0_CLK_PIN 11
 
 // SPI0_CS register bits
 #define SPI0_CS_LEN_LONG 0x02000000
