@@ -1,6 +1,12 @@
 #ifndef SYMBOL_TABLE_H
 #define SYMBOL_TABLE_H
 
+#define hash_number 5381
+#define hash_shift  5
+#define scale_num   2
+
+
+
 typedef struct _Symbol_t {
     char *label;
     int address;
