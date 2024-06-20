@@ -305,3 +305,4 @@ void draw_state(GameState *state, FixedArray *validmoves) {
   // string_builder_append_int(&sb, state->currentPlayer);
   // print_string(&sb);
 }
+//hey
