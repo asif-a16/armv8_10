@@ -290,18 +290,18 @@ void draw_state(GameState *state, FixedArray *validmoves) {
     }
   }
   // Draw FEN history
-  string_builder_t sb;
-  string_builder_init(&sb, HEIGHT + 10, 10, WHITE);
-  string_builder_append(&sb, "FEN:\n");
-  for(int i = 0; i < state->history_size; i++) {
-    string_builder_append_int(&sb, i);
-    string_builder_append(&sb, ": ");
-    string_builder_append(&sb, state->history[i].fen);
-    string_builder_append(&sb, "\n");
-  }
-  string_builder_append(&sb, "Game: ");
-  string_builder_append_int(&sb, state->endReason);
-  string_builder_append(&sb, "\nCurrent player: ");
-  string_builder_append_int(&sb, state->currentPlayer);
-  print_string(&sb);
+  // string_builder_t sb;
+  // string_builder_init(&sb, HEIGHT + 10, 10, WHITE);
+  // string_builder_append(&sb, "FEN:\n");
+  // for(int i = 0; i < state->history_size; i++) {
+  //   string_builder_append_int(&sb, i);
+  //   string_builder_append(&sb, ": ");
+  //   string_builder_append(&sb, state->history[i].fen);
+  //   string_builder_append(&sb, "\n");
+  // }
+  // string_builder_append(&sb, "Game: ");
+  // string_builder_append_int(&sb, state->endReason);
+  // string_builder_append(&sb, "\nCurrent player: ");
+  // string_builder_append_int(&sb, state->currentPlayer);
+  // print_string(&sb);
 }

@@ -56,19 +56,19 @@ int main() {
     initFixedArray(&valid);
     get_moves(&valid, p, &state);
     if (valid.size == 0) {
-      wait_msec(1000000);
+      // wait_msec(1000000);
       continue;
     }
     draw_state(&state, &valid);
-    rect(0, 0, 100, 50, 0x000000);
-    string_builder_t sb;
-    string_builder_init(&sb, 0, 0, 0xFF0000);
-    string_builder_append_int(&sb, p);
-    print_string(&sb);
-    graphics_update(0, 0, 100, 50);
+    // rect(0, 0, 100, 50, 0x000000);
+    // string_builder_t sb;
+    // string_builder_init(&sb, 0, 0, 0xFF0000);
+    // string_builder_append_int(&sb, p);
+    // print_string(&sb);
+    // graphics_update(0, 0, 100, 50);
     update_changed_squares(&valid);
 
-    wait_msec(1000000);
+    // wait_msec(1000000);
   }
 
   return 0;
