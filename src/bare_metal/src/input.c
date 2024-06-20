@@ -6,6 +6,7 @@
 
 int await_chess_input() {
   int counter = 0;
+  while (is_touching()) {}
   while (!is_touching()) {
     // rect(0, 0, 100, 50, 0x000000);
     // string_builder_t sb;
