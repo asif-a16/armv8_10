@@ -15,7 +15,7 @@ void remove_trailing_space(char *str) {
   int i;
   for (i = length - 1; i >= 0; i--) {
     if (isspace(str[i])) {
-      str[i] = '\0';
+      str[i] = str_end_char;
     } else {
       break;
     }
@@ -26,8 +26,8 @@ void remove_trailing_space(char *str) {
 char is_label(char *str) { 
   remove_trailing_space(str);
   int len = strlen(str);
-  if (str[len - 1] == ':') {
-    str[len - 1] = '\0';
+  if (str[len - 1] == colon_char) {
+    str[len - 1] = str_end_char;
     return 1;
   }
   return 0;
@@ -35,13 +35,13 @@ char is_label(char *str) {
 
 //detecrs immediate addressin
 char is_immediate(char *str) { 
-  return str[0] == '#';
+  return str[0] == hash_char;
 }
 
 //removes bracket from shifting
 char remove_bracket(char *str) { 
-  if (str[strlen(str) - 1] == ']') {
-    str[strlen(str) - 1] = '\0';
+  if (str[strlen(str) - 1] == right_squ_bra) {
+    str[strlen(str) - 1] = str_end_char;
     return 1;
   }
   return 0;
@@ -50,21 +50,21 @@ char remove_bracket(char *str) {
 //finds register
 char get_register(char *str) { 
   // Check stack pointers xsp and sp
-  if (strcmp(str, "xsp") == 0 || strcmp(str, "xp") == 0) {
-    return 31;
+  if (strcmp(str, xsp) == 0 || strcmp(str, xp) == 0) {
+    return thiry_one;
   }
-  if (str[1] == 'z') {
-    return 31;
+  if (str[1] == z_char) {
+    return thiry_one;
   }
   return atoi(str + 1);
 }
 
 //finds immediate addressing.
 int get_imm(char *str) { 
-  if (str[1] == '-') {
+  if (str[1] == dash) {
     return atoi(str + 1);
   }
-  if (str[2] == 'x') {
+  if (str[2] == x_char) {
     return (int)strtol(str + 3, NULL, 16);
   }
   return atoi(str + 1);
@@ -72,19 +72,19 @@ int get_imm(char *str) {
 
 //detects if register is in 64 or 32 bit mode
 char get_sf(char *str) { 
-  return str[0] == 'x';
+  return str[0] == x_char;
 }
 
 
 //finds the correct shifting mode
 shift_t get_shift(char *str) { 
-  if (strcmp(str, "lsl") == 0) {
+  if (strcmp(str, lsl) == 0) {
     return LSL;
-  } else if (strcmp(str, "lsr") == 0) {
+  } else if (strcmp(str, lsr) == 0) {
     return LSR;
-  } else if (strcmp(str, "asr") == 0) {
+  } else if (strcmp(str, asr) == 0) {
     return ASR;
-  } else if (strcmp(str, "ror") == 0) {
+  } else if (strcmp(str, ror) == 0) {
     return ROR;
   } else {
     fprintf(stderr, "Invalid shift: %s\n", str);
@@ -94,19 +94,19 @@ shift_t get_shift(char *str) {
 
 //finds the correct type of branching
 condition_t get_condition(char *str) { 
-  if (strcmp(str, "eq") == 0) {
+  if (strcmp(str, eq) == 0) {
     return EQ;
-  } else if (strcmp(str, "ne") == 0) {
+  } else if (strcmp(str, ne) == 0) {
     return NE;
-  } else if (strcmp(str, "ge") == 0) {
+  } else if (strcmp(str, ge) == 0) {
     return GE;
-  } else if (strcmp(str, "lt") == 0) {
+  } else if (strcmp(str, lt) == 0) {
     return LT;
-  } else if (strcmp(str, "gt") == 0) {
+  } else if (strcmp(str, gt) == 0) {
     return GT;
-  } else if (strcmp(str, "le") == 0) {
+  } else if (strcmp(str, le) == 0) {
     return LE;
-  } else if (strcmp(str, "al") == 0) {
+  } else if (strcmp(str, al_b) == 0) {
     return AL;
   } else {
     fprintf(stderr, "Invalid condition: %s\n", str);
@@ -138,16 +138,16 @@ void gen_al(instr_t *builder, char **tokens, int num_tokens) {
 
 // For CMP, CMN and TST
 void cmp(instr_t *builder, char **tokens, int num_tokens) {
-  al(builder, "rzr", tokens[1], tokens[2], num_tokens == 5, 3, 4, tokens);
+  al(builder, rzr, tokens[1], tokens[2], num_tokens == 5, 3, 4, tokens);
 }
 
 // For MOV, MVN, NEG(S)
 void neg(instr_t *builder, char **tokens, int num_tokens) {
-  al(builder, tokens[1], "rzr", tokens[2], num_tokens == 5, 3, 4, tokens);
+  al(builder, tokens[1], rzr, tokens[2], num_tokens == 5, 3, 4, tokens);
 }
 
 void mov(instr_t *builder, char **tokens, int num_tokens) {
-  al(builder, tokens[1], "rzr", tokens[2], num_tokens == 5, 3, 4, tokens);
+  al(builder, tokens[1], rzr, tokens[2], num_tokens == 5, 3, 4, tokens);
   builder->sf = get_sf(tokens[1]);
   builder->shift_amount /= 16;
 }
@@ -156,7 +156,7 @@ void mul(instr_t *builder, char **tokens, int num_tokens, char has_rsrc3) {
   builder->rdest = get_register(tokens[1]);
   builder->rsrc = get_register(tokens[2]);
   builder->rsrc2 = get_register(tokens[3]);
-  builder->rsrc3 = get_register(has_rsrc3 ? tokens[4] : "rzr");
+  builder->rsrc3 = get_register(has_rsrc3 ? tokens[4] : rzr);
   builder->sf = get_sf(tokens[2]);
 }
 
@@ -179,7 +179,7 @@ void mem(instr_t *builder, char **tokens, int num_tokens) {
     builder->imm = get_imm(tokens[3]);
     if (num_tokens == 4) {
       builder->memory_access = UNS;
-      builder->imm /= (builder->sf ? 8 : 4);
+      builder->imm /= (builder->sf ? eight : four);
       return;
     }
     builder->memory_access = PRE;
@@ -317,7 +317,7 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
       break;
     case LDR_H: //load into register
       builder.type = LDR;
-      if (tokens[2][0] == '[') {
+      if (tokens[2][0] == left_squ_bra) {
         mem(&builder, tokens, num_tokens);
         break;
       }
@@ -328,11 +328,11 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
       break;
     case SPECIAL_H: //label and halt
       builder.type = INT;
-      if (strcmp(tokens[1], "int") != 0) {
+      if (strcmp(tokens[1], int_str) != 0) {
         break;
       }
-      if (tokens[2][1] == 'x') {
-        builder.special = (int)strtol(tokens[2] + 2, NULL, 16);
+      if (tokens[2][1] == x_char) {
+        builder.special = (int)strtol(tokens[2] + 2, NULL, sixteen);
         break;
       }
       builder.special = atoi(tokens[2]);
@@ -348,7 +348,7 @@ instr_t parse_line(char **tokens, int num_tokens, int curr_addr, SymbolTable_t *
 //parser
 void parse(char *assembly, instr_t **instrs, int *instrs_count) {
   int num_lines;
-  char **lines = split_to_tokens(assembly, &num_lines, "\n", 0);
+  char **lines = split_to_tokens(assembly, &num_lines, new_line_char, 0);
 
   // Pass 1 : Build symbol table.
   // finds all labels and store them and their line numbers into the symbol table
@@ -374,7 +374,7 @@ void parse(char *assembly, instr_t **instrs, int *instrs_count) {
     if (!labels[i]) {
       int num_tokens;
       // printf("%s\n", lines[i]);
-      char **tokens = split_to_tokens(lines[i], &num_tokens, ", \t", 1);
+      char **tokens = split_to_tokens(lines[i], &num_tokens, split_tokens, 1);
 
       instr_t instr = parse_line(tokens, num_tokens, curr_addr++, table);
 

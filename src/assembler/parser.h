@@ -3,6 +3,43 @@
 
 #include "symbol_table.h"
 
+#define str_end_char  '\0'
+#define colon_char    ':'
+#define hash_char     '#'
+#define right_squ_bra ']'
+#define left_squ_bra  '['
+#define xsp           "xsp"
+#define xp            "xp"
+#define z_char        'z'
+#define dash          '-'
+#define x_char        'x'
+#define new_line_char "\n"
+
+#define four          4
+#define eight         8
+#define sixteen       16
+#define thiry_one     31
+
+#define split_tokens  ", \t"
+
+#define lsl           "lsl"
+#define lsr           "lsr"
+#define asr           "asr"
+#define ror           "ror"
+
+#define eq            "eq"
+#define ne            "ne"
+#define ge            "ge"
+#define lt            "lt"
+#define gt            "gt"
+#define le            "le"
+#define al_b          "al"
+
+
+#define rzr           "rzr"
+#define int_str       "int"
+
+
 //selection specific sections of bits
 #define SELECT(x) ((x & 0x60) >> 5)
 #define M(x) ((x & 0x10) >> 4)
