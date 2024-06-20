@@ -1,3 +1,1 @@
-#include "display.h"
-
-coord_t await_chess_input();
+int await_chess_input();

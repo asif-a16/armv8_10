@@ -167,7 +167,7 @@ uint16_t get_touch_axis(uint8_t command) {
   uint8_t data[3] = {0xFF, 0xFF, 0xFF};
   uint8_t cmd[1] = {command};
   spi_send_recv(TP_CS, cmd, data, 3, 3);
-  return data[1] << 5 | data[2] >> 3;
+  return (data[1] << 5 | data[2] >> 3) & 0xFFF;
 }
 
 #define X_MIN 200
@@ -188,7 +188,7 @@ coord_t get_touch_pos() {
   uint64_t y = (uint64_t)get_touch_axis(TP_READ_Y);
 
   pos.x = map(x, X_MIN, X_MAX, 0, WIDTH);
-  pos.y = HEIGHT - map(y, Y_MIN, Y_MAX, 0, HEIGHT);
+  pos.y =  HEIGHT - map(y, Y_MIN, Y_MAX, 0, HEIGHT);
 
   return pos;
 }

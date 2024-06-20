@@ -50,8 +50,8 @@ void draw_chess_board(FixedArray *validmoves) {
       int pos = (7 - y) * 8 + x;
       int color = !((x + y) % 2);
       int final_color;
-      if (isInArray(validmoves, pos)) {
-        final_color = color ? CHESS_BOARD_WHITE_VALID : CHESS_BOARD_BLACK_VALID;
+      if (validmoves != 0 && isInArray(validmoves, pos)) {
+        final_color = CHESS_BOARD_VALID;
       } else {
         final_color = color ? CHESS_BOARD_WHITE : CHESS_BOARD_BLACK;
       }

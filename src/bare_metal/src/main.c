@@ -5,6 +5,7 @@
 #include "graphics.h"
 #include "input.h"
 #include "uart.h"
+#include "gpio.h"
 
 #define WIDTH 480
 #define HEIGHT 320
@@ -21,6 +22,16 @@ void move(GameState* state, int start, int end) {
   wait_msec(1000000);
 }
 
+void update_changed_squares(FixedArray* validmoves) {
+  int square_size = (WIDTH < HEIGHT) ? WIDTH / 8 : HEIGHT / 8;
+  for (int i = 0; i < validmoves->size; i++) {
+    int square = validmoves->array[i];
+    int x = (square % 8) * square_size;
+    int y = (7 - square / 8) * square_size;
+    graphics_update(x, y, square_size, square_size);
+  }
+}
+
 int main() {
   graphics_init();
   uart_init();
@@ -33,62 +44,31 @@ int main() {
   FixedArray previousvalidmoves;
   initFixedArray(&previousvalidmoves);
 
-  // draw_state(&state, &validmoves);
+  draw_state(&state, &validmoves);
   graphics_update(0, 0, WIDTH, HEIGHT);
 
-  int square_size = (WIDTH < HEIGHT) ? WIDTH / 8 : HEIGHT / 8;
-
-  // while (1) {
-  int start = -1;
-  while (start == -1) {
-    if (is_touching()) {
-      wait_msec(10000);
-      if (!is_touching()) {
-        continue;
-      }
-
-      coord_t p = await_chess_input();
-      rect(0, 0, 10, 10, 0x0000FF);
-      graphics_update(0, 0, 10, 10);
-      rect(p.x - 5, p.y - 5, 10, 10, 0xFF0000);
-      graphics_update(p.x - 5, p.y - 5, 10, 10);
-
-      // rect(0, 0, 250, 50, 0x000000);
-      // string_builder_t sb;
-      // string_builder_init(&sb, 0, 0, TEXT_NORMAL);
-      // string_builder_append(&sb, "x: ");
-      // string_builder_append_byte(&sb, p.x >> 8);
-      // string_builder_append(&sb, " ");
-      // string_builder_append_byte(&sb, p.x & 0xFF);
-      // string_builder_append(&sb, " ");
-      // string_builder_append_int(&sb, p.x);
-      // string_builder_append(&sb, "\ny: ");
-      // string_builder_append_byte(&sb, p.y >> 8);
-      // string_builder_append(&sb, " ");
-      // string_builder_append_byte(&sb, p.y & 0xFF);
-      // string_builder_append(&sb, " ");
-      // string_builder_append_int(&sb, p.y);
-      // print_string(&sb);
-      // graphics_update(0, 0, 250, 50);
-
-      while (is_touching()) {
-        wait_msec(100);
-      }
-    } else {
-      rect(0, 0, 10, 10, 0x000000);
-      graphics_update(0, 0, 10, 10);
+  while (1) {
+    int p = await_chess_input();
+    if (p == -1) {
+      continue;
     }
-  }
+    FixedArray valid;
+    initFixedArray(&valid);
+    get_moves(&valid, p, &state);
+    if (valid.size == 0) {
+      continue;
+    }
+    draw_state(&state, &valid);
+    rect(0, 0, 100, 50, 0x000000);
+    string_builder_t sb;
+    string_builder_init(&sb, 0, 0, 0xFF0000);
+    string_builder_append_int(&sb, p);
+    print_string(&sb);
+    graphics_update(0, 0, 100, 50);
+    update_changed_squares(&valid);
 
-  draw_state(&state, &validmoves);
-  FixedArray diff;
-  symmetricDifference(&diff, &validmoves, &previousvalidmoves);
-  for (int i = 0; i < diff.size; i++) {
-    rect((diff.array[i] % 8) * square_size, (diff.array[i] / 8) * square_size, square_size, square_size, 0xFF0000);
-    graphics_update((diff.array[i] % 8) * square_size, (diff.array[i] / 8) * square_size, square_size, square_size);
+    wait_msec(1000000);
   }
-
-  // }
 
   return 0;
 }

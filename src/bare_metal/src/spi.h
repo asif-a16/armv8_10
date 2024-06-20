@@ -49,6 +49,7 @@
 #define SPI0_CS_CPHA     0x00000004
 #define SPI0_CS_CS_10    0x00000002
 #define SPI0_CS_CS_01    0x00000001
+#define SPI0_CS_CS       0x00000003
 
 void spi_init(void);
 void spi_send(uint8_t chip_select, uint8_t *data, uint32_t size, int dcx);

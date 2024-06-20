@@ -99,6 +99,13 @@ void symmetricDifference(FixedArray *res, FixedArray *a, FixedArray *b) {
   }
 }
 
+void copyArray(FixedArray *dest, FixedArray *src) {
+  initFixedArray(dest);
+  for (int i = 0; i < src->size; i++) {
+    addElement(dest, src->array[i]);
+  }
+}
+
 /*int compare(const void *a, const void *b) {
     return (*(int*)a - *(int*)b);
 }
