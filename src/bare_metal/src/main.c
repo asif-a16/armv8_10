@@ -2,10 +2,10 @@
 #include "chess_library/utils/arrays.h"
 #include "delays.h"
 #include "display.h"
+#include "gpio.h"
 #include "graphics.h"
 #include "input.h"
 #include "uart.h"
-#include "gpio.h"
 
 #define WIDTH 480
 #define HEIGHT 320
@@ -56,6 +56,7 @@ int main() {
     initFixedArray(&valid);
     get_moves(&valid, p, &state);
     if (valid.size == 0) {
+      wait_msec(1000000);
       continue;
     }
     draw_state(&state, &valid);
