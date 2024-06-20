@@ -24,7 +24,7 @@ void spi_init(void) {
 void spi_send_recv(uint8_t chip_select, uint8_t *sbuffer, uint8_t *rbuffer, uint32_t size, int dcx) {
   set_gpio(24, dcx);
 
-  *SPI0_CLK = 1 << (chip_select ? 5 : 4);
+  *SPI0_CLK = 1 << (chip_select ? 6 : 4);
   *SPI0_CS = (*SPI0_CS & ~SPI0_CS_CS_10 & ~SPI0_CS_CS_01) | chip_select | SPI0_CS_CLEAR_RX |
              SPI0_CS_CLEAR_TX | SPI0_CS_TA;
 

@@ -170,11 +170,25 @@ uint16_t get_touch_axis(uint8_t command) {
   return data[1] << 5 | data[2] >> 3;
 }
 
+#define X_MIN 200
+#define X_MAX 3800
+#define Y_MIN 200
+#define Y_MAX 3800
+
+#define TP_READ_X 0b10010000
+#define TP_READ_Y 0b11010000
+
+uint64_t map(uint64_t x, uint64_t in_min, uint64_t in_max, uint64_t out_min, uint64_t out_max) {
+  return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min;
+}
+
 coord_t get_touch_pos() {
   coord_t pos;
-  uint64_t x = (uint64_t)get_touch_axis(0b10010000);
-  uint64_t y = (uint64_t)get_touch_axis(0b11010000);
-  pos.x = (x * WIDTH) / ((1 << 12) - 1);
-  pos.y = HEIGHT - (y * HEIGHT) / ((1 << 12) - 1);
+  uint64_t x = (uint64_t)get_touch_axis(TP_READ_X);
+  uint64_t y = (uint64_t)get_touch_axis(TP_READ_Y);
+
+  pos.x = map(x, X_MIN, X_MAX, 0, WIDTH);
+  pos.y = HEIGHT - map(y, Y_MIN, Y_MAX, 0, HEIGHT);
+
   return pos;
 }

@@ -13,6 +13,8 @@
 #define GREEN(rgb) ((((rgb >> 8) & 0xFF) >> 2) << 2)
 #define BLUE(rgb) (((rgb & 0xFF) >> 2) << 2)
 
+#include <stdint.h>
+
 #include "chess_library/chess_lib.h"
 
 // This is the font file.
@@ -34,5 +36,6 @@ void rect(int x, int y, int w, int h, int color);
 void string_builder_init(string_builder_t *sb, int x, int y, int color);
 void string_builder_append(string_builder_t *sb, char *str);
 void string_builder_append_int(string_builder_t *sb, int num);
+void string_builder_append_byte(string_builder_t *sb, uint8_t b);
 void print_string(string_builder_t *SB);
 void draw_state(GameState *state, FixedArray *validmoves);

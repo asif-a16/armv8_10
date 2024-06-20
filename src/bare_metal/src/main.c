@@ -40,19 +40,36 @@ int main() {
 
   // while (1) {
   int start = -1;
-  coord_t old = {0};
   while (start == -1) {
     if (is_touching()) {
       wait_msec(10000);
       if (!is_touching()) {
         continue;
       }
-      rect(0, 0, 10, 10, 0x0000FF);
-      graphics_update(0, 0, 10, 10);
 
       coord_t p = await_chess_input();
+      rect(0, 0, 10, 10, 0x0000FF);
+      graphics_update(0, 0, 10, 10);
       rect(p.x - 5, p.y - 5, 10, 10, 0xFF0000);
       graphics_update(p.x - 5, p.y - 5, 10, 10);
+
+      // rect(0, 0, 250, 50, 0x000000);
+      // string_builder_t sb;
+      // string_builder_init(&sb, 0, 0, TEXT_NORMAL);
+      // string_builder_append(&sb, "x: ");
+      // string_builder_append_byte(&sb, p.x >> 8);
+      // string_builder_append(&sb, " ");
+      // string_builder_append_byte(&sb, p.x & 0xFF);
+      // string_builder_append(&sb, " ");
+      // string_builder_append_int(&sb, p.x);
+      // string_builder_append(&sb, "\ny: ");
+      // string_builder_append_byte(&sb, p.y >> 8);
+      // string_builder_append(&sb, " ");
+      // string_builder_append_byte(&sb, p.y & 0xFF);
+      // string_builder_append(&sb, " ");
+      // string_builder_append_int(&sb, p.y);
+      // print_string(&sb);
+      // graphics_update(0, 0, 250, 50);
 
       while (is_touching()) {
         wait_msec(100);
