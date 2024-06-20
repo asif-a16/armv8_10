@@ -3,6 +3,44 @@
 
 #include "symbol_table.h"
 
+#define str_end_char  '\0'
+#define colon_char    ':'
+#define hash_char     '#'
+#define right_squ_bra ']'
+#define left_squ_bra  '['
+#define xsp           "xsp"
+#define xp            "xp"
+#define z_char        'z'
+#define dash          '-'
+#define x_char        'x'
+#define new_line_char "\n"
+
+#define four          4
+#define eight         8
+#define sixteen       16
+#define thiry_one     31
+
+#define split_tokens  ", \t"
+
+#define lsl           "lsl"
+#define lsr           "lsr"
+#define asr           "asr"
+#define ror           "ror"
+
+#define eq            "eq"
+#define ne            "ne"
+#define ge            "ge"
+#define lt            "lt"
+#define gt            "gt"
+#define le            "le"
+#define al_b          "al"
+
+
+#define rzr           "rzr"
+#define int_str       "int"
+
+
+//selection specific sections of bits
 #define SELECT(x) ((x & 0x60) >> 5)
 #define M(x) ((x & 0x10) >> 4)
 #define OPR(x) ((x & 0x08) >> 3)
@@ -70,6 +108,7 @@ typedef enum {
 
 } mnemonic_t;
 
+//haash function macro
 #define H1(s, i, x) (x * 65599u + (unsigned char)s[(i) < strlen(s) ? strlen(s) - 1 - (i) : strlen(s)])
 #define H4(s, i, x) H1(s, i, H1(s, i + 1, H1(s, i + 2, H1(s, i + 3, x))))
 #define H16(s, i, x) H4(s, i, H4(s, i + 4, H4(s, i + 8, H4(s, i + 12, x))))
@@ -77,6 +116,7 @@ typedef enum {
 #define H256(s, i, x) H64(s, i, H64(s, i + 64, H64(s, i + 128, H64(s, i + 192, x))))
 #define HASH(s) ((unsigned int)(H256(s, 0, 0) ^ (H256(s, 0, 0) >> 16)))
 
+//hashed values of instruction (check parser.c to see meaning)
 #define ADD_H 0x3027c8c6
 #define ADDS_H 0xd2b7ed65
 #define SUB_H 0x39162d36
