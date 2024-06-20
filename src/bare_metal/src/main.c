@@ -33,26 +33,36 @@ int main() {
   FixedArray previousvalidmoves;
   initFixedArray(&previousvalidmoves);
 
-  draw_state(&state, &validmoves);
+  // draw_state(&state, &validmoves);
   graphics_update(0, 0, WIDTH, HEIGHT);
 
   int square_size = (WIDTH < HEIGHT) ? WIDTH / 8 : HEIGHT / 8;
 
   // while (1) {
   int start = -1;
+  coord_t old = {0};
   while (start == -1) {
-    int p = await_chess_input();
-    string_builder_t sb;
-    string_builder_init(&sb, 0, 0, 0xFF0000);
-    string_builder_append_int(&sb, p);
-    rect(0, 0, 50, 20, 0x000000);
-    print_string(&sb);
-    graphics_update(0, 0, 50, 20);
-    // get_moves(&validmoves, p, &state);
-    // if (validmoves.size > 0) {
-    //   start = p;
-    // }
+    if (is_touching()) {
+      wait_msec(10000);
+      if (!is_touching()) {
+        continue;
+      }
+      rect(0, 0, 10, 10, 0x0000FF);
+      graphics_update(0, 0, 10, 10);
+
+      coord_t p = await_chess_input();
+      rect(p.x - 5, p.y - 5, 10, 10, 0xFF0000);
+      graphics_update(p.x - 5, p.y - 5, 10, 10);
+
+      while (is_touching()) {
+        wait_msec(100);
+      }
+    } else {
+      rect(0, 0, 10, 10, 0x000000);
+      graphics_update(0, 0, 10, 10);
+    }
   }
+
   draw_state(&state, &validmoves);
   FixedArray diff;
   symmetricDifference(&diff, &validmoves, &previousvalidmoves);
