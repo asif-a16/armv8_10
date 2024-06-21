@@ -24,75 +24,66 @@ void addEnPassant(int pos, int prev, FixedArraySmall *possibleMoves, piece_t pie
   }
 }
 
-void pEndpoints(FixedArraySmall *validMoves, const piece_t *board, int pos, int prev) {  // Return a list of possible moves for that singular pawn
-  initFixedArraySmall(validMoves);
+FixedArraySmall pEndpoints(const piece_t *board, int pos, int prev) { //Return a list of possible moves for that singular pawn
+    FixedArraySmall validMoves;
+    initFixedArraySmall(&validMoves);
 
-  FixedArraySmall possiblePushes;
-  initFixedArraySmall(&possiblePushes);
-
-  FixedArraySmall possibleCaptures;
-  initFixedArraySmall(&possibleCaptures);
-  if (board[pos] & 0b1000) {  // Checks if the pawn is black
-    addElementSmall(&possiblePushes, pos - 8);
-    switch (pos % 8) {
-      case 0:
-        addElementSmall(&possibleCaptures, pos - 7);
-        break;
-      case 7:
-        addElementSmall(&possibleCaptures, pos - 9);
-        break;
-      default:
-        addElementSmall(&possibleCaptures, pos - 7);
-        addElementSmall(&possibleCaptures, pos - 9);
-    }
-    if (pos >= 48 && pos < 56) {  // Checks if the pawn has been moved out of the seventh rank
-      addElementSmall(&possiblePushes, pos - 16);
-    }
-    for (int i = 0; i < possibleCaptures.size; i++) {
-      if (pawnCanCapture(board, 8, possibleCaptures.array[i])) {
-        addElementSmall(validMoves, possibleCaptures.array[i]);
-      }
-    }
-  } else {
-    addElementSmall(&possiblePushes, pos + 8);
-    switch (pos % 8) {
-      case 0:
-        addElementSmall(&possibleCaptures, pos + 9);
-        break;
-      case 7:
-        addElementSmall(&possibleCaptures, pos + 7);
-        break;
-      default:
-        addElementSmall(&possibleCaptures, pos + 7);
-        addElementSmall(&possibleCaptures, pos + 9);
-    }
-    if (pos >= 8 && pos < 16) {  // Checks if the pawn has been moved out of the second rank
-      addElementSmall(&possiblePushes, pos + 16);
-    }
-    for (int i = 0; i < possibleCaptures.size; i++) {
-      if (pawnCanCapture(board, 0, possibleCaptures.array[i])) {
-        addElementSmall(validMoves, possibleCaptures.array[i]);
-      }
-    }
-  }
-
-  bool isBlocked = false;
-  int squareAheadOfPawn = 0;
-  while (squareAheadOfPawn < possiblePushes.size && !isBlocked) {
-    if (isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
-      addElementSmall(validMoves, possiblePushes.array[squareAheadOfPawn]);
-      squareAheadOfPawn++;
+    FixedArraySmall possibleCaptures;
+    initFixedArraySmall(&possibleCaptures);
+    if (board[pos]&0b1000) { //Checks if the pawn is black
+        switch (pos % 8){
+            case 0: addElementSmall(&possibleCaptures,pos-7); break;
+            case 7: addElementSmall(&possibleCaptures,pos-9); break;
+            default: addElementSmall(&possibleCaptures,pos-7); addElementSmall(&possibleCaptures,pos-9);
+        }
+        for (int i = 0; i < possibleCaptures.size; i++){
+            if(pawnCanCapture(board, 8, possibleCaptures.array[i])) {
+                addElementSmall(&validMoves, possibleCaptures.array[i]);
+            }
+        }
     } else {
-      isBlocked = true;
+        switch (pos % 8){
+            case 0: addElementSmall(&possibleCaptures,pos+9); break;
+            case 7: addElementSmall(&possibleCaptures,pos+7); break;
+            default: addElementSmall(&possibleCaptures,pos+7); addElementSmall(&possibleCaptures,pos+9);
+        }
+        for (int i = 0; i < possibleCaptures.size; i++){
+            if(pawnCanCapture(board, 0, possibleCaptures.array[i])) {
+                addElementSmall(&validMoves, possibleCaptures.array[i]);
+            }
+        }
     }
-  }
-
-  addEnPassant(pos, prev, validMoves, board[pos]);
+    addEnPassant(pos,prev,&validMoves,board[pos]);
+    return validMoves;
 }
 
-void pMoves(FixedArray *moves, const piece_t *board, int pos, int prev) {
-  initFixedArray(moves);
-  FixedArraySmall endpoints;
-  pEndpoints(&endpoints, board, pos, prev);
-  cast(moves, &endpoints);
+FixedArray pMoves(const piece_t *board, int pos, int prev){
+    FixedArray moves;
+    initFixedArray(&moves);
+    FixedArraySmall endpoints = pEndpoints(board,pos,prev);
+    cast(&moves, &endpoints);
+    FixedArraySmall possiblePushes;
+    initFixedArraySmall(&possiblePushes);
+    if (board[pos]&0b1000) {
+        addElementSmall(&possiblePushes, pos - 8);
+        if (pos >= 48 && pos < 56) { //Checks if the pawn has been moved out of the seventh rank
+            addElementSmall(&possiblePushes, pos - 16);
+        }
+    } else {
+        addElementSmall(&possiblePushes, pos + 8);
+        if (pos >= 8 && pos < 16) { //Checks if the pawn has been moved out of the second rank
+            addElementSmall(&possiblePushes, pos + 16);
+        }
+    }
+    int isBlocked = 0;
+    int squareAheadOfPawn = 0;
+    while (squareAheadOfPawn < possiblePushes.size && !isBlocked){
+        if(isPawnNotBlocked(board, possiblePushes.array[squareAheadOfPawn])) {
+            addElement(&moves, possiblePushes.array[squareAheadOfPawn]);
+            squareAheadOfPawn++;
+        } else {
+            isBlocked = 1;
+        }
+    }
+    return moves;
 }
