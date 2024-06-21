@@ -1,21 +1,145 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
+\include{settings}
+\usepackage{listings}
+\usepackage{wrapfig}
 
-\usepackage{fullpage}
+\title{Final Report: Emulator, Assembler, and Extension Project}
+\author{Asif Chowdhury \and Harry Su \and Thames Chinpongpaiboon \and Tom Shtasel }
+\date{\today}
 
 \begin{document}
 
-\title{Our Extension...}
-\author{TODO}
-
 \maketitle
 
-\section{Introduction}
+\tableofcontents % IF NEED MORE SPACE COMMENT OUT
 
-Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
-nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-culpa qui officia deserunt mollit anim id est laborum.
+\begingroup
+\setlength{\parskip}{1em}  % Adds a blank line between paragraphs within this group
+
+\section{Assembler Implementation}
+\label{sec:assembler}
+% Detailed description of the assembler's structure and implementation.
+
+After a discussion of how we would approach the implementation, we decided to split the assembler into three sections. The tokeniser splits the assembly program into a series of tokens. The parser then converts these tokens into our own data structure to represent a command. Finally, the assembler itself converts the data structure into binary. This three-step process allowed us to split the workload and work on different parts of the project. The use of the struct allowed us to seamlessly integrate these parts together.
+
+The parser uses a two pass process. The first pass uses a symbol table to store the labels and their positions. We used a DJB2 hash function, chosen for its simplicity and speed. The symbol table supports lookup, adding, resizing and freeing. The second pass actually constructs the instruction data structure to be used by the assembler.
+
+Due to this compartmentalization, we were able to efficiently implement the assembler, and had very little problems passing the tests.
+
+\section{LED Program Implementation}
+\label{sec:led_program}
+% Description of how you made the green LED blink on the Raspberry Pi.
+We decided to get pin 2 to blink the LED. We used two male-to-female jumper wires, an LED, and a 330-ohm resistor, and made the circuit as shown below:
+
+\begin{figure}
+    \centering
+    \includegraphics[height=4.5cm]{pictures/led_on.jpg}
+\end{figure}
+
+\FloatBarrier
+
+The circuit starts at pin 2, goes to the LED, through the resistor, and goes into ground. We began by trying to get the LED to turn on. Next, we attempted to just turn the LED on, so that we would know if we had control over it. After turning it off again, we were to design a very simple blinking script in assembly. We had a small issue loading the memory location of the memory-mapped register into memory, but we managed to fix it by using an \texttt{lsl} shift in the \texttt{mov} instruction. We also had to find out the clock speed of the processor in order to set an appropriate delay inbetween blinking. In general, the implementation went smoothly, and everything worked as expected within just a few attempts.
+
+
+\section{Extension - Chess}
+\label{sec:extension}
+
+We decided to create a Chess Engine, that allows two users to play chess against each other. We decided to use our understanding of an AArch64 CPU gained during the first three parts of the project to run our chess program on a bare metal RaspberryPi. We have an SPI-controlled touch screen that can attach to the Pi, which supports both input and output. We also proposed adding Bluetooth functionality so that two devices could play chess against each other, we ended up ont haveing enough time to make this.
+
+Chess is a game of purely skills. People can use chess as an alternative to conflicts. Friendly games also help people create bonds and friendship, and developing skills in chess also promotes people's ability to study, helping the world unite together. Even more so when it is played on an interesting, convenient screen.
+
+In order to satisfy these requirements, we split up the project into parts:
+\begin{itemize}
+    \item Getting a bare metal program to run on the Pi. This involves using a cross compiler and C instead of pure A64 assembly.
+    \item Writing a display driver with SPI. So we can control pixels on the display and be able to read touch input. We will need to learn how to use SPI (serial peripheral interface).
+    \item Draw more complex graphics on the screen, so we can display the chess board. We will also need to implement fonts to display text for debugging and information.
+    \item The chess game itself. It will be vital to optimise this part of the program as much as possible.
+\end{itemize}
+
+We split the extension into two parts so that we could develop simultaneously: Harry and Tom would focus on the bare metal C program, handling the display and touch screen, while Asif and Thames would focus on the chess engine.
+
+To avoid merge conflicts, the two sub-teams would begin work in separate folders, which we would bring together once both sides had finished.
+
+\subsection{A Bare Metal C Program}
+\label{sec:bare_metal}
+
+To begin, we first had to use a cross compiler to target our pi. Since we are not using a kernel, we downloaded and compiled the \texttt{aarch64-none-elf} ARM toolchain. We then created a very basic program:
+\codeblock{snippets/blink.c}{c}{Bare-metal C program to blink an LED.}
+
+Then, we decided to include the standard library. We opted for \href{https://sourceware.org/newlib/}{\texttt{newlib}}, an implementation focused on embedded systems with an emphasis on light-weight and little-syscall code, perfectly suiting our requirements. We decided not to implement syscalls, as we would not be doing any file writing or memory allocation in our code. After compiling \texttt{newlib}, we were able to include it in our \texttt{Makefile}.
+
+\subsection{Display Driver}
+\label{sec:display_driver}
+
+Our next task was to write a display driver. We had a $320\times480$ SPI LCD screen which supports touch input. The device contains two micro-controllers, the \texttt{ILI9486} for display and the \texttt{XPT2046} for input.
+
+We began by reading through the data-sheet for the \texttt{ILI9486} and the \texttt{BCM2835} (the Pi's processor), deciphering the SPI protocol and how we may control the screen. In order to make the screen function, we first had to write a function to send data over SPI, and then perform a complicated boot-up sequence. After many attempts, the screen didn't seem to respond to any of our inputs. In order to decompose the problem, we attempted to get a simpler SPI device running - an 8 segment display. We found some resources online as to how to control this specific device, and were able to get it running within a few days. Next, our group transferred the SPI code to the display, and turn the back-light off with the simple \texttt{Display OFF (0x28)} command.
+
+\FloatBarrier
+
+\begin{figure}
+    \centering
+    \includegraphics[height=4.5cm]{pictures/simple spi device on.jpg}
+\end{figure}
+
+\FloatBarrier
+
+In order to determine the boot-up sequence, our group found a Linux driver for the controller, and decoded it with the \texttt{dtc -I dtb -O dts -o - mhs35-overlay.dtb} command. From there, we converted the data into a boot-up sequence and successfully turned on the display. Finally, we created a function to write pixels into the screen's memory. Without DMA (Direct Memory Access), the transfer of data was quite slow, achieving a refresh rate of about \texttt{1Hz}. Instead of upgrading our display driver to a DMA video driver, we chose to just modify our code to refresh only the parts of the screen that have been updated. Since the chess game we are displaying is mostly static, and we rarely have to change the whole screen, this is sufficiently fast such that the refresh is not noticeable, and DMA is not needed.
+
+The touchscreen proved much more difficult than anticipated. Although we had no problem writing to an SPI device, reading from it turned out to be troublesome. We had no idea where in the code the problem was. After a discussion, the group decided to split into different branches, trying out different ideas until we managed to fix the problem, and eventually merging the working branch into the master branch. In the end, it was a problem with our SPI communication, as in order to read data from an SPI device, you must be writing dummy data to that device to ensure that the SPI clock is running, which we were not doing. Luckily, the data that the touchscreen returned was ratiometric, so we could map it directly to coordinates on the screen, and thus, receive input.
+
+\subsection{Graphics and Font}
+\label{sec:graphics_and_font}
+
+For clarity, we split the display controller into \texttt{display.[ch]} (responsible for direct communication with the screen) and \texttt{graphics.[ch]} (responsible for drawing the chess game). We first created a pixel buffer storing the values of each pixel on the Pi, and a function to update a portion of the screen to the values stored in the buffer.
+
+For easier debugging, and a better chess experience, we decided that it was necessary to render a font onto the screen. After some research, we decided to opt for \href{https://gitlab.com/bztsrc/scalable-font2}{\texttt{scalable-font2}} as it is pretty simple (as opposed to formats like \texttt{ttf} and \texttt{otf}), and has support for both bitmap and vector fonts. For simplicity sake, the group decided to only implement bitmap fonts for this project for now. The font specification also came with tools to edit and convert fonts, which would prove useful. We chose a $16\times16$ bitmap font found \href{https://www.inp.nsk.su/~bolkhov/files/fonts/univga/}{\texttt{here}}. After understanding the structure of the font, we converted it into \texttt{sfn} format, and used the linker to include it as part the kernel. Then, we used the command \texttt{aarch64-none-elf-readelf -s src/font\_sfn.o -W | grep start} to find a pointer to the location in memory where the font ended up. After deciphering the font specification, we were able to adapt some \href{https://github.com/bztsrc/raspi3-tutorial/blob/master/0A_pcscreenfont/lfb.c#L177-L229}{\texttt{example code}} we found online, along with an \href{https://gitlab.com/bztsrc/scalable-font2/-/raw/master/ssfn.h?ref_type=heads}{\texttt{example implementation}} provided in the font specification, we were able to write a function to display the font on the screen. We were also inspired by Java's \texttt{StringBuilder} to create some similar functionality for our debug tools.
+
+We originally planned to include chess pieces as part of the font, but this presented two problems: the bitmap does not support anti-aliasing, so the chess pieces would look pixelated; and we weren't able to get a second font loaded into memory. For some reason, no matter where in memory we placed the font, it would cause the program to crash after reading exactly 14 bytes. After some unsuccessful debugging, we ended up writing a python script to convert chess piece images to bitmaps, with anti-aliasing. These were gray-scale, and encoded with run length encoding, to save space. We also added helper functions to draw the chess board.
+
+\subsection{Chess Game}
+\label{sec:chess_game}
+
+% Discuss high-level design details and problems encountered during the extension's development.
+For storing the board data, we considered using a 2D array of enums, a 1D array of enums, or a bitmap. Due to the simplicity of a 1D array, that was the method that we chose. Our \texttt{piece\_t} enum was structured such that we could easily test things like colour (white / black) with a simple bitwise operation. A struct called \texttt{GameState} was created, which stored the board, as well as other useful information such as the FEN history, various flags, whether a checkmate is reached, and more.
+
+Each individual piece type has it's own function to find it's valid moves, and we came up with an innovative method to find whether or not the king is in check. Bishops, Rooks and Queens have endpoints, which is the farthest they can go for each direction. Each endpoint is then flagged on a board, and if the king is on one of the flagged squares, then it is in check. This system is used to minimise if statements and for loops. Using this system, we are able to check whether or not a move will put a king in check, and only allow moves that do not put the king in check. This system is also used to check for checkmate, by checking every single possible moves that the player can do, and if all moves lead to check, then the game ends in either checkmate or stalemate, depending on whether or not the king is already in check.
+
+Allowing for special moves such as castle and en-passant, as well as rules such as three-fold repetition and pawn promotion, proved quite difficult. Our team set up multiple flags in the GameState, and modified our functions to account for these cases when applicable. To prevent players from moving pinned pieces, or to ignore check, we wrote functions to validate moves by verifying that the king is not in check after the move has been executed.
+
+\subsection{Putting It All Together}
+\label{sec:putting_it_all_together}
+Up until this point, the two halves of our team were working on separate parts of the project. To bring it all together, we copied the chess folder into a sub-directory of the bare metal program. After that, we removed all the print statements, and turned the program into a library that our Pi can access. However, after including it into our project, we observed that most function calls crashed the program. This came down to architecture difference, and we fixed it by modifying all functions that return an array, to functions that modify an array that is passed in. Additionally, we had some random crashes inside loops that were fixed when adding an empty instruction (\texttt{nop}) in some places. Our group was unable to determine the cause of the problem.
+
+Finally, we wrote a loop that listens for user input, displays their allowed moves, and performs the selected one. We also accounted for piece deselection, and displayed information such as the next player to move. Finally, after adding some logic to measure the width of a string in a font in pixels, we displayed a popup telling the players if a checkmate, three fold repetition, or any other end state has occurred. Unfortunately, we ran out of time to implement pawn promotion properly, and instead opted to just turn a pawn into a queen when it reaches the final rank. However, our chess library is structured to allow for pawn promotions to any piece, so it would be simple to implement in the future. Similarly, we ran out of time to display a move history on the right of the screen, as originally intended, but the functionality would be easy to add with the current structure of our chess library.
+
+\subsection{Testing and Evaluation}
+\label{sec:testing_evaluation}
+% How you tested your implementation and evaluation of the testing effectiveness.
+To test the terminal chess program, we simulated a sequence of moves, and asserted that the FEN codes - strings that define the game's state - are the same at the end of the sequence. We translated multiple high levels games directly into our testing function, and also tested edge cases such as testing for en passant and castling. These saved us quite a lot of time as they quickly identified any bugs or plays that should not be possible in an actual game.
+
+Since we did not have many ways of receiving a debug output from the Pi, we instead just played a few hours of games against each other on the Pi after we had finished our project. Thanks to this, we found a bug to do with king movement, but otherwise, our code worked rather well. Given more time, we would've considered a more rigorous testing method, but due to the nature of a bare metal program, this would be quite a large undertaking, and out of scope for the project.
+
+\section{Group Reflection}
+\label{sec:group_reflection}
+% Reflect on team dynamics, communication methods, and work distribution.
+As a group, we believe that our collaboration was highly effective and facilitated the successful completion of our project. Our approach to dividing tasks and hardworking played a significant role in speeding up our progress and ensuring that each member could contribute meaningfully.
+
+Also, the way we separated our work also meant that we did not need to constantly produce branches, and when we merged, we rarely had any merge conflicts, which saved us time.
+
+Overall, our experience was enjoyable and productive, marked by effective teamwork and valuable learning opportunities. Moving forward, we recognize the importance of maintaining open and frequent communication to maximize our collective efficiency and prevent any unnecessary duplication of effort.
+
+\section{Individual Reflections}
+\label{sec:individual_reflections}
+% Each group member's reflection based on peer feedback and personal experience.
+Harry - Personally, I think that the group worked really well together. The work splitting we did greatly sped up our speed of completion. I was surprised with how much learning I had to do. I refer to reading the data sheet of the raspberry pi chip, the LCD and touch screen chip, learning how to use and communicate with them has been very fun and a very unique experience. In the future, I would definitely communicate even more with my teammates since there were some incidences where one of us learns something that the others already knew for a while, which costed some time.
+
+Asif - I mainly worked together with Thames to produce the extension for our project, the chess game. Our communication was on point, as we would frequently inquire about any parts of the code we perhaps thought needed further optimisations or improvements. We planned who would be implementing what functions beforehand, so there would be few conflicts. A problem of mine was that I did a little too much at the beginning and sacrificed on my sleep, which was not necessary as we had plenty of time. My main contribution was modularising the flow of our game, along with the introduction of the GameState. I consolidated a lot of the C knowledge taught from lectures during the project. The communication between our group members was frictionless, as we had known each other previously. If we had other members then things may not have gone as smoothly. Overall, I very much enjoyed our experience together.
+
+Thames - I worked with Asif to try and program a chessboard that would work on the terminal, then get ported to the Raspberry Pi. We rarely had git conflicts as we would always discuss with each other about which files or folders we would code in, and we would always update each other about what we worked on, what issues still remained, and what we wanted the other person to work on whenever one of us was going to sleep. I think my most important contribution to the project is the endpoint system, used to calculate checks, piece moves, and more, while being faster than having functions that would output all the possible moves. I became much more comfortable with C through this project, and I think we did a pretty good job.
+
+Tom - I think that our group was largely successful and am very proud of what we achieved. Particularly, the group splitting worked well, with each person having an equivalent workload of work that suited their skills and interests best. Nevertheless, the project managed to put me outside my comfort zone, reading hundreds of pages of specifications and programming at a lower level than I ever have before. Although it was rather daunting, it turned out to be a valuable learning experience, as I have gained knowledge and enthusiasm in a topic I had previously cared little for. Despite our good communication, I think we were mildly overambitious, and although we managed to achieve our minimum viable product, we had little time remaining to go much further. Altogether, I'm proud of what our team was able to achieve and I thoroughly enjoyed the experience.
+
+\endgroup  
 
 \end{document}
