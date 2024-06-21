@@ -85,18 +85,21 @@ void mergeArrays(FixedArray *fa1, FixedArray *fa2) {
     }
 }
 
+// cast casts a small fixed array as a fixed array
 void cast(FixedArray *fa1, FixedArraySmall *fa2){
     for (int i = 0; i < fa2->size; i++){
         addElement(fa1,fa2->array[i]);
     }
 }
 
+// mergeSmall merges 2 small arrays, used to merge a rook and bishop to calculate a queen
 void mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2) {
     for (int i = 0; i < fa2->size; i++){
         addElementSmall(fa1,fa2->array[i]);
     }
 }
 
+// mergeEndpoints merges endpoints in a small fixed array into a large fixed array.
 void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2){
     for(int i = 0; i < fa2->size; i++){
         addElementLarge(fa1,fa2->array[i]);

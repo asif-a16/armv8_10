@@ -56,7 +56,6 @@ typedef struct {
 FixedArray getPossibleMoves(piece_t *board, int pos, int prevMove);
 FixedArraySmall getEndpoints(piece_t *board, int pos, int prevMove);
 FixedArrayLarge allEndpoints(piece_t *board, int currentPlayer, int prev);
-// FixedArrayMassive allMovesMassive(piece_t *board, int *currentPlayer, int prev);
 Move getValidMove(GameState *state);
 void copyBoard(piece_t dest[64], const piece_t src[64]);
 int calculatePos(int rank, char file);
