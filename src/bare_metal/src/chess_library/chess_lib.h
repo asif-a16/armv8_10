@@ -64,6 +64,7 @@ void get_moves(FixedArray *validmoves, int pos, GameState *state);
 void executeMove(int endPos, GameState *state);
 void updatePostMove(GameState *state);
 void promotePawn(GameState *state, int chosenPiece);
+void resetBoardState(GameState *state);
 void reset_special_update_squares(GameState *state);
 
 // Helpers

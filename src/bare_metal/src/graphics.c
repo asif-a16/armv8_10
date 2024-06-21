@@ -1,6 +1,7 @@
 #include "graphics.h"
 
 #include <stdint.h>
+#include <string.h>
 
 #include "bitmap.h"
 #include "chess_library/chess_lib.h"
@@ -74,6 +75,50 @@ typedef struct {
   uint32_t cmap_offs;       /* color map offset */
 } __attribute__((packed)) sfn_t;
 
+unsigned int utf8_to_unicode(char *s) {
+  int c = 0;
+  if ((*s & 128) != 0) {
+    if (!(*s & 32)) {
+      c = ((*s & 0x1F) << 6) | (*(s + 1) & 0x3F);
+      s += 1;
+    } else if (!(*s & 16)) {
+      c = ((*s & 0xF) << 12) | ((*(s + 1) & 0x3F) << 6) | (*(s + 2) & 0x3F);
+      s += 2;
+    } else if (!(*s & 8)) {
+      c = ((*s & 0x7) << 18) | ((*(s + 1) & 0x3F) << 12) | ((*(s + 2) & 0x3F) << 6) | (*(s + 3) & 0x3F);
+      s += 3;
+    } else
+      c = 0;
+  } else
+    c = *s;
+  return c;
+}
+
+unsigned char *find_glyph(sfn_t *font, unsigned int c) {
+  int i, j;
+  unsigned char *ptr;
+  for (ptr = (unsigned char *)font + font->characters_offs, i = 0; i < 0x110000; i++) {
+    if (ptr[0] == 0xFF) {
+      i += 65535;
+      (ptr)++;
+    } else if ((ptr[0] & 0xC0) == 0xC0) {
+      j = (((ptr[0] & 0x3F) << 8) | ptr[1]);
+      i += j;
+      ptr += 2;
+    } else if ((ptr[0] & 0xC0) == 0x80) {
+      j = (ptr[0] & 0x3F);
+      i += j;
+      (ptr)++;
+    } else {
+      if ((unsigned int)i == c) {
+        return ptr;
+      }
+      ptr += 6 + ptr[1] * (ptr[0] & 0x40 ? 6 : 5);
+    }
+  }
+  return 0;
+}
+
 void print_string(string_builder_t *sb) {
   char *s = sb->buffer;
   int x = sb->x;
@@ -87,21 +132,7 @@ void print_string(string_builder_t *sb) {
   int i, j, k, l, m, n;
 
   while (sb->length-- > 0) {
-    // UTF-8 to UNICODE code point
-    if ((*s & 128) != 0) {
-      if (!(*s & 32)) {
-        c = ((*s & 0x1F) << 6) | (*(s + 1) & 0x3F);
-        s += 1;
-      } else if (!(*s & 16)) {
-        c = ((*s & 0xF) << 12) | ((*(s + 1) & 0x3F) << 6) | (*(s + 2) & 0x3F);
-        s += 2;
-      } else if (!(*s & 8)) {
-        c = ((*s & 0x7) << 18) | ((*(s + 1) & 0x3F) << 12) | ((*(s + 2) & 0x3F) << 6) | (*(s + 3) & 0x3F);
-        s += 3;
-      } else
-        c = 0;
-    } else
-      c = *s;
+    c = utf8_to_unicode(s);
     s++;
     // handle carrige return
     if (c == '\r') {
@@ -113,26 +144,7 @@ void print_string(string_builder_t *sb) {
       continue;
     }
     // find glyph, look up "c" in Character Table
-    for (ptr = (unsigned char *)font + font->characters_offs, chr = 0, i = 0; i < 0x110000; i++) {
-      if (ptr[0] == 0xFF) {
-        i += 65535;
-        ptr++;
-      } else if ((ptr[0] & 0xC0) == 0xC0) {
-        j = (((ptr[0] & 0x3F) << 8) | ptr[1]);
-        i += j;
-        ptr += 2;
-      } else if ((ptr[0] & 0xC0) == 0x80) {
-        j = (ptr[0] & 0x3F);
-        i += j;
-        ptr++;
-      } else {
-        if ((unsigned int)i == c) {
-          chr = ptr;
-          break;
-        }
-        ptr += 6 + ptr[1] * (ptr[0] & 0x40 ? 6 : 5);
-      }
-    }
+    chr = find_glyph(font, c);
 
     if (!chr) continue;
     // uncompress and display fragments
@@ -166,6 +178,47 @@ void print_string(string_builder_t *sb) {
     y += chr[5];
   }
 }
+
+coord_t string_size(char *s) {
+  int length = strlen(s);
+
+  sfn_t *font = (sfn_t *)&_binary_src_font_sfn_start;
+
+  unsigned char *chr;
+  unsigned int c;
+
+  coord_t size = {0, 0};
+
+  int x = 0;
+  int y = 0;
+
+  while (length-- > 0) {
+    c = utf8_to_unicode(s);
+    s++;
+    if (c == '\r') {
+      x = 0;
+      continue;
+    } else if (c == '\n' || x >= WIDTH - font->width) {
+      x = 0;
+      y += font->height;
+      continue;
+    }
+    chr = find_glyph(font, c);
+    if (!chr) continue;
+    x += chr[4] + 1;
+    y += chr[5];
+
+    if (x > size.x) {
+      size.x = x;
+    }
+    if (y > size.y) {
+      size.y = y;
+    }
+  }
+  return size;
+}
+
+
 
 void string_builder_init(string_builder_t *sb, int x, int y, int color) {
   sb->length = 0;

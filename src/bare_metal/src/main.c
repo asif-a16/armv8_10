@@ -23,7 +23,6 @@ int pick_start_square(GameState* state, FixedArray* previousvalidmoves) {
       continue;
     }
     FixedArray valid;
-    initFixedArray(&valid);
     get_moves(&valid, p, state);
     if (valid.size == 0) {
       continue;
@@ -53,6 +52,35 @@ int pick_end_square(GameState* state, FixedArray* previousvalidmoves) {
   }
 }
 
+void get_reason_string(char** reason, GameEnd endReason) {
+  switch (endReason) {
+    case Stalemate:
+      *reason = "Stalemate";
+      break;
+    case Checkmate:
+      *reason = "Checkmate";
+      break;
+    case InsufficientMaterial:
+      *reason = "Insufficient Material";
+      break;
+    case FiftyMoveRule:
+      *reason = "Fifty Move Rule";
+      break;
+    case ThreeFoldRepetition:
+      *reason = "Three Fold Repetition";
+      break;
+    case Draw:
+      *reason = "Draw";
+      break;
+    case Resignation:
+      *reason = "Resignation";
+      break;
+    default:
+      *reason = "Unknown";
+      break;
+  }
+}
+
 int main() {
   graphics_init();
   uart_init();
@@ -74,7 +102,8 @@ int main() {
     if (end == -1) {
       draw_state(&state, &empty);
       update_changed_squares(&previousvalidmoves);
-      initFixedArray(&previousvalidmoves);
+      fullyClearFixedArray(&previousvalidmoves);
+      resetBoardState(&state);
       while (is_touching());
       continue;
     }
@@ -92,15 +121,21 @@ int main() {
       addElement(&previousvalidmoves, state.extra_update[1]);
     }
     update_changed_squares(&previousvalidmoves);
-    initFixedArray(&previousvalidmoves);
+    fullyClearFixedArray(&previousvalidmoves);
     reset_special_update_squares(&state);
 
-    // rect(0, 0, 100, 50, 0x000000);
-    // string_builder_t sb;
-    // string_builder_init(&sb, 0, 0, 0xFF0000);
-    // string_builder_append_int(&sb, diff.size);
-    // print_string(&sb);
-    // graphics_update(0, 0, 100, 50);
+    if (state.endReason != None) {
+      char* reason;
+      get_reason_string(&reason, state.endReason);
+      int width = string_size(reason).x;
+      rect((HEIGHT - width) / 2, HEIGHT / 2 - 8, width, 16, 0x000000);
+      string_builder_t sb;
+      string_builder_init(&sb, (HEIGHT - width) / 2, HEIGHT / 2 - 8, 0xFF0000);
+      string_builder_append(&sb, reason);
+      print_string(&sb);
+      graphics_update((HEIGHT - width) / 2, HEIGHT / 2 - 8, width, 16);
+      break;
+    }
   }
 
   return 0;

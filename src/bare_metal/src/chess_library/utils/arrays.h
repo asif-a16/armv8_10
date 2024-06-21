@@ -58,6 +58,7 @@ void mergeEndpoints(FixedArrayLarge *fa1, FixedArraySmall *fa2);
 void mergeSmall(FixedArraySmall *fa1, FixedArraySmall *fa2);
 void symmetricDifference(FixedArray *res, FixedArray *a, FixedArray *b);
 void copyArray(FixedArray *dest, FixedArray *src);
+void fullyClearFixedArray(FixedArray *fa);
 FixedArray differenceArrays(FixedArray *fa1, FixedArray *fa2);
 
 #endif

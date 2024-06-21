@@ -33,6 +33,13 @@ void initFixedArray(FixedArray *fa) {
   fa->size = 0;
 }
 
+void fullyClearFixedArray(FixedArray *fa) {
+  for (int i = 0; i < fa->size; i++) {
+    fa->array[i] = 0;
+  }
+  fa->size = 0;
+}
+
 void initFixedArrayLarge(FixedArrayLarge *fa) {
   fa->size = 0;
 }
