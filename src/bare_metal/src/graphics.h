@@ -39,4 +39,5 @@ void string_builder_append_int(string_builder_t *sb, int num);
 void string_builder_append_byte(string_builder_t *sb, uint8_t b);
 void print_string(string_builder_t *sb);
 coord_t string_size(char *s);
+void draw_centered_string(char *string, int x, int y, int col, int bg, int padding);
 void draw_state(GameState *state, FixedArray *validmoves);
