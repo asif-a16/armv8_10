@@ -13,6 +13,10 @@
 #define _32_bit_reg_size 32
 #define clock_skip 4 //how much PC increments each cycle
 
+#define end_str_char '\0'
+#define dash_char    '-'
+#define neg_one_str  "-l"
+
 
 #define NEG 0x8
 #define ZRO 0x4

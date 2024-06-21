@@ -5,26 +5,21 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <assert.h>
 
 #include "emulator/execute.h"
 
 static long MEM_SIZE = 2097152;
 
+//allocates file into a memory
 char *create_mem(char *filename, int mem_extra) {
-  FILE *file;
-  if ((file = fopen(filename, "r")) == NULL) {
-    fprintf(stderr, "File not found: %s\n", filename);
-    return NULL;
-  }
+  FILE *file = fopen(filename, "r");
+  assert(file != NULL);
 
   MEM_SIZE <<= mem_extra;
 
   char *mem = (char *)malloc(MEM_SIZE);
-  if (mem == NULL) {
-    fprintf(stderr, "Memory allocation failed\n");
-    fclose(file);
-    return NULL;
-  }
+  assert(mem != NULL);
 
   fseek(file, 0, SEEK_SET);
   if (fread(mem, sizeof(char), MEM_SIZE, file) == 0) {
@@ -38,14 +33,16 @@ char *create_mem(char *filename, int mem_extra) {
   return mem;
 }
 
+//processes a line into a better format
 void mask_string(const char *input, char mask, char *output) {
   size_t len = strlen(input);
   for (size_t i = 0; i < len; i++) {
-    output[i] = mask & 1 << (len - i - 1) ? input[i] : '-';
+    output[i] = mask & 1 << (len - i - 1) ? input[i] : dash_char;
   }
-  output[len] = '\0';
+  output[len] = end_str_char;
 }
 
+//prints the debug number
 void debug_state(FILE *out, state_t state, char *mem) {
   for (int i = 0; i < 31; i++) {
     fprintf(out, "X%02d    = %016lx\n", i, state.reg[i]);
@@ -66,6 +63,7 @@ void debug_state(FILE *out, state_t state, char *mem) {
   }
 }
 
+//reads file and runs everything
 int main(int argc, char **argv) {
   // Check args
   if (argc < 2) {
@@ -74,7 +72,7 @@ int main(int argc, char **argv) {
   }
 
   int mem_extra = 0;
-  if (argc > 2 && strcmp(argv[2], "-l") == 0) {
+  if (argc > 2 && strcmp(argv[2], neg_one_str) == 0) {
     mem_extra = 11;
   }
 
