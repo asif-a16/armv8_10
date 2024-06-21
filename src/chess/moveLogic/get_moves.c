@@ -206,7 +206,7 @@ Move getValidMove(GameState *state) {
 
         // executes all possible moves on virtual board and makes sure they don't leave king in check
         for (int i = 0; i < possibleMoves.size; i++) {
-            if (simulateAndValidateMove(state, strtPos, possibleMoves)) {
+            if (simulateAndValidateMoveSingle(state, strtPos, possibleMoves.array[i])) {
                 addElement(&validmoves,possibleMoves.array[i]);
             }
         }

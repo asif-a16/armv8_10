@@ -1,8 +1,14 @@
 #include "graphics.h"
 
 #include <stdint.h>
+#include <string.h>
 
+#include "bitmap.h"
+#include "chess_library/chess_lib.h"
+#include "chess_library/utils/arrays.h"
+#include "delays.h"
 #include "display.h"
+#include "spi.h"
 #include "uart.h"
 
 uint8_t BUFFER[3 * WIDTH * HEIGHT];
@@ -28,10 +34,8 @@ void rect(int x, int y, int w, int h, int color) {
   }
 }
 
-void draw_chess_board() {
-  int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;  // choose the smaller dimension
-  int square_size = board_size / 8;                    // each square size
-  int board_pixel_size = square_size * 8;              // total size of the chess board in pixels
+void draw_chess_board(FixedArray *validmoves) {
+  int board_pixel_size = SQUARE_SIZE * 8;
 
   // calculate the starting position to center the board
   int start_x = 0;
@@ -40,38 +44,80 @@ void draw_chess_board() {
   // draw the chess board
   for (int y = 0; y < 8; y++) {
     for (int x = 0; x < 8; x++) {
-      // determine color of the square (black or white)
-      int color = ((x + y) % 2 == 0) ? CHESS_BOARD_WHITE : CHESS_BOARD_BLACK;
+      int pos = (7 - y) * 8 + x;
+      int color = !((x + y) % 2);
+      int final_color;
+      if (validmoves != 0 && isInArray(validmoves, pos)) {
+        final_color = CHESS_BOARD_VALID;
+      } else {
+        final_color = color ? CHESS_BOARD_WHITE : CHESS_BOARD_BLACK;
+      }
 
       // blit each square
-      rect(start_x + x * square_size, start_y + y * square_size, square_size, square_size, color);
+      rect(start_x + x * SQUARE_SIZE, start_y + y * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE, final_color);
     }
   }
 }
 
 typedef struct {
-  unsigned char magic[4];
-  unsigned int size;
-  unsigned char type;
-  unsigned char features;
-  unsigned char width;
-  unsigned char height;
-  unsigned char baseline;
-  unsigned char underline;
-  unsigned short fragments_offs;
-  unsigned int characters_offs;
-  unsigned int ligature_offs;
-  unsigned int kerning_offs;
-  unsigned int cmap_offs;
+  uint8_t magic[4];         /* SSFN magic bytes */
+  uint32_t size;            /* total size in bytes */
+  uint8_t type;             /* font family and style */
+  uint8_t features;         /* format features and revision */
+  uint8_t width;            /* overall width of the font */
+  uint8_t height;           /* overall height of the font */
+  uint8_t baseline;         /* horizontal baseline in grid pixels */
+  uint8_t underline;        /* position of under line in grid pixels */
+  uint16_t fragments_offs;  /* offset of fragments table */
+  uint32_t characters_offs; /* characters table offset */
+  uint32_t ligature_offs;   /* ligatures table offset */
+  uint32_t kerning_offs;    /* kerning table offset */
+  uint32_t cmap_offs;       /* color map offset */
 } __attribute__((packed)) sfn_t;
 
-typedef struct string_builder {
-  char buffer[256];
-  int length;
-  int color;
-  int x;
-  int y;
-} string_builder_t;
+unsigned int utf8_to_unicode(char *s) {
+  int c = 0;
+  if ((*s & 128) != 0) {
+    if (!(*s & 32)) {
+      c = ((*s & 0x1F) << 6) | (*(s + 1) & 0x3F);
+      s += 1;
+    } else if (!(*s & 16)) {
+      c = ((*s & 0xF) << 12) | ((*(s + 1) & 0x3F) << 6) | (*(s + 2) & 0x3F);
+      s += 2;
+    } else if (!(*s & 8)) {
+      c = ((*s & 0x7) << 18) | ((*(s + 1) & 0x3F) << 12) | ((*(s + 2) & 0x3F) << 6) | (*(s + 3) & 0x3F);
+      s += 3;
+    } else
+      c = 0;
+  } else
+    c = *s;
+  return c;
+}
+
+unsigned char *find_glyph(sfn_t *font, unsigned int c) {
+  int i, j;
+  unsigned char *ptr;
+  for (ptr = (unsigned char *)font + font->characters_offs, i = 0; i < 0x110000; i++) {
+    if (ptr[0] == 0xFF) {
+      i += 65535;
+      (ptr)++;
+    } else if ((ptr[0] & 0xC0) == 0xC0) {
+      j = (((ptr[0] & 0x3F) << 8) | ptr[1]);
+      i += j;
+      ptr += 2;
+    } else if ((ptr[0] & 0xC0) == 0x80) {
+      j = (ptr[0] & 0x3F);
+      i += j;
+      (ptr)++;
+    } else {
+      if ((unsigned int)i == c) {
+        return ptr;
+      }
+      ptr += 6 + ptr[1] * (ptr[0] & 0x40 ? 6 : 5);
+    }
+  }
+  return 0;
+}
 
 void print_string(string_builder_t *sb) {
   char *s = sb->buffer;
@@ -79,27 +125,14 @@ void print_string(string_builder_t *sb) {
   int y = sb->y;
 
   sfn_t *font = (sfn_t *)&_binary_src_font_sfn_start;
+
   unsigned char *ptr, *chr, *frg;
   unsigned int c;
   unsigned long o, p;
   int i, j, k, l, m, n;
 
   while (sb->length-- > 0) {
-    // UTF-8 to UNICODE code point
-    if ((*s & 128) != 0) {
-      if (!(*s & 32)) {
-        c = ((*s & 0x1F) << 6) | (*(s + 1) & 0x3F);
-        s += 1;
-      } else if (!(*s & 16)) {
-        c = ((*s & 0xF) << 12) | ((*(s + 1) & 0x3F) << 6) | (*(s + 2) & 0x3F);
-        s += 2;
-      } else if (!(*s & 8)) {
-        c = ((*s & 0x7) << 18) | ((*(s + 1) & 0x3F) << 12) | ((*(s + 2) & 0x3F) << 6) | (*(s + 3) & 0x3F);
-        s += 3;
-      } else
-        c = 0;
-    } else
-      c = *s;
+    c = utf8_to_unicode(s);
     s++;
     // handle carrige return
     if (c == '\r') {
@@ -111,26 +144,8 @@ void print_string(string_builder_t *sb) {
       continue;
     }
     // find glyph, look up "c" in Character Table
-    for (ptr = (unsigned char *)font + font->characters_offs, chr = 0, i = 0; i < 0x110000; i++) {
-      if (ptr[0] == 0xFF) {
-        i += 65535;
-        ptr++;
-      } else if ((ptr[0] & 0xC0) == 0xC0) {
-        j = (((ptr[0] & 0x3F) << 8) | ptr[1]);
-        i += j;
-        ptr += 2;
-      } else if ((ptr[0] & 0xC0) == 0x80) {
-        j = (ptr[0] & 0x3F);
-        i += j;
-        ptr++;
-      } else {
-        if ((unsigned int)i == c) {
-          chr = ptr;
-          break;
-        }
-        ptr += 6 + ptr[1] * (ptr[0] & 0x40 ? 6 : 5);
-      }
-    }
+    chr = find_glyph(font, c);
+
     if (!chr) continue;
     // uncompress and display fragments
     ptr = chr + 6;
@@ -164,6 +179,47 @@ void print_string(string_builder_t *sb) {
   }
 }
 
+coord_t string_size(char *s) {
+  int length = strlen(s);
+
+  sfn_t *font = (sfn_t *)&_binary_src_font_sfn_start;
+
+  unsigned char *chr;
+  unsigned int c;
+
+  coord_t size = {0, 0};
+
+  int x = 0;
+  int y = 0;
+
+  while (length-- > 0) {
+    c = utf8_to_unicode(s);
+    s++;
+    if (c == '\r') {
+      x = 0;
+      continue;
+    } else if (c == '\n' || x >= WIDTH - font->width) {
+      x = 0;
+      y += font->height;
+      continue;
+    }
+    chr = find_glyph(font, c);
+    if (!chr) continue;
+    x += chr[4] + 1;
+    y += chr[5];
+
+    if (x > size.x) {
+      size.x = x;
+    }
+    if (y > size.y) {
+      size.y = y;
+    }
+  }
+  return size;
+}
+
+
+
 void string_builder_init(string_builder_t *sb, int x, int y, int color) {
   sb->length = 0;
   sb->color = color;
@@ -179,6 +235,10 @@ void string_builder_append(string_builder_t *sb, char *s) {
 }
 
 void string_builder_append_int(string_builder_t *sb, int n) {
+  if (n == 0) {
+    sb->buffer[sb->length++] = '0';
+    return;
+  }
   char buffer[16];
   int i = 0;
   while (n > 0) {
@@ -190,35 +250,108 @@ void string_builder_append_int(string_builder_t *sb, int n) {
   }
 }
 
-void draw_terminal() {
-  int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;
-  rect(board_size, 0, WIDTH - board_size, HEIGHT, BLACK);
+void string_builder_append_byte(string_builder_t *sb, uint8_t b) {
+  char buffer[9];
+  for (int i = 0; i < 8; i++) {
+    buffer[i] = (b & (1 << (7 - i))) ? '1' : '0';
+  }
+  buffer[8] = '\0';
+  string_builder_append(sb, buffer);
+}
 
-  string_builder_t sb;
-  string_builder_init(&sb, board_size + 10, 10, WHITE);
-  string_builder_append(&sb, "Current game:\nBoard size:");
-  string_builder_append_int(&sb, board_size);
-  // Example chess game move list
-  string_builder_append(&sb, "\nMove List:");
-  string_builder_append(&sb, "\n1. e4 e5");
-  string_builder_append(&sb, "\n2. Nf3 Nc6");
-  string_builder_append(&sb, "\n3. Bb5 a6");
-  string_builder_append(&sb, "\n4. Ba4 Nf6");
-  string_builder_append(&sb, "\n5. O-O Be7");
-  string_builder_append(&sb, "\n6. Re1 b5");
-  string_builder_append(&sb, "\n7. Bb3 d6");
-  string_builder_append(&sb, "\n8. c3 O-O");
-  string_builder_append(&sb, "\n9. d4 Bg4");
-  string_builder_append(&sb, "\n10. d5 Na5");
-  print_string(&sb);
+void print_piece(int x, int y, const int *piece) {
+  int i = 0;
+  int pos = 0;
+  while (piece[i] != 0) {
+    int count = piece[i++];
+    int color = piece[i++];
+    for (int j = 0; j < count; j++) {
+      int px = x + pos % 40;
+      int py = y + pos / 40;
+      pos++;
+      int pixel_index = (py * WIDTH + px) * 3;
+      if (color < BUFFER[pixel_index]) {
+        BUFFER[pixel_index] = color;
+      }
+      if (color < BUFFER[pixel_index + 1]) {
+        BUFFER[pixel_index + 1] = color;
+      }
+      if (color < BUFFER[pixel_index + 2]) {
+        BUFFER[pixel_index + 2] = color;
+      }
+    }
+  }
 }
 
 void graphics_init() {
+  spi_init();
+  wait_msec(100);
   disp_init();
-  uart_init();
-
   rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
-  draw_chess_board();
-  draw_terminal();
-  update(BUFFER, 0, 0, WIDTH, HEIGHT);
 }
+
+void graphics_update(int x, int y, int w, int h) {
+  update(BUFFER, x, y, w, h);
+}
+
+const int *get_piece(piece_t piece) {
+  switch (piece) {
+    case P:
+      return white_pawn;
+    case N:
+      return white_knight;
+    case B:
+      return white_bishop;
+    case R:
+      return white_rook;
+    case Q:
+      return white_queen;
+    case K:
+      return white_king;
+    case p:
+      return black_pawn;
+    case n:
+      return black_knight;
+    case b:
+      return black_bishop;
+    case r:
+      return black_rook;
+    case q:
+      return black_queen;
+    case k:
+      return black_king;
+    default:
+      return 0;
+  }
+}
+
+void draw_state(GameState *state, FixedArray *validmoves) {
+  rect(0, 0, WIDTH, HEIGHT, BACKGROUND);
+  draw_chess_board(validmoves);
+  for (int i = 0; i < 64; i++) {
+    int x = i % 8;
+    int y = 7 - i / 8;
+    int piece = state->board[i];
+    if (piece != 16) {
+      const int *bitmap = get_piece(piece);
+      if (bitmap != 0)
+        print_piece(x * 40, y * 40, bitmap);
+    }
+  }
+  // Draw FEN history
+  // string_builder_t sb;
+  // string_builder_init(&sb, HEIGHT + 10, 10, WHITE);
+  // string_builder_append(&sb, "FEN:\n");
+  // for(int i = 0; i < state->history_size; i++) {
+  //   string_builder_append_int(&sb, i);
+  //   string_builder_append(&sb, ": ");
+  //   string_builder_append(&sb, state->history[i].fen);
+  //   string_builder_append(&sb, "\n");
+  // }
+  // string_builder_append(&sb, "Game: ");
+  // string_builder_append_int(&sb, state->endReason);
+  // string_builder_append(&sb, "\nCurrent player: ");
+  // string_builder_append_int(&sb, state->currentPlayer);
+  // print_string(&sb);
+}
+// hey

@@ -39,8 +39,9 @@ SECTIONS
 
     /* Load the heap and stack */
     __heap_start = .;
-    . = . + 0x10000;
+    . = . + 0x100000;
     __heap_end = .;
-    . = . + 0x10000;
+    . = . + 0x100000;
     stack_top = .;
+    __end = .;
 }
