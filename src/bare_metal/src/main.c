@@ -86,6 +86,14 @@ int main() {
     addElement(&previousvalidmoves, end);
     update_changed_squares(&previousvalidmoves);
     initFixedArray(&previousvalidmoves);
+    reset_special_update_squares(&state);
+
+    // rect(0, 0, 100, 50, 0x000000);
+    // string_builder_t sb;
+    // string_builder_init(&sb, 0, 0, 0xFF0000);
+    // string_builder_append_int(&sb, diff.size);
+    // print_string(&sb);
+    // graphics_update(0, 0, 100, 50);
   }
 
   return 0;

@@ -22,6 +22,13 @@ bool isInLargeArray(FixedArrayLarge *fa, int value) {
   return false;
 }
 
+void initCircularArray(CircularArray *ca) {
+    ca->head = 0;
+    for (int i = 0; i < CIRCULAR_ARRAY_SIZE; i++) {
+        ca->array[i][0] = '\0';
+    }
+}
+
 void initFixedArray(FixedArray *fa) {
   fa->size = 0;
 }
@@ -41,6 +48,12 @@ void initFixedArrayMedium(FixedArrayMedium *fa) {
 void addElementSmall(FixedArraySmall *fa, int element) {
   fa->array[fa->size] = element;
   fa->size++;
+}
+
+void addElementCircular(CircularArray* ca, const char* str) {
+    my_strncpy(ca->array[ca->head], str, MAX_STR_LEN - 1);
+    ca->array[ca->head][MAX_STR_LEN - 1] = '\0';
+    ca->head = (ca->head + 1) % CIRCULAR_ARRAY_SIZE;
 }
 
 void addElement(FixedArray *fa, int element) {

@@ -4,105 +4,111 @@
 
 #include "parser.h"
 
+//makes binary number for arithmemtic and logic operations
 void arith_logic(instr_t instr, int *bin, int pos) {
-  int out = instr.sf << 31;
-  out |= OPCODE(instr.type) << 29;
+  int out = instr.sf << sf_loc;
+  out |= OPCODE(instr.type) << opcode_loc;
 
   if (instr.is_immediate) {
     // Immediate
-    out |= 0x1 << 28;
+    out |= 0x1 << imm_bit_loc;
     if (M(instr.type)) {
       // Wide Move
-      out |= 0x5 << 23;
-      out |= (instr.shift_amount & 0x3) << 21;
-      out |= (instr.imm & 0xFFFF) << 5;
+      out |= imm_wide_mask << wide_loc;
+      out |= (instr.shift_amount & imm_sh_mask) << imm_shift_loc;
+      out |= (instr.imm & imm_imm_mask) << imm_imm_loc;
     } else {
       // Arithmetic
-      out |= 0x2 << 23;
-      out |= (instr.shift_amount > 0) << 22;
-      out |= (instr.imm & 0xFFF) << 10;
-      out |= instr.rsrc << 5;
+      out |= ari_mask << arith_loc;
+      out |= (instr.shift_amount > 0) << ari_shift_loc;
+      out |= (instr.imm & ari_imm_mask) << ari_imm_loc;
+      out |= instr.rsrc << ari_rsrc_loc;
     }
   } else {
     // Register
-    out |= 0x5 << 25;
-    out |= OPR(instr.type) << 24;
-    out |= instr.shift << 22;
-    out |= N(instr.type) << 21;
-    out |= instr.rsrc2 << 16;
-    out |= (instr.shift_amount & 0x3F) << 10;
-    out |= instr.rsrc << 5;
+    out |= reg_mask << reg_loc;
+    out |= OPR(instr.type) << reg_opr_loc;
+    out |= instr.shift << reg_shift_loc;
+    out |= N(instr.type) << reg_n_loc;
+    out |= instr.rsrc2 << reg_rsrc2_loc;
+    out |= (instr.shift_amount & reg_sh_mask) << reg_snum_loc;
+    out |= instr.rsrc << reg_rsrc_loc;
   }
   out |= instr.rdest;
   bin[pos] = out;
 }
 
+//makes binary number of r mutliplication
 void mult(instr_t instr, int *bin, int pos) {
-  int out = instr.sf << 31;
-  out |= 0x1B << 24;
-  out |= instr.rsrc2 << 16;
-  out |= N(instr.type) << 15;
-  out |= instr.rsrc3 << 10;
-  out |= instr.rsrc << 5;
+  int out = instr.sf << sf_loc;
+  out |= mul_mask << mul_opc_loc;
+  out |= instr.rsrc2 << mul_rsrc2_loc;
+  out |= N(instr.type) << mul_n_loc;
+  out |= instr.rsrc3 << mul_rsrc3_loc;
+  out |= instr.rsrc << mul_rsrc_loc;
   out |= instr.rdest;
   bin[pos] = out;
 }
 
+//makes binary number for mem access
 void mem_acc(instr_t instr, int *bin, int pos) {
-  int out = instr.sf << 30;
+  int out = instr.sf << mem_sf_loc;
   if (instr.memory_access == LIT) {
     // Literal
-    out |= 0x3 << 27;
-    out |= (instr.imm & 0x7FFFF) << 5;
+    out |= mem_lit_mask << mem_lit_loc;
+    out |= (instr.imm & mem_lit_imm_mask) << mem_lit_imm;
   } else {
     // SDT
-    out |= 0x17 << 27;
-    out |= M(instr.type) << 22;
-    out |= instr.rsrc << 5;
+    out |= mem_sdt_mask << mem_sdt_loc;
+    out |= M(instr.type) << mem_m_loc;
+    out |= instr.rsrc << mem_rsrc_loc;
     switch (instr.memory_access) {
       case UNS:
         // Unsigned
-        out |= 0x1 << 24;
-        out |= (instr.imm & 0xFFF) << 10;
+        out |= one_mask << mem_uns_loc;
+        out |= (instr.imm & mem_uns_imm_mask) << mem_imm_uns;
         break;
       case REG:
         // Register
-        out |= 0x1 << 21;
-        out |= 0xD << 11;
-        out |= instr.rsrc2 << 16;
+        out |= one_mask << mem_reg_loc;
+        out |= mem_reg_mask << mem_reg2_loc;
+        out |= instr.rsrc2 << mem_rsrc2_loc;
         break;
       default:
         // Pre/Post
-        out |= (instr.imm & 0x1FF) << 12;
-        out |= (instr.memory_access == PRE) << 11;
-        out |= 0x1 << 10;
+        out |= (instr.imm & mem_pp_mask) << mem_pimm_loc;
+        out |= (instr.memory_access == PRE) << mem_pre_loc;
+        out |= one_mask << mem_pp_loc;
     }
   }
-
   out |= instr.rdest;
   bin[pos] = out;
 }
 
+
+//makes binary number for branching operations
 void branch(instr_t instr, int *bin, int pos) {
   char opcode = OPCODE(instr.type);
-  int out = opcode << 30;
-  out |= 0x5 << 26;
+  int out = opcode << bra_op_loc;
+  out |= bra_mask << bra_loc;
   switch (opcode) {
     case 0:
-      out |= (instr.imm & 0x3FFFFFF);
+      out |= (instr.imm & bra_0_imm_mask);
       break;
     case 1:
-      out |= (instr.imm & 0x7FFFF) << 5;
+      out |= (instr.imm & bra_1_imm_mask) << bra_imm_loc;
       out |= instr.cond;
       break;
     case 3:
-      out |= 0x21F << 16;
-      out |= instr.rsrc << 5;
+      out |= bra_3_mask << bra_code_loc;
+      out |= instr.rsrc << bra_rsrc_loc;
       break;
   }
   bin[pos] = out;
 }
 
+//given coorect parameters, call the respective functions 
+//for binary number construction
 void assemble(instr_t *instrs, int instrs_count, int *bin) {
   for (int i = 0; i < instrs_count; i++) {
     instr_t instr = instrs[i];
@@ -112,7 +118,7 @@ void assemble(instr_t *instrs, int instrs_count, int *bin) {
       continue;
     } 
 
-    switch (instr.type >> 5) {
+    switch (instr.type >> ass_type_loc) {
       case 0:
         arith_logic(instr, bin, i);
         break;

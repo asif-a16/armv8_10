@@ -32,6 +32,8 @@ typedef struct {
   piece_t pieceToMove;
 } Move;
 
+
+
 typedef struct {
   piece_t board[64];
   int currentPlayer;
@@ -50,6 +52,7 @@ typedef struct {
   bool promotePawn;
   int pieceSelectedPos;
   Move prevPawnMove;
+  uint8_t extra_update[2];
 } GameState;
 
 #include "utils/arrays.h"
@@ -61,6 +64,7 @@ void get_moves(FixedArray *validmoves, int pos, GameState *state);
 void executeMove(int endPos, GameState *state);
 void updatePostMove(GameState *state);
 void promotePawn(GameState *state, int chosenPiece);
+void reset_special_update_squares(GameState *state);
 
 // Helpers
 void switchPlayer(int *currentPlayer);
