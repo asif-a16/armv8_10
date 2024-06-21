@@ -44,7 +44,7 @@ bool hasLegalMoves(GameState *state) {
     FixedArray currentPiecePossibleMoves;
     getPossibleMoves(&currentPiecePossibleMoves, state->board, i, state->previousMove);
     addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
-    if (simulateAndValidateMove(state, i, &currentPiecePossibleMoves)) {
+    if (simulateAndValidateMoves(state, i, &currentPiecePossibleMoves)) {
       return true;
     }
   }
@@ -66,7 +66,7 @@ void getLegalMoves(GameState *state, FixedArrayLarge *enemyMoves) {
     FixedArray currentPiecePossibleMoves;
     getPossibleMoves(&currentPiecePossibleMoves, state->board, i, state->previousMove);
     addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
-    if (simulateAndValidateMove(state, i, &currentPiecePossibleMoves)) {
+    if (simulateAndValidateMoves(state, i, &currentPiecePossibleMoves)) {
       addElementLarge(enemyMoves, i);
     }
   }
@@ -102,19 +102,23 @@ void addKingCastlingMoves(GameState *state, FixedArray *moves, piece_t piece) {
   }
 }
 
-bool simulateAndValidateMove(GameState *state, int startPos, FixedArray *possibleMoves) {
+bool simulateAndValidateMoves(GameState *state, int startPos, FixedArray *possibleMoves) {
   for (int j = 0; j < possibleMoves->size; j++) {
-    GameState tempState;
-    copyGameState(&tempState, state);
-
-    executeMove(possibleMoves->array[j], &tempState);
-    switchPlayer(&tempState.currentPlayer);
-
-    if (!isInCheck(&tempState)) {
+    if (simulateAndValidateMove(state, startPos, possibleMoves->array[j])) {
       return true;
     }
   }
   return false;
+}
+
+bool simulateAndValidateMove(GameState *state, int startPos, int endpos) {
+  GameState tempState;
+  copyGameState(&tempState, state);
+
+  executeMove(endpos, &tempState);
+  switchPlayer(&tempState.currentPlayer);
+
+  return !isInCheck(&tempState);
 }
 
 void checkIfCheckmatedOrStalemateAndUpdateState(GameState *state) {

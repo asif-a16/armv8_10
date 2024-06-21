@@ -129,7 +129,7 @@ void get_moves(FixedArray *validmoves, int pos, GameState *state) {
   // executes all possible moves on virtual board and makes sure they don't leave king in check
   for (int i = 0; i < possibleMoves.size; i++) {
     wait_cycles(1);
-    if (simulateAndValidateMove(state, pos, &possibleMoves)) {
+    if (simulateAndValidateMove(state, pos, possibleMoves.array[i])) {
       addElement(validmoves, possibleMoves.array[i]);
     }
   }
@@ -198,7 +198,7 @@ void executePawnMove(GameState *state, Move *move) {
       state->extra_update[0] = move->endPos - 8;
     }
 
-  } else { // from black's side
+  } else {  // from black's side
     if ((move->strtPos) >= 48 && (move->strtPos) < 56 && (move->endPos) >= 32 && (move->endPos) < 40) {
       state->previousMove = move->endPos;
       return;
