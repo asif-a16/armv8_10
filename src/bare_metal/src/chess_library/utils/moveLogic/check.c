@@ -2,7 +2,6 @@
 
 #include <stdbool.h>
 
-#include "../../../graphics.h"
 #include "../../../delays.h"
 #include "../../chess_lib.h"
 #include "get_moves.h"

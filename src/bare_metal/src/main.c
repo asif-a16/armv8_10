@@ -110,6 +110,9 @@ int main() {
     }
 
     executeMove(end, &state);
+    if (state.promotePawn) {
+      promotePawn(&state, state.currentPlayer ? q : Q);
+    }
     updatePostMove(&state);
 
     draw_state(&state, &empty);
@@ -133,10 +136,16 @@ int main() {
       char* final = "";
       my_strcat(final, reason);
       my_strcat(final, "\n");
-      my_strcat(final, state.currentPlayer ? "White" : "Black");
-      my_strcat(final, " wins");
+
+      if (state.endReason == Checkmate) {
+        my_strcat(final, state.currentPlayer ? "White" : "Black");
+        my_strcat(final, " wins");
+      } else {
+        my_strcat(final, "Draw");
+      }
 
       draw_centered_string(final, HEIGHT / 2, HEIGHT / 2, TEXT_NORMAL, 0, 10);
+      break;
     }
   }
 
