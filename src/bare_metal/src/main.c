@@ -75,6 +75,7 @@ int main() {
       draw_state(&state, &empty);
       update_changed_squares(&previousvalidmoves);
       initFixedArray(&previousvalidmoves);
+      while (is_touching());
       continue;
     }
 
@@ -84,6 +85,12 @@ int main() {
     draw_state(&state, &empty);
     addElement(&previousvalidmoves, start);
     addElement(&previousvalidmoves, end);
+    if (state.extra_update[0] != 64) {
+      addElement(&previousvalidmoves, state.extra_update[0]);
+    }
+    if (state.extra_update[1] != 64) {
+      addElement(&previousvalidmoves, state.extra_update[1]);
+    }
     update_changed_squares(&previousvalidmoves);
     initFixedArray(&previousvalidmoves);
     reset_special_update_squares(&state);

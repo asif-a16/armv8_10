@@ -10,7 +10,7 @@ chess_test = chess_test
 
 .PHONY: all clean
 
-all: assemble emulate #chess chess_tests
+all: assemble emulate chess chess_tests
 
 CHESS_OBJS = chess/arrays.o chess/board.o chess/piece_t.o chess/game_end.o \
 	chess/moveLogic/get_moves.o chess/moveLogic/move_validation.o chess/moveLogic/check.o \
