@@ -3,6 +3,7 @@
 
 #include "../../chess_lib.h"
 #include "../arrays.h"
+#include "queen_moves.h"
 
 void kMoves(FixedArray *validMoves, piece_t *board, int pos);
 void kEndpoints(FixedArraySmall *endpoints, piece_t *board, int pos);
