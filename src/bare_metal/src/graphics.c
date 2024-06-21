@@ -215,10 +215,25 @@ coord_t string_size(char *s) {
       size.y = y;
     }
   }
+  size.y += font->height;
   return size;
 }
 
+void draw_centered_string(char *string, int x, int y, int col, int bg, int padding) {
+  coord_t size = string_size(string);
+  int xp = x - size.x / 2;
+  int yp = y - size.y / 2;
+  string_builder_t sb;
+  string_builder_init(&sb, xp, yp, col);
+  string_builder_append(&sb, string);
 
+  if (bg != -1) {
+    rect(xp - padding, yp - padding, size.x + 2 * padding, size.y + 2 * padding, bg);
+  }
+
+  print_string(&sb);
+  graphics_update(xp - padding, yp - padding, size.x + 2 * padding, size.y + 2 * padding);
+}
 
 void string_builder_init(string_builder_t *sb, int x, int y, int color) {
   sb->length = 0;
@@ -338,20 +353,9 @@ void draw_state(GameState *state, FixedArray *validmoves) {
         print_piece(x * 40, y * 40, bitmap);
     }
   }
-  // Draw FEN history
-  // string_builder_t sb;
-  // string_builder_init(&sb, HEIGHT + 10, 10, WHITE);
-  // string_builder_append(&sb, "FEN:\n");
-  // for(int i = 0; i < state->history_size; i++) {
-  //   string_builder_append_int(&sb, i);
-  //   string_builder_append(&sb, ": ");
-  //   string_builder_append(&sb, state->history[i].fen);
-  //   string_builder_append(&sb, "\n");
-  // }
-  // string_builder_append(&sb, "Game: ");
-  // string_builder_append_int(&sb, state->endReason);
-  // string_builder_append(&sb, "\nCurrent player: ");
-  // string_builder_append_int(&sb, state->currentPlayer);
-  // print_string(&sb);
+  string_builder_t sb;
+  string_builder_init(&sb, HEIGHT + 10, 10, WHITE);
+  string_builder_append(&sb, state->currentPlayer ? "Black" : "White");
+  string_builder_append(&sb, " to move\n");
+  print_string(&sb);
 }
-// hey

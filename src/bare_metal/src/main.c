@@ -1,5 +1,6 @@
 #include "chess_library/chess_lib.h"
 #include "chess_library/utils/arrays.h"
+#include "chess_library/utils/my_string.h"
 #include "chess_library/utils/piece_t.h"
 #include "delays.h"
 #include "display.h"
@@ -121,20 +122,21 @@ int main() {
       addElement(&previousvalidmoves, state.extra_update[1]);
     }
     update_changed_squares(&previousvalidmoves);
+    graphics_update(HEIGHT, 0, WIDTH - HEIGHT, HEIGHT);
     fullyClearFixedArray(&previousvalidmoves);
     reset_special_update_squares(&state);
 
     if (state.endReason != None) {
       char* reason;
       get_reason_string(&reason, state.endReason);
-      int width = string_size(reason).x;
-      rect((HEIGHT - width) / 2, HEIGHT / 2 - 8, width, 16, 0x000000);
-      string_builder_t sb;
-      string_builder_init(&sb, (HEIGHT - width) / 2, HEIGHT / 2 - 8, 0xFF0000);
-      string_builder_append(&sb, reason);
-      print_string(&sb);
-      graphics_update((HEIGHT - width) / 2, HEIGHT / 2 - 8, width, 16);
-      break;
+
+      char* final = "";
+      my_strcat(final, reason);
+      my_strcat(final, "\n");
+      my_strcat(final, state.currentPlayer ? "White" : "Black");
+      my_strcat(final, " wins");
+
+      draw_centered_string(final, HEIGHT / 2, HEIGHT / 2, TEXT_NORMAL, 0, 10);
     }
   }
 
