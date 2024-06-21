@@ -46,19 +46,21 @@ bool blackCanCastleLong(GameState *state) {
 
 void kEndpoints(FixedArraySmall *endpoints, piece_t *board, int pos) {
   initFixedArraySmall(endpoints);
-  FixedArraySmall temp;
-  initFixedArraySmall(&temp);
-  int lastsize = temp.size;
+  FixedArraySmall possibleMoves;
+  initFixedArraySmall(&possibleMoves);
 
-  int possibleMoves[] = {pos + North, pos + NorthEast, pos + East, pos - SouthEast, pos - South, pos - SouthWest, pos - West};
+  if (pos <= 55) { addElementSmall(possibleMoves,pos + North); }
+  if (pos <= 55 && pos % 8 < 7) { addElementSmall(possibleMoves,pos + NorthEast); }
+  if (pos % 8 < 7) { addElementSmall(possibleMoves,pos + East); }
+  if (pos % 8 < 7 && pos >= 8) { addElementSmall(possibleMoves,pos + SouthEast); }
+  if (pos >= 8) { addElementSmall(possibleMoves,pos + South); }
+  if (pos >= 8 && pos % 8 > 0) { addElementSmall(possibleMoves,pos + SouthWest); }
+  if (pos % 8 > 0) { addElementSmall(possibleMoves,pos + West); }
+  if (pos % 8 > 0 && pos <= 55) { addElementSmall(possibleMoves,pos + NorthWest); }
 
-  for (int i = 0; i < sizeof(possibleMoves) / sizeof(int); i++) {
-    if (validateMove(board, pos, possibleMoves[i])) {
-      directionalEndpoint(board, pos, possibleMoves[i] - pos, &temp);
-      if (temp.size > lastsize) {
-        addElementSmall(endpoints, possibleMoves[i]);
-      }
-      lastsize = temp.size;
+  for (int i = 0; i < possibleMoves.size; i++) {
+    if (validateMove(board, pos, possibleMoves.array[i])) {
+      addElementSmall(endpoints, possibleMoves.array[i]);
     }
   }
 }
