@@ -50,9 +50,9 @@ void addElementSmall(FixedArraySmall *fa, int element) {
   fa->size++;
 }
 
-void addElementCircular(CircularArray* ca, const char* str) {
-    my_strncpy(ca->array[ca->head], str, MAX_STR_LEN - 1);
-    ca->array[ca->head][MAX_STR_LEN - 1] = '\0';
+void addElementCircular(CircularArray* ca, char* str) {
+    my_strncpy(ca->array[ca->head], str, NOTATION_LENGTH - 1);
+    ca->array[ca->head][NOTATION_LENGTH - 1] = '\0';
     ca->head = (ca->head + 1) % CIRCULAR_ARRAY_SIZE;
 }
 

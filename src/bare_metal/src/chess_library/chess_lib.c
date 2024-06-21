@@ -43,7 +43,6 @@ void initializeGameState(GameState *state) {
   }
   state->pieceIsSelected = state->promotePawn = false;
   state->pieceSelectedPos = -1;
-  state->updateSpecial = -1;
   state->extra_update[0] = 64;
   state->extra_update[1] = 64;
 }

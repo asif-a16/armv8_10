@@ -2,6 +2,7 @@
 #define ARMV8_10_CHESS_LIB_H
 
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "utils/piece_t.h"
 
@@ -9,7 +10,6 @@
 #define MAX_FEN_SIZE 96
 #define WHITE_PLAYER 0
 #define BLACK_PLAYER 1
-\
 
 typedef enum {
   None,

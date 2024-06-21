@@ -37,7 +37,7 @@ typedef struct {
 } CircularArray;
 
 void initCircularArray(CircularArray *ca);
-void addElementCircular(CircularArray *ca, const char* str);
+void addElementCircular(CircularArray *ca, char* str);
 void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
 void initFixedArrayMedium(FixedArrayMedium *fa);
