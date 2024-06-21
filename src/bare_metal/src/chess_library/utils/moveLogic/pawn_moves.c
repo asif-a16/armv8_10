@@ -20,8 +20,8 @@ void addEnPassant(int pos, int prev, FixedArraySmall *possibleMoves, piece_t pie
                 addElementSmall(&possibleEP, pos - 9);
         }
         for (int i = 0; i < possibleEP.size; i++) {
-            if (possibleEP[i] >= 16 && possibleEP[i] < 24 && possibleEP[i] + 8 == prev) {
-                addElementSmall(possibleMoves, possibleEP[i]);
+            if (possibleEP.array[i] >= 16 && possibleEP.array[i] < 24 && possibleEP.array[i] + 8 == prev) {
+                addElementSmall(possibleMoves, possibleEP.array[i]);
             }
         }
     } else {
@@ -37,8 +37,8 @@ void addEnPassant(int pos, int prev, FixedArraySmall *possibleMoves, piece_t pie
                 addElementSmall(&possibleEP, pos + 9);
         }
     for (int i = 0; i < 2; i++) {
-        if (possibleEP[i] >= 40 && possibleEP[i] < 48 && possibleEP[i] - 8 == prev) {
-            addElementSmall(possibleMoves, possibleEP[i]);
+        if (possibleEP.array[i] >= 40 && possibleEP.array[i] < 48 && possibleEP.array[i] - 8 == prev) {
+            addElementSmall(possibleMoves, possibleEP.array[i]);
         }
     }
   }
