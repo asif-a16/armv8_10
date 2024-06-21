@@ -48,12 +48,15 @@ void kEndpoints(FixedArraySmall *endpoints, piece_t *board, int pos) {
   initFixedArraySmall(endpoints);
   FixedArraySmall temp;
   initFixedArraySmall(temp);
+  int lastsize = temp.size;
 
   int possibleMoves[] = {pos + North, pos + NorthEast, pos + East, pos - SouthEast, pos - South, pos - SouthWest, pos - West};
 
   for (int i = 0; i < sizeof(possibleMoves) / sizeof(int); i++) {
-    if (validateMove(board, pos, possibleMoves[i]) && directionalEndpoint(board, pos, possibleMoves[i] - pos, temp)) {
-      addElementSmall(endpoints, possibleMoves[i]);
+    if (validateMove(board, pos, possibleMoves[i])) {
+        directionalEndpoint(board, pos, possibleMoves[i] - pos, temp)
+        if (temp.size > lastsize){ addElementSmall(endpoints, possibleMoves[i]); }
+        lastsize = temp.size;
     }
   }
 }
