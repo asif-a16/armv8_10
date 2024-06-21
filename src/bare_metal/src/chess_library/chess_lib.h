@@ -32,6 +32,8 @@ typedef struct {
   piece_t pieceToMove;
 } Move;
 
+
+
 typedef struct {
   piece_t board[64];
   int currentPlayer;

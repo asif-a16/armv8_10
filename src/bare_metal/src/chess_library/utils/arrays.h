@@ -6,7 +6,10 @@
 #define MAX_MOVES 28
 #define FULL_BOARD_SIZE 64
 #define MAX 112
+#define CIRCULAR_ARRAY_SIZE 10
+#define NOTATION_LENGTH 16
 #include <stdbool.h>
+#include "my_string.h"
 
 typedef struct {
   int array[MAX_ENDPOINTS];
@@ -28,6 +31,13 @@ typedef struct {
   int size;
 } FixedArrayLarge;
 
+typedef struct {
+    char array[CIRCULAR_ARRAY_SIZE][NOTATION_LENGTH];
+    int head;
+} CircularArray;
+
+void initCircularArray(CircularArray *ca);
+void addElementCircular(CircularArray *ca, const char* str);
 void initFixedArrayLarge(FixedArrayLarge *fa);
 void initFixedArray(FixedArray *fa);
 void initFixedArrayMedium(FixedArrayMedium *fa);
