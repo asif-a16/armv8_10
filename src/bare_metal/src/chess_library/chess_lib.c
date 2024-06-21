@@ -43,6 +43,14 @@ void initializeGameState(GameState *state) {
   }
   state->pieceIsSelected = state->promotePawn = false;
   state->pieceSelectedPos = -1;
+  state->updateSpecial = -1;
+  state->extra_update[0] = 64;
+  state->extra_update[1] = 64;
+}
+
+void reset_special_update_squares(GameState *state) {
+  state->extra_update[0] = 64;
+  state->extra_update[1] = 64;
 }
 
 void copyGameState(GameState *to, GameState *from) {
@@ -74,6 +82,10 @@ void copyGameState(GameState *to, GameState *from) {
   to->promotePawn = from->promotePawn;
   to->pieceSelectedPos = from->pieceSelectedPos;
   to->prevPawnMove = from->prevPawnMove;
+  for (int i = 0; i < 2; i++) {
+    wait_cycles(1);
+    to->extra_update[i] = from->extra_update[i];
+  }
 }
 
 void get_moves(FixedArray *validmoves, int pos, GameState *state) {
@@ -184,9 +196,10 @@ void executePawnMove(GameState *state, Move *move) {
 
     if (isFileDifferent && isEndPosEmpty) {
       removePiece(state->board, move->endPos - 8);
+      state->extra_update[0] = move->endPos - 8;
     }
 
-  } else {
+  } else { // from black's side
     if ((move->strtPos) >= 48 && (move->strtPos) < 56 && (move->endPos) >= 32 && (move->endPos) < 40) {
       state->previousMove = move->endPos;
       return;
@@ -195,6 +208,7 @@ void executePawnMove(GameState *state, Move *move) {
 
     if (isFileDifferent && isEndPosEmpty) {
       removePiece(state->board, move->endPos + 8);
+      state->extra_update[0] = move->endPos + 8;
     }
   }
 
@@ -239,10 +253,16 @@ void executeMove(int endPos, GameState *state) {
     case K:
       state->previousMove = -1;
       if (move.endPos == 6 && !(state->wKingHasMoved || state->wHRookHasMoved)) {
+        state->extra_update[0] = 7;
+        state->extra_update[1] = 5;
+
         removePiece(state->board, 7);
         addPiece(state->board, R, 5);
       }
       if (move.endPos == 2 && !(state->wKingHasMoved || state->wARookHasMoved)) {
+        state->extra_update[0] = 0;
+        state->extra_update[1] = 3;
+
         removePiece(state->board, 0);
         addPiece(state->board, R, 3);
       }
@@ -251,10 +271,16 @@ void executeMove(int endPos, GameState *state) {
     case k:
       state->previousMove = -1;
       if (move.endPos == 62 && !(state->bKingHasMoved || state->bHRookHasMoved)) {
+        state->extra_update[0] = 63;
+        state->extra_update[1] = 61;
+
         removePiece(state->board, 63);
         addPiece(state->board, r, 61);
       }
       if (move.endPos == 58 && !(state->bKingHasMoved || state->bARookHasMoved)) {
+        state->extra_update[0] = 56;
+        state->extra_update[1] = 59;
+
         removePiece(state->board, 56);
         addPiece(state->board, r, 59);
       }
