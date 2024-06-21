@@ -47,12 +47,12 @@ bool blackCanCastleLong(GameState *state) {
 void kEndpoints(FixedArraySmall *endpoints, piece_t *board, int pos) {
   initFixedArraySmall(endpoints);
   FixedArray queenMoves;
-  qMoves(&queenMoves,board,pos);
+  qMoves(&queenMoves, board, pos);
 
   int possibleMoves[] = {pos + 8, pos + 9, pos + 1, pos - 7, pos - 8, pos - 9, pos - 1};
 
-    for (int i = 0; i < sizeof(possibleMoves) / sizeof(int); i++) {
-    if (validateMove(board, pos, possibleMoves[i]) && isInArray(queenMoves,possibleMoves[i])) {
+  for (int i = 0; i < sizeof(possibleMoves) / sizeof(int); i++) {
+    if (validateMove(board, pos, possibleMoves[i]) && isInArray(&queenMoves, possibleMoves[i])) {
       addElementSmall(endpoints, possibleMoves[i]);
     }
   }
