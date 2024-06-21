@@ -1,21 +1,18 @@
 #include "chess_library/chess_lib.h"
 #include "chess_library/utils/arrays.h"
+#include "chess_library/utils/piece_t.h"
 #include "delays.h"
 #include "display.h"
 #include "graphics.h"
 #include "input.h"
 #include "uart.h"
 
-#define WIDTH 480
-#define HEIGHT 320
-
 void update_changed_squares(FixedArray* validmoves) {
-  int square_size = (WIDTH < HEIGHT) ? WIDTH / 8 : HEIGHT / 8;
   for (int i = 0; i < validmoves->size; i++) {
     int square = validmoves->array[i];
-    int x = (square % 8) * square_size;
-    int y = (7 - square / 8) * square_size;
-    graphics_update(x, y, square_size, square_size);
+    int x = (square % 8) * SQUARE_SIZE;
+    int y = (7 - square / 8) * SQUARE_SIZE;
+    graphics_update(x, y, SQUARE_SIZE, SQUARE_SIZE);
   }
 }
 
@@ -89,13 +86,6 @@ int main() {
     addElement(&previousvalidmoves, end);
     update_changed_squares(&previousvalidmoves);
     initFixedArray(&previousvalidmoves);
-
-    // rect(0, 0, 100, 50, 0x000000);
-    // string_builder_t sb;
-    // string_builder_init(&sb, 0, 0, 0xFF0000);
-    // string_builder_append_int(&sb, diff.size);
-    // print_string(&sb);
-    // graphics_update(0, 0, 100, 50);
   }
 
   return 0;

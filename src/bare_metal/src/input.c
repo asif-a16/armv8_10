@@ -18,9 +18,8 @@ int await_chess_input() {
     return -1;
   }
 
-  int square_size = (WIDTH < HEIGHT) ? WIDTH / 8 : HEIGHT / 8;
-  int x = touch.x / square_size;
-  int y = touch.y / square_size;
+  int x = touch.x / SQUARE_SIZE;
+  int y = touch.y / SQUARE_SIZE;
   if (x < 0 || x >= 8 || y < 0 || y >= 8) {
     return -1;
   }

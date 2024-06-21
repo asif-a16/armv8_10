@@ -2,9 +2,9 @@
 
 #include <stdint.h>
 
+#include "bitmap.h"
 #include "chess_library/chess_lib.h"
 #include "chess_library/utils/arrays.h"
-#include "bitmap.h"
 #include "delays.h"
 #include "display.h"
 #include "spi.h"
@@ -34,9 +34,7 @@ void rect(int x, int y, int w, int h, int color) {
 }
 
 void draw_chess_board(FixedArray *validmoves) {
-  int board_size = (WIDTH < HEIGHT) ? WIDTH : HEIGHT;  // choose the smaller dimension
-  int square_size = board_size / 8;                    // each square size
-  int board_pixel_size = square_size * 8;              // total size of the chess board in pixels
+  int board_pixel_size = SQUARE_SIZE * 8;
 
   // calculate the starting position to center the board
   int start_x = 0;
@@ -45,8 +43,6 @@ void draw_chess_board(FixedArray *validmoves) {
   // draw the chess board
   for (int y = 0; y < 8; y++) {
     for (int x = 0; x < 8; x++) {
-      // determine color of the square (black or white)
-      // int color = ((x + y) % 2 == 0) ? CHESS_BOARD_WHITE : CHESS_BOARD_BLACK;
       int pos = (7 - y) * 8 + x;
       int color = !((x + y) % 2);
       int final_color;
@@ -57,7 +53,7 @@ void draw_chess_board(FixedArray *validmoves) {
       }
 
       // blit each square
-      rect(start_x + x * square_size, start_y + y * square_size, square_size, square_size, final_color);
+      rect(start_x + x * SQUARE_SIZE, start_y + y * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE, final_color);
     }
   }
 }
@@ -305,4 +301,4 @@ void draw_state(GameState *state, FixedArray *validmoves) {
   // string_builder_append_int(&sb, state->currentPlayer);
   // print_string(&sb);
 }
-//hey
+// hey
