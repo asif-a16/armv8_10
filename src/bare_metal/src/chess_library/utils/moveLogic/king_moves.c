@@ -49,14 +49,30 @@ void kEndpoints(FixedArraySmall *endpoints, piece_t *board, int pos) {
   FixedArraySmall possibleMoves;
   initFixedArraySmall(&possibleMoves);
 
-  if (pos <= 55) { addElementSmall(possibleMoves,pos + North); }
-  if (pos <= 55 && pos % 8 < 7) { addElementSmall(possibleMoves,pos + NorthEast); }
-  if (pos % 8 < 7) { addElementSmall(possibleMoves,pos + East); }
-  if (pos % 8 < 7 && pos >= 8) { addElementSmall(possibleMoves,pos + SouthEast); }
-  if (pos >= 8) { addElementSmall(possibleMoves,pos + South); }
-  if (pos >= 8 && pos % 8 > 0) { addElementSmall(possibleMoves,pos + SouthWest); }
-  if (pos % 8 > 0) { addElementSmall(possibleMoves,pos + West); }
-  if (pos % 8 > 0 && pos <= 55) { addElementSmall(possibleMoves,pos + NorthWest); }
+  if (pos <= 55) {
+    addElementSmall(&possibleMoves, pos + North);
+  }
+  if (pos <= 55 && pos % 8 < 7) {
+    addElementSmall(&possibleMoves, pos + NorthEast);
+  }
+  if (pos % 8 < 7) {
+    addElementSmall(&possibleMoves, pos + East);
+  }
+  if (pos % 8 < 7 && pos >= 8) {
+    addElementSmall(&possibleMoves, pos + SouthEast);
+  }
+  if (pos >= 8) {
+    addElementSmall(&possibleMoves, pos + South);
+  }
+  if (pos >= 8 && pos % 8 > 0) {
+    addElementSmall(&possibleMoves, pos + SouthWest);
+  }
+  if (pos % 8 > 0) {
+    addElementSmall(&possibleMoves, pos + West);
+  }
+  if (pos % 8 > 0 && pos <= 55) {
+    addElementSmall(&possibleMoves, pos + NorthWest);
+  }
 
   for (int i = 0; i < possibleMoves.size; i++) {
     if (validateMove(board, pos, possibleMoves.array[i])) {
