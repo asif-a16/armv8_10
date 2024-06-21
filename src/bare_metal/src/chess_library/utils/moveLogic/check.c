@@ -44,6 +44,7 @@ bool hasLegalMoves(GameState *state) {
     FixedArray currentPiecePossibleMoves;
     getPossibleMoves(&currentPiecePossibleMoves, state->board, i, state->previousMove);
     addKingCastlingMoves(state, &currentPiecePossibleMoves, currentPiece);
+
     if (simulateAndValidateMoves(state, i, &currentPiecePossibleMoves)) {
       return true;
     }
@@ -114,6 +115,8 @@ bool simulateAndValidateMoves(GameState *state, int startPos, FixedArray *possib
 bool simulateAndValidateMove(GameState *state, int startPos, int endpos) {
   GameState tempState;
   copyGameState(&tempState, state);
+  tempState.isVirtual = true;
+  tempState.pieceSelectedPos = startPos;
 
   executeMove(endpos, &tempState);
   switchPlayer(&tempState.currentPlayer);
