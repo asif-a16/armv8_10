@@ -2,6 +2,7 @@
 
 GameState initializeGameState();
 
+// Terminal chess game
 int main(void) {
     GameState state = initializeGameState();
     while (!hasGameEnded(&state)) {

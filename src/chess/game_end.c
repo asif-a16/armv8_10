@@ -4,6 +4,7 @@
 bool checkIfInsufficientMaterial(GameState *state);
 bool checkIf50MovesRuleApplies(GameState *state);
 
+// Updates the state's endReason depending on certain conditions
 bool hasGameEnded(GameState *state) {
     checkIfCheckmatedOrStalemateAndUpdateState(state);
 

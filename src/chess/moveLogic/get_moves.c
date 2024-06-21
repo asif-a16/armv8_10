@@ -120,6 +120,7 @@ void printCurrentPlayer(GameState *state) {
     else printf("Current player is white\n");
 }
 
+// Returns a valid move which doesn't leave the king in check
 Move getValidMove(GameState *state) {
     Move moveResult;
     char startFile, endFile;
