@@ -5,21 +5,41 @@
 #include "move_validation.h"
 
 void addEnPassant(int pos, int prev, FixedArraySmall *possibleMoves, piece_t piece) {
-  if (piece & 0b1000) {
-    int possibleEPs[] = {pos - 7, pos - 9};
-
+    FixedArraySmall possibleEP;
+    initFixedArraySmall(&possibleEP);
+    if (piece & 0b1000) {
+        switch (pos % 8) {
+            case 0:
+                addElementSmall(&possibleEP, pos - 7);
+                break;
+            case 7:
+                addElementSmall(&possibleEP, pos - 9);
+                break;
+            default:
+                addElementSmall(&possibleEP, pos - 7);
+                addElementSmall(&possibleEP, pos - 9);
+        }
+        for (int i = 0; i < possibleEP.size; i++) {
+            if (possibleEP[i] >= 16 && possibleEP[i] < 24 && possibleEP[i] + 8 == prev) {
+                addElementSmall(possibleMoves, possibleEP[i]);
+            }
+        }
+    } else {
+        switch (pos % 8) {
+            case 0:
+                addElementSmall(&possibleEP, pos + 9);
+                break;
+            case 7:
+                addElementSmall(&possibleEP, pos + 7);
+                break;
+            default:
+                addElementSmall(&possibleEP, pos + 7);
+                addElementSmall(&possibleEP, pos + 9);
+        }
     for (int i = 0; i < 2; i++) {
-      if (possibleEPs[i] >= 16 && possibleEPs[i] < 24 && possibleEPs[i] + 8 == prev) {
-        addElementSmall(possibleMoves, possibleEPs[i]);
-      }
-    }
-  } else {
-    int possibleEPs[] = {pos + 7, pos + 9};
-
-    for (int i = 0; i < 2; i++) {
-      if (possibleEPs[i] >= 40 && possibleEPs[i] < 48 && possibleEPs[i] - 8 == prev) {
-        addElementSmall(possibleMoves, possibleEPs[i]);
-      }
+        if (possibleEP[i] >= 40 && possibleEP[i] < 48 && possibleEP[i] - 8 == prev) {
+            addElementSmall(possibleMoves, possibleEP[i]);
+        }
     }
   }
 }
