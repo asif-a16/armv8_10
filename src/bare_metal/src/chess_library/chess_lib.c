@@ -87,6 +87,8 @@ void copyGameState(GameState *to, GameState *from) {
   }
 }
 
+// Fills validmoves array with moves that don't leave the king in check
+// and which can be made by the current player
 void get_moves(FixedArray *validmoves, int pos, GameState *state) {
   initFixedArray(validmoves);
 
@@ -138,6 +140,7 @@ void get_moves(FixedArray *validmoves, int pos, GameState *state) {
   state->pieceSelectedPos = pos;
 }
 
+// Sets certain flags depending on pieces that get captured
 void updateStateForCapturedPieces(GameState *state, Move *move) {
   switch (state->board[move->endPos]) {
     case x:
@@ -218,6 +221,8 @@ void executePawnMove(GameState *state, Move *move) {
   }
 }
 
+// Promotes a pawn to the chosen piece, adjusts for black player,
+//  executes the move, switches players, and resets the board state.
 void promotePawn(GameState *state, int chosenPiece) {
   Move move = state->prevPawnMove;
 
@@ -233,6 +238,8 @@ void promotePawn(GameState *state, int chosenPiece) {
   state->promotePawn = false;
 }
 
+// Executes the move and updates the board, resets the FEN history depending on
+// certain conditions, and switches the player.
 void executeMove(int endPos, GameState *state) {
   Move move;
   move.endPos = endPos;
@@ -312,6 +319,7 @@ void executeMove(int endPos, GameState *state) {
   resetBoardState(state);
 }
 
+// Updates the state's endReason depending on certain conditions
 void updatePostMove(GameState *state) {
   hasGameEnded(state);
 }

@@ -103,6 +103,8 @@ void addKingCastlingMoves(GameState *state, FixedArray *moves, piece_t piece) {
   }
 }
 
+// Simulates all positions to which a piece can move to and returns true if a
+// position doesn't leave the king in check
 bool simulateAndValidateMoves(GameState *state, int startPos, FixedArray *possibleMoves) {
   for (int j = 0; j < possibleMoves->size; j++) {
     if (simulateAndValidateMove(state, startPos, possibleMoves->array[j])) {
@@ -112,6 +114,7 @@ bool simulateAndValidateMoves(GameState *state, int startPos, FixedArray *possib
   return false;
 }
 
+// returns whether or not the move leaves the king in check
 bool simulateAndValidateMove(GameState *state, int startPos, int endpos) {
   GameState tempState;
   copyGameState(&tempState, state);
