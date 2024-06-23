@@ -85,3 +85,4 @@ chess/checkIfThreeFoldRepetition.o: chess/checkIfThreeFoldRepetition.c chess/arr
 
 clean:
 	$(RM) *.o assemble emulate emulator/*.o chess/*.o chess/moveLogic/*.o assembler/*.o
+

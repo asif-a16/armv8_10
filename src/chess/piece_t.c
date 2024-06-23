@@ -20,18 +20,18 @@ char getPieceChar(piece_t piece) {
 
 wchar_t getPieceCharL(piece_t piece) {
     switch(piece){
-        case P:  return L'♙';
-        case Q:  return L'♕';
-        case N:  return L'♘';
-        case R:  return L'♖';
-        case B:  return L'♗';
-        case K:  return L'♔';
-        case p:  return L'♟';
-        case q:  return L'♛';
-        case n:  return L'♞';
-        case r:  return L'♜';
-        case b:  return L'♝';
-        case k:  return L'♚';
+        case p:  return L'♙';
+        case q:  return L'♕';
+        case n:  return L'♘';
+        case r:  return L'♖';
+        case b:  return L'♗';
+        case k:  return L'♔';
+        case P:  return L'♟';
+        case Q:  return L'♛';
+        case N:  return L'♞';
+        case R:  return L'♜';
+        case B:  return L'♝';
+        case K:  return L'♚';
         default: return L'·';
     }
 }

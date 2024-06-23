@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include "arrays.h"
 #include <stdbool.h>
+#include <wchar.h>
 
 bool isInArray(FixedArray *fa, int value) {
     for (int i = 0; i < fa->size; i++) {

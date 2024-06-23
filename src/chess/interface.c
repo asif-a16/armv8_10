@@ -1,9 +1,11 @@
 #include "interface.h"
+#include <locale.h>
 
 GameState initializeGameState();
 
 // Terminal chess game
 int main(void) {
+    setlocale(LC_ALL, "");
 
 #ifdef _WIN32
     _setmode(_fileno(stdout), _O_U16TEXT);
