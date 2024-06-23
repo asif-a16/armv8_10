@@ -25,7 +25,9 @@ N is used for knights and K for kings (just like in normal chess notation)
     11,10,12, 9,13,12,10,11 \
 }*/
 
+void print_piece_chosen_BoardL(piece_t *board, FixedArray possible_moves);
 void printBoard(piece_t *board);
+void printBoardL(piece_t *board);
 void print_piece_chosen_Board(piece_t *board, FixedArray possible_moves);
 piece_t *initializeBoard();
 piece_t *init_castling_into_check_board();

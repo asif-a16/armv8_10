@@ -1,6 +1,6 @@
 #include "board.h"
 
-void printBoard(piece_t *board) {
+/*void printBoard(piece_t *board) {
     printf("  |");
     for (int i = 0; i < 8; i++) {
         printf("%c|",i+'a');
@@ -42,9 +42,45 @@ void printBoard(piece_t *board) {
         printf("%c|",i+'a');
     }
     printf("\n");
+}*/
+
+void printBoardL(piece_t *board) {
+    wprintf(L"   a b c d e f g h  \n");
+    wprintf(L"  +----------------+\n");
+    for (int row = 7; row >= 0; row--) {
+        wprintf(L"%d |", row + 1);
+        for (int col = 0; col < 8; col++) {
+            int index = row * 8 + col;
+            wchar_t pieceChar = getPieceCharL(board[index]);
+            wprintf(L"%lc ", pieceChar);
+        }
+        wprintf(L"| %d\n", row + 1);
+    }
+    wprintf(L"  +----------------+\n");
+    wprintf(L"   a b c d e f g h  \n\n");
 }
 
-void print_piece_chosen_Board(piece_t *board, FixedArray possible_moves) {
+void print_piece_chosen_BoardL(piece_t *board, FixedArray possible_moves) {
+    wprintf(L"   a b c d e f g h  \n");
+    wprintf(L"  +----------------+\n");
+    for (int row = 7; row >= 0; row--) {
+        wprintf(L"%d |", row + 1);
+        for (int col = 0; col < 8; col++) {
+            int index = row * 8 + col;
+            wchar_t pieceChar = getPieceCharL(board[index]);
+            if (pieceChar == L'·' && isInArray(&possible_moves, index)) {
+                wprintf(L"■ ");
+            } else {
+                wprintf(L"%lc ", pieceChar);
+            }
+        }
+        wprintf(L"| %d\n", row + 1);
+    }
+    wprintf(L"  +----------------+\n");
+    wprintf(L"   a b c d e f g h  \n\n");
+}
+
+/*void print_piece_chosen_Board(piece_t *board, FixedArray possible_moves) {
     printf("  |");
     for (int i = 0; i < 8; i++) {
         printf("%c|",i+'a');
@@ -91,7 +127,7 @@ void print_piece_chosen_Board(piece_t *board, FixedArray possible_moves) {
         printf("%c|",i+'a');
     }
     printf("\n\n");
-}
+}*/
 
 piece_t *initializeBoard() {
     static piece_t board[64] = {
@@ -191,6 +227,5 @@ piece_t *init_empty_board() { // this is to be used by us to make custom boards
 
 
 void printGameState(GameState *state) {
-    printBoard(state->board);
-    printf("\n");
+    printBoardL(state->board);
 }

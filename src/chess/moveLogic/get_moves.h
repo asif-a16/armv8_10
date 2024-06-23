@@ -4,6 +4,11 @@
 #include <stdbool.h>
 #include "../piece_t.h"
 #include "../arrays.h"
+#include <locale.h>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 
 #define MAX_HISTORY 100
 #define MAX_FEN_SIZE 96

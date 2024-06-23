@@ -93,7 +93,7 @@ FixedArrayLarge allEndpoints(piece_t *board, int currentPlayer, int prev) {
 
 char* getPlayerInput(char *string) {
     static char move[6];
-    printf("%s",string);
+    wprintf(L"%hs",string);
     scanf("%2s", move);
 
     int c;
@@ -116,8 +116,8 @@ void copyBoard(piece_t dest[64], const piece_t src[64]){
 }
 
 void printCurrentPlayer(GameState *state) {
-    if (state->currentPlayer) { printf("Current player is black\n"); }
-    else printf("Current player is white\n");
+    if (state->currentPlayer) { wprintf(L"Current player is black\n"); }
+    else wprintf(L"Current player is white\n");
 }
 
 // Returns a valid move which doesn't leave the king in check
@@ -129,22 +129,23 @@ Move getValidMove(GameState *state) {
 
     while (true) {
 
-        printf("=========================================\n\n");
+        wprintf(L"=========================================\n\n");
 
         // ====== DO NOT REMOVE THESE UNTIL WE FULLY PORT TO RASPBERRY PI =================================
+
         printGameState(state);
         printCurrentPlayer(state);
 
         char *stateString = state->history.fenPositions[state->history.size - 1];
-        printf("History size: %d\n", state->history.size);
-        printf("Current state: %s\n", stateString);
-        printf("Number of times occurred in history: %d\n\n", countFenOccurrences(&state->history, stateString));
+        wprintf(L"History size: %d\n", state->history.size);
+        wprintf(L"Current state: %hs\n", stateString);
+        wprintf(L"Number of times occurred in history: %d\n\n", countFenOccurrences(&state->history, stateString));
         // ============================== DO NOT REMOVE ===================================================
 
         bool restart = false;
 
         char *start_move = getPlayerInput("Enter piece's board position, or type '0' to request a draw, or '1' to resign: ");
-        printf("\n");
+        wprintf(L"\n");
 
         if (start_move[0] == '0') {
             char *draw_offer = getPlayerInput("Opponent, do you agree to a draw? '0' for no, '1' for yes: ");
@@ -153,11 +154,11 @@ Move getValidMove(GameState *state) {
                 state->endReason = Draw;
                 evaluateGameTermination(state);
                 exit(EXIT_SUCCESS);
-            } else {
-                printf("Draw offer declined.\n");
-                continue;
             }
-        } else if (start_move[0] == '1') {
+            wprintf(L"Draw offer declined.\n");
+            continue;
+        }
+        if (start_move[0] == '1') {
             state->endReason = Resignation;
             evaluateGameTermination(state);
             exit(EXIT_SUCCESS);
@@ -169,13 +170,13 @@ Move getValidMove(GameState *state) {
 
         //checks if location is in range
         if (check_in_range(strtPos)) {
-            printf("bruh please give valid range\n\n");
+            wprintf(L"Please give valid range\n\n");
             continue;
         }
 
         // checks if there actually is a piece at location
-        if ((state->board[strtPos]) & 0b10000) {
-            printf("bro theres nothing there to move\n\n");
+        if (state->board[strtPos] & 0b10000) {
+            wprintf(L"Theres nothing there to move\n\n");
             continue;
         }
 
@@ -183,7 +184,7 @@ Move getValidMove(GameState *state) {
         bool isBlack = (state->board[strtPos] & 0b1000) != 0;
         bool isSameColour = isBlack == state->currentPlayer;
         if (!isSameColour) {
-            printf("bruh that's not your colour bro...\n\n");
+            wprintf(L"Please select your own colour\n\n");
             continue;
         }
         FixedArray possibleMoves = getPossibleMoves(state->board, strtPos, state->previousMove);
@@ -214,13 +215,13 @@ Move getValidMove(GameState *state) {
 
         //------------------------------------------------------
         do {
-            print_piece_chosen_Board(state->board, validmoves);
+            print_piece_chosen_BoardL(state->board, validmoves);
             //prints all possible moves
             printValidMoves(validmoves);
-            printf("\n");
+            wprintf(L"\n");
 
             char *end_move = getPlayerInput("Enter where piece goes (type 'xx' to cancel): ");
-            printf("\n");
+            wprintf(L"\n");
 
             endFile = end_move[0];
             endRank = end_move[1] - '0';
@@ -229,8 +230,9 @@ Move getValidMove(GameState *state) {
             if (end_move[0] == 'x' && end_move[1] == 'x') {
                 restart = true;
                 break;
-            } else if (check_in_range(endPos)) {
-                printf("bruh please give valid range\n\n");
+            }
+            if (check_in_range(endPos)) {
+                wprintf(L"Please give valid range\n\n");
                 continue;
             }
             
@@ -240,8 +242,7 @@ Move getValidMove(GameState *state) {
             moveResult.endPos = endPos;
 
             if (!isInArray(&validmoves,endPos)) {
-                printf("bruh you cant move like that bro\n\n");
-                continue;
+                wprintf(L"You cant move like that\n\n");
             } else {
                 break;
             }
@@ -327,9 +328,8 @@ Move getValidMoveForTest(GameState *state, const char *startSquare, const char *
             if (!isInArray(&validmoves,endPos)) {
                 printf("The end position is not in the array of possible moves\n\n");
                 exit(EXIT_FAILURE);
-            } else {
-                break;
             }
+            break;
 
         } while (true);
 

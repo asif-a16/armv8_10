@@ -1,6 +1,8 @@
 #ifndef ARMV8_10_PIECE_T_H
 #define ARMV8_10_PIECE_T_H
 
+#include <wchar.h>
+
 typedef enum {
     P = 0,
     Q = 1,
@@ -17,6 +19,7 @@ typedef enum {
     x = 16
 } piece_t;
 
+wchar_t getPieceCharL(piece_t piece);
 char getPieceChar(piece_t piece);
 
 #endif //ARMV8_10_PIECE_T_H

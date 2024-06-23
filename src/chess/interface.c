@@ -4,6 +4,11 @@ GameState initializeGameState();
 
 // Terminal chess game
 int main(void) {
+
+#ifdef _WIN32
+    _setmode(_fileno(stdout), _O_U16TEXT);
+#endif
+
     GameState state = initializeGameState();
     while (!hasGameEnded(&state)) {
         Move move = getValidMove(&state);
@@ -11,7 +16,7 @@ int main(void) {
     }
     evaluateGameTermination(&state);
     char *stateString = state.history.fenPositions[state.history.size - 1];
-    printf("\nCurrent state: %s\n", stateString);
+    wprintf(L"\nCurrent state: %hs\n\n", stateString);
 
     return 0;
 }

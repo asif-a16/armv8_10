@@ -46,36 +46,36 @@ void addElementLarge(FixedArrayLarge *fa, int element) {
 }
 
 void printValidMoves(FixedArray fa) {
-    printf("Valid moves: ");
+    wprintf(L"Valid moves: ");
     for (int i = 0; i < fa.size; i++) {
-        printf("%c", (fa.array[i]%8) + 'a');
-        printf("%d ", fa.array[i]/8 + 1);
+        wprintf(L"%c", fa.array[i]%8 + 'a');
+        wprintf(L"%d ", fa.array[i]/8 + 1);
     }
-    printf("\n");
+    wprintf(L"\n");
 }
 
 void printArraySmall(FixedArraySmall *fa){
-    printf("Array: ");
+    wprintf(L"Array: ");
     for (int i = 0; i < fa->size; i++){
-        printf("%d ",fa->array[i]);
+        wprintf(L"%d ",fa->array[i]);
     }
-    printf("\n");
+    wprintf(L"\n");
 }
 
 void printArray(FixedArray *fa){
-    printf("Array: ");
+    wprintf(L"Array: ");
     for (int i = 0; i < fa->size; i++){
-        printf("%d ",fa->array[i]);
+        wprintf(L"%d ",fa->array[i]);
     }
-    printf("\n");
+    wprintf(L"\n");
 }
 
 void printArrayLarge(FixedArrayLarge *fa){
-    printf("Array: ");
+    wprintf(L"Array: ");
     for (int i = 0; i < fa->size; i++){
-        printf("%d ",fa->array[i]);
+        wprintf(L"%d ",fa->array[i]);
     }
-    printf("\n");
+    wprintf(L"\n");
 }
 
 

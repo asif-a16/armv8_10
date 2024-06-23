@@ -16,32 +16,31 @@ bool hasGameEnded(GameState *state) {
 }
 
 void evaluateGameTermination(GameState *state) {
-    printBoard(state->board);
-    printf("\n");
+    printBoardL(state->board);
 
     switch (state->endReason) {
         case Checkmate:
-            printf("Game ended in checkmate - ");
-            if(state->currentPlayer) { printf("White wins!"); } else { printf("Black wins!"); }
+            wprintf(L"Game ended in checkmate - ");
+            if(state->currentPlayer) { wprintf(L"White wins!"); } else { wprintf(L"Black wins!"); }
             break;
         case Stalemate:
-            printf("Game ended in a draw - Stalemate");
+            wprintf(L"Game ended in a draw - Stalemate");
             break;
         case InsufficientMaterial:
-            printf("Game ended in a draw - Insufficient Material");
+            wprintf(L"Game ended in a draw - Insufficient Material");
             break;
         case FiftyMoveRule:
-            printf("Game ended in a draw - Fifty Move Rule");
+            wprintf(L"Game ended in a draw - Fifty Move Rule");
             break;
         case ThreeFoldRepetition:
-            printf("Game ended in a draw - Threefold Repetition");
+            wprintf(L"Game ended in a draw - Threefold Repetition");
             break;
         case Draw:
-            printf("Game ended in a draw - Diplomacy");
+            wprintf(L"Game ended in a draw - Diplomacy");
             break;
         case Resignation:
-            printf("Game ended by resignation - ");
-            if(state->currentPlayer) { printf("White wins!"); } else { printf("Black wins!"); }
+            wprintf(L"Game ended by resignation - ");
+            if(state->currentPlayer) { wprintf(L"White wins!"); } else { wprintf(L"Black wins!"); }
             break;
         default:
             break;
@@ -54,10 +53,10 @@ bool checkIfInsufficientMaterial(GameState *state) {
         case 2:
             return true;
         case 3:
-            return (state->pieces.bishops == 1 || state->pieces.knights == 1);
+            return state->pieces.bishops == 1 || state->pieces.knights == 1;
         case 4:
-            return ((state->wWBishopCaptured && state->bWBishopCaptured && state->pieces.bishops == 2) ||
-                    (state->wBBishopCaptured && state->bBBishopCaptured && state->pieces.bishops == 2));
+            return (state->wWBishopCaptured && state->bWBishopCaptured && state->pieces.bishops == 2) ||
+                    (state->wBBishopCaptured && state->bBBishopCaptured && state->pieces.bishops == 2);
         default:
             return false;
     }
