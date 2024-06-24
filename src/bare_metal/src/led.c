@@ -4,6 +4,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/*
+ * Unused code to test SPI communication on an 8 digit 7 segment display.
+*/
+
 const static uint8_t DIGIT_TABLE[] = {
     0b01111110, 0b00110000, 0b01101101, 0b01111001, 0b00110011, 0b01011011, 0b01011111, 0b01110000,
     0b01111111, 0b01111011};

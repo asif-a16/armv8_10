@@ -3,6 +3,9 @@
 #include "mbox.h"
 #include "uart.h"
 
+#define FBW 1024
+#define FBH 768
+
 lfb_t lfb_init() {
 
   lfb_t out = {0};
@@ -11,44 +14,44 @@ lfb_t lfb_init() {
   mbox[0] = 35 * 4;
   mbox[1] = MBOX_REQUEST;
 
-  mbox[2] = 0x48003;  // set phy wh
+  mbox[2] = 0x48003;
   mbox[3] = 8;
   mbox[4] = 8;
-  mbox[5] = 1024;  // FrameBufferInfo.width
-  mbox[6] = 768;   // FrameBufferInfo.height
+  mbox[5] = FBW;
+  mbox[6] = FBH;
 
-  mbox[7] = 0x48004;  // set virt wh
+  mbox[7] = 0x48004; 
   mbox[8] = 8;
   mbox[9] = 8;
-  mbox[10] = 1024;  // FrameBufferInfo.virtual_width
-  mbox[11] = 768;   // FrameBufferInfo.virtual_height
+  mbox[10] = FBW;
+  mbox[11] = FBH;
 
-  mbox[12] = 0x48009;  // set virt offset
+  mbox[12] = 0x48009;
   mbox[13] = 8;
   mbox[14] = 8;
-  mbox[15] = 0;  // FrameBufferInfo.x_offset
-  mbox[16] = 0;  // FrameBufferInfo.y.offset
+  mbox[15] = 0;
+  mbox[16] = 0;
 
-  mbox[17] = 0x48005;  // set depth
+  mbox[17] = 0x48005;
   mbox[18] = 4;
   mbox[19] = 4;
-  mbox[20] = 32;  // FrameBufferInfo.depth
+  mbox[20] = 32;
 
-  mbox[21] = 0x48006;  // set pixel order
+  mbox[21] = 0x48006;
   mbox[22] = 4;
   mbox[23] = 4;
-  mbox[24] = 1;  // RGB, not BGR preferably
+  mbox[24] = 1;
 
-  mbox[25] = 0x40001;  // get framebuffer, gets alignment on request
+  mbox[25] = 0x40001;
   mbox[26] = 8;
   mbox[27] = 8;
-  mbox[28] = 4096;  // FrameBufferInfo.pointer
-  mbox[29] = 0;     // FrameBufferInfo.size
+  mbox[28] = 4096;
+  mbox[29] = 0; 
 
-  mbox[30] = 0x40008;  // get pitch
+  mbox[30] = 0x40008; 
   mbox[31] = 4;
   mbox[32] = 4;
-  mbox[33] = 0;  // FrameBufferInfo.pitch
+  mbox[33] = 0; 
 
   mbox[34] = MBOX_TAG_LAST;
 
@@ -60,7 +63,7 @@ lfb_t lfb_init() {
     out.rgb = mbox[24];
     out.lfb = (void *)((unsigned long)mbox[28]);
   } else {
-    uart_puts("Unable to set screen resolution to 1024x768x32\n");
+    uart_puts("Unable to set screen resolution\n");
   }
   return out;
 }
