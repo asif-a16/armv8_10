@@ -7,6 +7,7 @@
 int await_chess_input() {
   while (is_touching());
   while (!is_touching()) {
+    // We need to update the screen here, for some reason
     graphics_update(0, 0, 100, 50);
   }
 

@@ -187,23 +187,9 @@ coord_t get_touch_pos() {
   uint64_t x = (uint64_t)get_touch_axis(TP_READ_X);
   uint64_t y = (uint64_t)get_touch_axis(TP_READ_Y);
 
+  // Scale resistance values to XY coords
   pos.x = map(x, X_MIN, X_MAX, 0, WIDTH);
   pos.y =  HEIGHT - map(y, Y_MIN, Y_MAX, 0, HEIGHT);
 
   return pos;
 }
-// coord_t get_touch_pos() {
-//   coord_t pos;
-//   pos.x = HEIGHT;
-//   pos.y = HEIGHT;
-//   if (is_touching()) {
-//     uint64_t x = (uint64_t)get_touch_axis(TP_READ_X);
-//     pos.x = map(x, X_MIN, X_MAX, 0, WIDTH);
-//   }
-//   if (is_touching()) {
-//     uint64_t y = (uint64_t)get_touch_axis(TP_READ_Y);
-//     pos.y =  HEIGHT - map(y, Y_MIN, Y_MAX, 0, HEIGHT);
-//   }
-
-//   return pos;
-// }
